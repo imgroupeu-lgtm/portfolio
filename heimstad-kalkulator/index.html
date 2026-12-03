@@ -55,6 +55,9 @@ tr.total td{font-weight:600;border-bottom:2px solid var(--accent)}
 .pill.ok{color:var(--ok)} .pill.bad{color:var(--bad)} .pill.na{color:var(--muted)}
 .note{font-size:12px;color:var(--muted);margin-top:10px;max-width:70ch}
 .missing{color:var(--warn);font-size:13px}
+#view{height:380px;border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden;touch-action:none}
+#view canvas{display:block;width:100%!important;height:100%!important}
+@media (max-width:600px){#view{height:300px}}
 details#priceBox{margin-top:16px}
 details#priceBox>summary{cursor:pointer;font:500 13px var(--body);color:var(--cta);padding:8px 0}
 footer{margin-top:24px;font-size:12px;color:var(--muted);max-width:80ch}
@@ -153,7 +156,12 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);max-width:80ch}
 </div>
 
 <div>
-  <div class="kpis">
+  <section id="v3dBox">
+    <h2 data-t="h_3d"></h2>
+    <div id="view" role="img" aria-label="3D"></div>
+    <p class="note" data-t="v3d_note"></p>
+  </section>
+  <div class="kpis" style="margin-top:16px">
     <div class="kpi"><div class="v" id="k_panels">–</div><div class="l" data-t="k_panels"></div></div>
     <div class="kpi"><div class="v" id="k_net">–</div><div class="l" data-t="k_net"></div></div>
     <div class="kpi"><div class="v" id="k_price">–</div><div class="l" data-t="k_price"></div></div>
@@ -195,12 +203,73 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);max-width:80ch}
 <footer data-t="foot"></footer>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
+const V3={};
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#888"}
+function init3d(){
+  if(typeof THREE==="undefined"||V3.r)return;
+  const el=document.getElementById("view");
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(r.domElement);
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.1,500);
+  sc.add(new THREE.HemisphereLight(0xffffff,0x667766,0.85));const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(10,20,12);sc.add(dl);
+  const ctl=THREE.OrbitControls?new THREE.OrbitControls(cam,r.domElement):null;if(ctl){ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.49}
+  Object.assign(V3,{r,sc,cam,ctl,el,grp:null,fit:true});
+  const size=()=>{const w=el.clientWidth,h=el.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  new ResizeObserver(size).observe(el);size();
+  (function loop(){requestAnimationFrame(loop);ctl&&ctl.update();r.render(sc,cam)})();
+}
+function build3d(p){
+  init3d();if(!V3.r)return;
+  if(V3.grp){V3.sc.remove(V3.grp);V3.grp.traverse(o=>{o.geometry&&o.geometry.dispose()})}
+  const g=new THREE.Group(),gap=0.012;
+  const acc=new THREE.Color(css("--accent")),wallA=new THREE.MeshLambertMaterial({color:0xd8d2c4}),wallB=new THREE.MeshLambertMaterial({color:0xcbc4b3}),
+    roofA=new THREE.MeshLambertMaterial({color:0x4f5d58}),roofB=new THREE.MeshLambertMaterial({color:0x5b6a64}),joist=new THREE.MeshLambertMaterial({color:acc}),
+    slab=new THREE.MeshLambertMaterial({color:0x9a9a96}),sipF=new THREE.MeshLambertMaterial({color:0xbfb7a4});
+  const {L,W,S,H,pw,ph,a,o,tw,tr,floor}=p,Ht=S*H;
+  const box=(w,h,d,m,x,y,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);g.add(b);return b};
+  // walls: long walls along x (z=0, z=W), short walls along z (x=0, x=L)
+  for(let s=0;s<S;s++){for(let row=0;row*ph<H-1e-9;row++){
+    const y0=s*H+row*ph,h=Math.min(ph,H-row*ph);
+    for(let i=0;i*pw<L-1e-9;i++){const w=Math.min(pw,L-i*pw),m=(i+row)%2?wallA:wallB,x=i*pw+w/2;
+      box(w-gap,h-gap,tw,m,x,y0+h/2,tw/2);box(w-gap,h-gap,tw,m,x,y0+h/2,W-tw/2);}
+    for(let i=0;i*pw<W-2*tw-1e-9;i++){const w=Math.min(pw,W-2*tw-i*pw),m=(i+row)%2?wallB:wallA,z=tw+i*pw+w/2;
+      box(tw,h-gap,w-gap,m,tw/2,y0+h/2,z);box(tw,h-gap,w-gap,m,L-tw/2,y0+h/2,z);}
+  }}
+  // gables on short walls: trapezoid strips
+  const t=Math.tan(a),hz=z=>Math.min(z,W-z)*t;
+  for(let i=0;i*pw<W-1e-9;i++){const z0=i*pw,z1=Math.min(W,z0+pw),zm=W/2;
+    const pts=[[z0,0],[z1,0],[z1,hz(z1)]];if(z0<zm&&z1>zm)pts.push([zm,hz(zm)]);pts.push([z0,hz(z0)]);
+    const sh=new THREE.Shape(),cl=zz=>Math.min(Math.max(zz,z0+gap/2),z1-gap/2);sh.moveTo(cl(pts[0][0]),pts[0][1]);pts.slice(1).forEach(([zz,yy])=>sh.lineTo(cl(zz),yy));
+    const geo=new THREE.ExtrudeGeometry(sh,{depth:tw,bevelEnabled:false});
+    [0,L-tw].forEach(x=>{const m=new THREE.Mesh(geo,i%2?wallA:wallB);m.rotation.y=-Math.PI/2;m.position.set(x+tw,Ht,0);g.add(m)});
+  }
+  // roof: two slopes of strips along x, with I-joists between strips
+  const R=(W/2+o)/Math.cos(a),xs=-o,RL=L+2*o;
+  [1,-1].forEach(side=>{
+    const sl=new THREE.Group();
+    for(let i=0;i*pw<RL-1e-9;i++){const w=Math.min(pw,RL-i*pw),x=xs+i*pw+w/2;
+      const m=new THREE.Mesh(new THREE.BoxGeometry(w-gap*2,tr,R),i%2?roofA:roofB);m.position.set(x,tr/2,R/2);sl.add(m);
+      const j=new THREE.Mesh(new THREE.BoxGeometry(0.045,tr+0.01,R),joist);j.position.set(xs+i*pw,tr/2,R/2);sl.add(j);}
+    const jl=new THREE.Mesh(new THREE.BoxGeometry(0.045,tr+0.01,R),joist);jl.position.set(xs+RL,tr/2,R/2);sl.add(jl);
+    // slope starts at eave, rises to ridge
+    sl.rotation.x=side>0?-a:a;sl.position.set(0,Ht-o*t,side>0?-o:W+o);
+    if(side<0){sl.rotation.y=Math.PI;sl.position.x=L;sl.rotation.x=a}
+    g.add(sl);
+  });
+  // floor
+  if(floor==="sip")box(L,0.25,W,sipF,L/2,-0.125,W/2);else box(L+0.3,0.12,W+0.3,slab,L/2,-0.06,W/2);
+  g.position.set(-L/2,0,-W/2);V3.sc.add(g);V3.grp=g;
+  if(V3.lastS!==S){V3.fit=true;V3.lastS=S}
+  if(V3.fit){const d=Math.max(L,W,Ht+W/2*t)*1.9;V3.cam.position.set(d*0.85,d*0.6,d);V3.ctl&&V3.ctl.target.set(0,Ht/2,0);V3.cam.lookAt(0,Ht/2,0);V3.fit=false}
+}
 const T={
 lt:{title:"HEIMSTAD · SIP skaičiuoklė",
 subtitle:"Kiek SIP plokščių reikia namui, kokio storio šerdies reikia pagal TEK17 ir kiek kainuotų Norvegijoje. Pavyzdinis namas 9,6 × 7,2 m – pakeiskite savo matmenimis.",
 h_house:"Namas",len:"Ilgis, m",wid:"Plotis, m",storeys:"Aukštų skaičius",wallh:"Sienos aukštis aukšte, m",floor:"Pirmo aukšto grindys",f_sip:"SIP grindys",f_slab:"Švediška plokštė (be SIP)",mid:"Tarpaukštinė perdanga iš SIP",
 h_roof:"Stogas (dvišlaitis)",pitch:"Nuolydis, °",over:"Išsikišimas, m",
+h_3d:"3D vaizdas",v3d_note:"Sukite pele ar pirštu, artinkite ratuku. Kiekviena juosta – viena plokštė; tamsios linijos stoge – I sijos tarp plokščių. Langai ir durys nerodomi (jų vietos neįvedamos).",
 h_beam:"Stogo I sija ir apkrovos",jh:"I sijos aukštis, mm",mrd:"Sijos Mrd, kNm",vrd:"Sijos Vrd, kN",ei:"Sijos EI, kNm²",sk:"Sniego apkrova sk, kN/m²",gk:"Stogo savasis svoris, kN/m²",defl:"Įlinkio riba L/…",
 beam_hint:"Sijos duomenys – iš gamintojo (ShellBau) deklaracijos arba sertifikato. sk – pagal statybos vietos savivaldybę (NS-EN 1991-1-3, Norvegijos priedas). Įlinkio ribą nurodo inžinierius. Sijos tarpas = plokštės plotis.",
 h_snow:"Stogo sija: sniegas (išankstinis patikrinimas)",show_price:"Rodyti kainos skaičiavimą",
@@ -226,6 +295,7 @@ no:{title:"HEIMSTAD · SIP-kalkulator",
 subtitle:"Hvor mange SIP-elementer huset trenger, hvor tykk kjerne TEK17 krever og hva det vil koste i Norge. Eksempelhus 9,6 × 7,2 m – endre til dine mål.",
 h_house:"Huset",len:"Lengde, m",wid:"Bredde, m",storeys:"Antall etasjer",wallh:"Vegghøyde per etasje, m",floor:"Gulv i 1. etasje",f_sip:"SIP-gulv",f_slab:"Svensk plate (uten SIP)",mid:"Etasjeskiller i SIP",
 h_roof:"Tak (saltak)",pitch:"Takvinkel, °",over:"Takutstikk, m",
+h_3d:"3D-visning",v3d_note:"Drei med mus eller finger, zoom med hjulet. Hver stripe er ett element; mørke linjer i taket er I-bjelker mellom elementene. Vinduer og dører vises ikke (plasseringen legges ikke inn).",
 h_beam:"I-bjelke i tak og laster",jh:"I-bjelkens høyde, mm",mrd:"Bjelkens Mrd, kNm",vrd:"Bjelkens Vrd, kN",ei:"Bjelkens EI, kNm²",sk:"Snølast sk, kN/m²",gk:"Takets egenvekt, kN/m²",defl:"Nedbøyningsgrense L/…",
 beam_hint:"Bjelkedata fra produsentens (ShellBau) ytelseserklæring eller sertifikat. sk etter byggestedets kommune (NS-EN 1991-1-3, nasjonalt tillegg). Nedbøyningsgrensen settes av ingeniør. Bjelkeavstand = elementbredde.",
 h_snow:"Takbjelke: snø (foreløpig kontroll)",show_price:"Vis priskalkulasjon",
@@ -313,6 +383,7 @@ function calc(){
     $("snowMiss").textContent="";
   }else $("snowMiss").textContent=t.snow_miss+sm.join(", ")+".";
   $("snow").innerHTML=sh;
+  try{build3d({L,W,S,H,pw,ph,a,o,floor,tw:Math.max(0.1,(num("DWALL")||200)/1000),tr:Math.max(0.1,(num("JH")||num("DROOF")||250)/1000)})}catch(e){console.error(e)}
   const showPrice=$("priceBox").open;$("costBox").hidden=!showPrice;
   // cost (by purchased panel area)
   const cw=num("CW"),cr=num("CR"),cf=num("CF"),tr=num("TR"),cap=num("CAP"),mk=num("MK"),rate=num("RATE");
