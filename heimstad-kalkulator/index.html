@@ -58,6 +58,12 @@ tr.total td{font-weight:600;border-bottom:2px solid var(--accent)}
 #view{height:380px;border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden;touch-action:none}
 #view canvas{display:block;width:100%!important;height:100%!important}
 @media (max-width:600px){#view{height:300px}}
+.orow{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+.orow .otype{font:600 13px var(--body);color:var(--accent);grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.orow .del{font:500 12px var(--body);background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:3px 8px;cursor:pointer}
+.orow input,.orow select{font-size:14px;padding:6px 7px}
+.obtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.obtns button{font:500 14px var(--body);border:1px solid var(--cta);background:var(--cta);color:var(--bg);border-radius:6px;padding:8px 14px;cursor:pointer}
 details#priceBox{margin-top:16px}
 details#priceBox>summary{cursor:pointer;font:500 13px var(--body);color:var(--cta);padding:8px 0}
 footer{margin-top:24px;font-size:12px;color:var(--muted);max-width:80ch}
@@ -114,14 +120,13 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);max-width:80ch}
 
   <section>
     <h2 data-t="h_open"></h2>
-    <div class="fields">
-      <label><span data-t="win_n"></span><input id="WN" type="number" min="0" value="8"></label>
-      <label><span data-t="win_w"></span><input id="WW" type="number" step="0.05" min="0" value="1.2"></label>
-      <label><span data-t="win_h"></span><input id="WH" type="number" step="0.05" min="0" value="1.2"></label>
-      <label><span data-t="door_n"></span><input id="DN" type="number" min="0" value="2"></label>
-      <label><span data-t="door_w"></span><input id="DW" type="number" step="0.05" min="0" value="1.0"></label>
-      <label><span data-t="door_h"></span><input id="DH" type="number" step="0.05" min="0" value="2.1"></label>
+    <div id="olist"></div>
+    <div class="obtns">
+      <button type="button" id="addW" data-t="add_w"></button>
+      <button type="button" id="addD" data-t="add_d"></button>
     </div>
+    <p class="hint" data-t="open_hint"></p>
+    <p class="missing" id="openWarn"></p>
   </section>
 
   <section>
@@ -258,6 +263,18 @@ function build3d(p){
     if(side<0){sl.rotation.y=Math.PI;sl.position.x=L;sl.rotation.x=a}
     g.add(sl);
   });
+  // openings
+  const glass=new THREE.MeshLambertMaterial({color:0x6f97a8}),door=new THREE.MeshLambertMaterial({color:0x6b4a32}),frame=new THREE.MeshLambertMaterial({color:0xf4f2ec});
+  (p.open||[]).forEach(op=>{if(op.st>S)return;const y=(op.st-1)*H+op.sill+op.h/2,d=tw+0.05,f=0.06,m=op.t==="w"?glass:door;
+    const put=(cx,cz,alongX)=>{const ww=alongX?op.w:d,dd=alongX?d:op.w;
+      box(alongX?op.w+f:d-0.01,op.h+f,alongX?d-0.01:op.w+f,frame,cx,y,cz);box(ww,op.h,dd,m,cx,y,cz)};
+    const c=op.pos+op.w/2;
+    if(op.wall==="A")put(c,W-tw/2,true);else if(op.wall==="B")put(L-c,tw/2,true);
+    else if(op.wall==="C")put(tw/2,c,false);else put(L-tw/2,W-c,false);});
+  // wall letters
+  const lab=(txt,x,z)=>{const cv=document.createElement("canvas");cv.width=cv.height=64;const cx=cv.getContext("2d");cx.fillStyle=css("--accent");cx.beginPath();cx.arc(32,32,30,0,7);cx.fill();cx.fillStyle="#fff";cx.font="bold 36px sans-serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(txt,32,34);
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.scale.set(0.8,0.8,1);sp.position.set(x,0.5,z);g.add(sp)};
+  lab("A",L/2,W+1.0);lab("B",L/2,-1.0);lab("C",-1.0,W/2);lab("D",L+1.0,W/2);
   // floor
   if(floor==="sip")box(L,0.25,W,sipF,L/2,-0.125,W/2);else box(L+0.3,0.12,W+0.3,slab,L/2,-0.06,W/2);
   g.position.set(-L/2,0,-W/2);V3.sc.add(g);V3.grp=g;
@@ -269,13 +286,17 @@ lt:{title:"HEIMSTAD · SIP skaičiuoklė",
 subtitle:"Kiek SIP plokščių reikia namui, kokio storio šerdies reikia pagal TEK17 ir kiek kainuotų Norvegijoje. Pavyzdinis namas 9,6 × 7,2 m – pakeiskite savo matmenimis.",
 h_house:"Namas",len:"Ilgis, m",wid:"Plotis, m",storeys:"Aukštų skaičius",wallh:"Sienos aukštis aukšte, m",floor:"Pirmo aukšto grindys",f_sip:"SIP grindys",f_slab:"Švediška plokštė (be SIP)",mid:"Tarpaukštinė perdanga iš SIP",
 h_roof:"Stogas (dvišlaitis)",pitch:"Nuolydis, °",over:"Išsikišimas, m",
-h_3d:"3D vaizdas",v3d_note:"Sukite pele ar pirštu, artinkite ratuku. Kiekviena juosta – viena plokštė; tamsios linijos stoge – I sijos tarp plokščių. Langai ir durys nerodomi (jų vietos neįvedamos).",
+h_3d:"3D vaizdas",v3d_note:"Sukite pele ar pirštu, artinkite ratuku. Kiekviena juosta – viena plokštė; tamsios linijos stoge – I sijos tarp plokščių. Mėlyni – langai, rudos – durys, pagal įvestas vietas.",
 h_beam:"Stogo I sija ir apkrovos",jh:"I sijos aukštis, mm",mrd:"Sijos Mrd, kNm",vrd:"Sijos Vrd, kN",ei:"Sijos EI, kNm²",sk:"Sniego apkrova sk, kN/m²",gk:"Stogo savasis svoris, kN/m²",defl:"Įlinkio riba L/…",
 beam_hint:"Sijos duomenys – iš gamintojo (ShellBau) deklaracijos arba sertifikato. sk – pagal statybos vietos savivaldybę (NS-EN 1991-1-3, Norvegijos priedas). Įlinkio ribą nurodo inžinierius. Sijos tarpas = plokštės plotis.",
 h_snow:"Stogo sija: sniegas (išankstinis patikrinimas)",show_price:"Rodyti kainos skaičiavimą",
 s_span:"Tarpatramis horizontaliai / šlaitu, m",s_mu:"Formos koef. μ1",s_snow:"Sniegas ant stogo, kN/m²",s_w:"Projektinė apkrova sijai (6.10a / 6.10b), kN/m",s_m:"Lenkimo momentas M, kNm",s_v:"Skersinė jėga V, kN",s_d:"Įlinkis / leistinas, mm",s_ok:"pakankama",s_bad:"nepakankama",
 snow_miss:"Sniego patikrai trūksta: ",
 snow_note:"Supaprastintas skaičiavimas: sija tarp kraigo ir sienos, vienas tarpatramis, apkrovų deriniai pagal NS-EN 1990 (6.10a: 1,35G + 1,05S; 6.10b: 1,2G + 1,5S – reikia patikrinti su inžinieriumi). Vėjas (plėšimas, stabilumas) NESKAIČIUOJAMAS – jį ir galutinį sprendimą pagal TEK17 § 10-2 turi patvirtinti statybos inžinierius (RIB).",
+add_w:"+ Langas",add_d:"+ Durys",o_win:"Langas",o_door:"Durys",o_del:"Šalinti",o_wall:"Siena",o_st:"Aukštas",o_pos:"Nuo kampo, m",o_w:"Plotis, m",o_h:"Aukštis, m",o_sill:"Palangė, m",
+wA:"A – priekinė (ilgoji)",wB:"B – galinė (ilgoji)",wC:"C – kairė (frontas)",wD:"D – dešinė (frontas)",
+open_hint:"Atstumas – nuo kairiojo sienos kampo (žiūrint į sieną iš lauko) iki angos krašto. A ir B – namo ilgis, C ir D – plotis. Sienų raidės matomos 3D vaizde.",
+o_bad:"Netelpa į sieną: ",o_over:"Persidengia: ",
 h_open:"Angos",win_n:"Langų skaičius",win_w:"Lango plotis, m",win_h:"Lango aukštis, m",door_n:"Durų skaičius",door_w:"Durų plotis, m",door_h:"Durų aukštis, m",
 h_panel:"Plokštė ir izoliacija",pw:"Plokštės plotis, m",ph:"Plokštės ilgis, m",lam:"Šerdies λ, W/(m·K)",dw:"Sienos šerdis, mm",dr:"Stogo šerdis, mm",df:"Grindų šerdis, mm",
 lam_hint:"λ – tiekėjo nurodytas akmens vatos šilumos laidumas (deklaracijoje, DoP). Įvedus λ, skaičiuoklė parodo, kokio storio šerdies reikia pagal TEK17.",
@@ -295,13 +316,17 @@ no:{title:"HEIMSTAD · SIP-kalkulator",
 subtitle:"Hvor mange SIP-elementer huset trenger, hvor tykk kjerne TEK17 krever og hva det vil koste i Norge. Eksempelhus 9,6 × 7,2 m – endre til dine mål.",
 h_house:"Huset",len:"Lengde, m",wid:"Bredde, m",storeys:"Antall etasjer",wallh:"Vegghøyde per etasje, m",floor:"Gulv i 1. etasje",f_sip:"SIP-gulv",f_slab:"Svensk plate (uten SIP)",mid:"Etasjeskiller i SIP",
 h_roof:"Tak (saltak)",pitch:"Takvinkel, °",over:"Takutstikk, m",
-h_3d:"3D-visning",v3d_note:"Drei med mus eller finger, zoom med hjulet. Hver stripe er ett element; mørke linjer i taket er I-bjelker mellom elementene. Vinduer og dører vises ikke (plasseringen legges ikke inn).",
+h_3d:"3D-visning",v3d_note:"Drei med mus eller finger, zoom med hjulet. Hver stripe er ett element; mørke linjer i taket er I-bjelker mellom elementene. Blå er vinduer, brune er dører, etter angitt plassering.",
 h_beam:"I-bjelke i tak og laster",jh:"I-bjelkens høyde, mm",mrd:"Bjelkens Mrd, kNm",vrd:"Bjelkens Vrd, kN",ei:"Bjelkens EI, kNm²",sk:"Snølast sk, kN/m²",gk:"Takets egenvekt, kN/m²",defl:"Nedbøyningsgrense L/…",
 beam_hint:"Bjelkedata fra produsentens (ShellBau) ytelseserklæring eller sertifikat. sk etter byggestedets kommune (NS-EN 1991-1-3, nasjonalt tillegg). Nedbøyningsgrensen settes av ingeniør. Bjelkeavstand = elementbredde.",
 h_snow:"Takbjelke: snø (foreløpig kontroll)",show_price:"Vis priskalkulasjon",
 s_span:"Spenn horisontalt / langs taket, m",s_mu:"Formfaktor μ1",s_snow:"Snø på tak, kN/m²",s_w:"Dimensjonerende last per bjelke (6.10a / 6.10b), kN/m",s_m:"Bøyemoment M, kNm",s_v:"Skjærkraft V, kN",s_d:"Nedbøyning / tillatt, mm",s_ok:"tilstrekkelig",s_bad:"ikke tilstrekkelig",
 snow_miss:"For snøkontroll mangler: ",
 snow_note:"Forenklet: bjelke mellom møne og vegg, ett spenn, lastkombinasjoner etter NS-EN 1990 (6.10a: 1,35G + 1,05S; 6.10b: 1,2G + 1,5S – må kontrolleres av ingeniør). Vind (avløft, stabilitet) er IKKE beregnet – dette og endelig løsning etter TEK17 § 10-2 må bekreftes av rådgivende ingeniør (RIB).",
+add_w:"+ Vindu",add_d:"+ Dør",o_win:"Vindu",o_door:"Dør",o_del:"Fjern",o_wall:"Vegg",o_st:"Etasje",o_pos:"Fra hjørnet, m",o_w:"Bredde, m",o_h:"Høyde, m",o_sill:"Brystning, m",
+wA:"A – front (langvegg)",wB:"B – bak (langvegg)",wC:"C – venstre (gavl)",wD:"D – høyre (gavl)",
+open_hint:"Avstanden måles fra veggens venstre hjørne (sett utenfra) til åpningens kant. A og B er husets lengde, C og D bredden. Veggbokstavene vises i 3D-visningen.",
+o_bad:"Får ikke plass i veggen: ",o_over:"Overlapper: ",
 h_open:"Åpninger",win_n:"Antall vinduer",win_w:"Vindusbredde, m",win_h:"Vindushøyde, m",door_n:"Antall dører",door_w:"Dørbredde, m",door_h:"Dørhøyde, m",
 h_panel:"Element og isolasjon",pw:"Elementbredde, m",ph:"Elementlengde, m",lam:"Kjernens λ, W/(m·K)",dw:"Veggkjerne, mm",dr:"Takkjerne, mm",df:"Gulvkjerne, mm",
 lam_hint:"λ er steinullens varmekonduktivitet fra leverandøren (ytelseserklæring, DoP). Med λ viser kalkulatoren hvor tykk kjerne TEK17 krever.",
@@ -318,6 +343,20 @@ h_cost:"Pris",mat:"Elementer",del:"Frakt",trucks:"trailere",sub:"Kostpris",mk:"P
 need:"For å beregne pris mangler: ",
 foot:"HEIMSTAD · Nordic Wool SIP AS (under stiftelse), Trøndelag. Kalkulatoren viser veiledende mengder og er ikke en ingeniørberegning, byggetillatelse eller et tilbud."}};
 let lang="lt";
+let OPEN=[{t:"d",wall:"A",st:1,pos:1.2,w:1.0,h:2.1,sill:0},{t:"w",wall:"A",st:1,pos:3.6,w:1.2,h:1.2,sill:0.9},{t:"w",wall:"A",st:1,pos:6.6,w:1.2,h:1.2,sill:0.9},
+  {t:"w",wall:"B",st:1,pos:1.8,w:1.2,h:1.2,sill:0.9},{t:"w",wall:"B",st:1,pos:5.4,w:2.4,h:1.2,sill:0.9},{t:"w",wall:"C",st:1,pos:3.0,w:1.2,h:1.2,sill:0.9},{t:"d",wall:"D",st:1,pos:3.1,w:1.0,h:2.1,sill:0}];
+function renderOpen(){
+  const t=T[lang],box=$("olist");box.innerHTML="";
+  OPEN.forEach((o,i)=>{const r=document.createElement("div");r.className="orow";
+    const fld=(k,lab,step)=>`<label><span>${lab}</span><input data-k="${k}" type="number" step="${step}" min="0" value="${o[k]}"></label>`;
+    r.innerHTML=`<div class="otype">${i+1}. ${o.t==="w"?t.o_win:t.o_door}<button type="button" class="del">${t.o_del}</button></div>
+      <label><span>${t.o_wall}</span><select data-k="wall">${["A","B","C","D"].map(w=>`<option value="${w}"${o.wall===w?" selected":""}>${t["w"+w]}</option>`).join("")}</select></label>
+      <label><span>${t.o_st}</span><select data-k="st"><option value="1"${o.st==1?" selected":""}>1</option><option value="2"${o.st==2?" selected":""}>2</option></select></label>
+      ${fld("pos",t.o_pos,0.1)}${fld("w",t.o_w,0.05)}${fld("h",t.o_h,0.05)}${o.t==="w"?fld("sill",t.o_sill,0.05):""}`;
+    r.querySelectorAll("[data-k]").forEach(e=>e.addEventListener("input",()=>{const k=e.dataset.k;o[k]=k==="wall"?e.value:(parseFloat(e.value)||0);calc()}));
+    r.querySelector(".del").onclick=()=>{OPEN.splice(i,1);renderOpen();calc()};
+    box.appendChild(r)});
+}
 const $=id=>document.getElementById(id);
 const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:null};
 const f=(x,d=1)=>x==null?"–":x.toLocaleString(lang==="lt"?"lt-LT":"nb-NO",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -327,7 +366,7 @@ function applyLang(){
   const t=T[lang];document.documentElement.lang=lang==="lt"?"lt":"nb";
   document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;if(t[k]!=null)e.textContent=t[k]});
   $("lt").setAttribute("aria-pressed",lang==="lt");$("no").setAttribute("aria-pressed",lang==="no");
-  document.title=t.title;calc();
+  document.title=t.title;renderOpen();calc();
 }
 function calc(){
   const t=T[lang];
@@ -342,7 +381,13 @@ function calc(){
   let gP=0;const n=Math.ceil(W/pw-1e-9);
   for(let i=0;i<n;i++){const x=Math.min((i+0.5)*pw,W-0.0001);const h=Math.min(x,W-x)*Math.tan(a)+pw/2*Math.tan(a);gP+=Math.max(1,Math.ceil(h/ph-1e-9));}
   gP*=2;const gArea=W*W*Math.tan(a)/2;
-  const open=(num("WN")||0)*(num("WW")||0)*(num("WH")||0)+(num("DN")||0)*(num("DW")||0)*(num("DH")||0);
+  const open=OPEN.reduce((s,o)=>s+o.w*o.h,0);
+  // opening checks
+  const wl=k=>(k==="A"||k==="B")?L:W,bad=[],over=[];
+  OPEN.forEach((o,i)=>{const n=(o.t==="w"?t.o_win:t.o_door)+" "+(i+1);
+    if(o.pos<0||o.pos+o.w>wl(o.wall)+1e-9||o.st>S||o.sill+o.h>H+1e-9)bad.push(n);
+    OPEN.forEach((q,j)=>{if(j>i&&q.wall===o.wall&&q.st===o.st&&o.pos<q.pos+q.w&&q.pos<o.pos+o.w&&o.sill<q.sill+q.h&&q.sill<o.sill+o.h)over.push(n+"–"+(j+1))})});
+  $("openWarn").textContent=(bad.length?t.o_bad+bad.join(", ")+". ":"")+(over.length?t.o_over+over.join(", ")+".":"");
   // roof
   const R=(W/2+o)/Math.cos(a),RL=L+2*o;
   const roofPanels=2*Math.ceil(RL/pw-1e-9)*Math.ceil(R/ph-1e-9),roofArea=2*R*RL;
@@ -383,7 +428,7 @@ function calc(){
     $("snowMiss").textContent="";
   }else $("snowMiss").textContent=t.snow_miss+sm.join(", ")+".";
   $("snow").innerHTML=sh;
-  try{build3d({L,W,S,H,pw,ph,a,o,floor,tw:Math.max(0.1,(num("DWALL")||200)/1000),tr:Math.max(0.1,(num("JH")||num("DROOF")||250)/1000)})}catch(e){console.error(e)}
+  try{build3d({open:OPEN,L,W,S,H,pw,ph,a,o,floor,tw:Math.max(0.1,(num("DWALL")||200)/1000),tr:Math.max(0.1,(num("JH")||num("DROOF")||250)/1000)})}catch(e){console.error(e)}
   const showPrice=$("priceBox").open;$("costBox").hidden=!showPrice;
   // cost (by purchased panel area)
   const cw=num("CW"),cr=num("CR"),cf=num("CF"),tr=num("TR"),cap=num("CAP"),mk=num("MK"),rate=num("RATE");
@@ -399,10 +444,12 @@ function calc(){
     $("k_price").textContent=rate?"NOK "+f(gross*rate,0):"€ "+f(gross,0);$("miss").textContent="";
   }else{$("k_price").textContent="–";$("miss").textContent=t.need+miss.join(", ")+".";}
   $("cost").innerHTML=html;
-  try{const s={};document.querySelectorAll("input,select").forEach(e=>s[e.id]=e.type==="checkbox"?e.checked:e.value);localStorage.setItem("heimstad-sip",JSON.stringify({s,lang}))}catch(e){}
+  try{const s={};document.querySelectorAll("input,select").forEach(e=>{if(e.id)s[e.id]=e.type==="checkbox"?e.checked:e.value});localStorage.setItem("heimstad-sip",JSON.stringify({s,lang,open:OPEN}))}catch(e){}
 }
-try{const d=JSON.parse(localStorage.getItem("heimstad-sip")||"null");if(d){Object.entries(d.s).forEach(([k,v])=>{const e=$(k);if(e){if(e.type==="checkbox")e.checked=v;else e.value=v}});lang=d.lang||lang}}catch(e){}
-document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));
+try{const d=JSON.parse(localStorage.getItem("heimstad-sip")||"null");if(d){Object.entries(d.s).forEach(([k,v])=>{const e=$(k);if(e){if(e.type==="checkbox")e.checked=v;else e.value=v}});lang=d.lang||lang;if(Array.isArray(d.open))OPEN=d.open}}catch(e){}
+document.querySelectorAll("input[id],select[id]").forEach(e=>e.addEventListener("input",calc));
+$("addW").onclick=()=>{OPEN.push({t:"w",wall:"A",st:1,pos:0.6,w:1.2,h:1.2,sill:0.9});renderOpen();calc()};
+$("addD").onclick=()=>{OPEN.push({t:"d",wall:"A",st:1,pos:0.6,w:1.0,h:2.1,sill:0});renderOpen();calc()};
 $("priceBox").addEventListener("toggle",calc);
 $("lt").onclick=()=>{lang="lt";applyLang()};$("no").onclick=()=>{lang="no";applyLang()};
 applyLang();
