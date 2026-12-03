@@ -64,6 +64,19 @@ tr.total td{font-weight:600;border-bottom:2px solid var(--accent)}
 .orow input,.orow select{font-size:14px;padding:6px 7px}
 .obtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .obtns button{font:500 14px var(--body);border:1px solid var(--cta);background:var(--cta);color:var(--bg);border-radius:6px;padding:8px 14px;cursor:pointer}
+#repBox{margin-top:16px}
+#report{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+#report h3{font-family:var(--display);color:var(--accent);margin:18px 0 8px;font-size:17px}
+#report h3:first-child{margin-top:0}
+#report .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 16px;font-size:14px}
+#report table{font-size:13px}
+#report .tag{font:600 12px var(--mono);color:var(--accent)}
+@media print{
+  body{background:#fff;color:#000}
+  .wrap>header,.grid,footer{display:none!important}
+  #report{display:block!important;border:0;padding:0}
+  #report table{page-break-inside:auto} #report tr{page-break-inside:avoid}
+}
 details#priceBox{margin-top:16px}
 details#priceBox>summary{cursor:pointer;font:500 13px var(--body);color:var(--cta);padding:8px 0}
 footer{margin-top:24px;font-size:12px;color:var(--muted);max-width:80ch}
@@ -202,8 +215,26 @@ footer{margin-top:24px;font-size:12px;color:var(--muted);max-width:80ch}
     <div class="tbl"><table><tbody id="cost"></tbody></table></div>
     <p class="missing" id="miss"></p>
   </section>
+
+  <section id="repBox">
+    <h2 data-t="h_rep"></h2>
+    <div class="fields">
+      <label><span data-t="c_name"></span><input id="CN" type="text"></label>
+      <label><span data-t="c_addr"></span><input id="CA" type="text"></label>
+    </div>
+    <div class="obtns">
+      <button type="button" id="mkRep" data-t="b_rep"></button>
+      <button type="button" id="prRep" data-t="b_print"></button>
+      <button type="button" id="dlJson" data-t="b_json"></button>
+      <button type="button" id="cpJson" data-t="b_copy"></button>
+    </div>
+    <p class="hint" data-t="rep_hint"></p>
+    <p class="hint" id="repMsg" role="status"></p>
+  </section>
 </div>
 </div>
+
+<article id="report" hidden></article>
 
 <footer data-t="foot"></footer>
 </div>
@@ -293,6 +324,11 @@ h_snow:"Stogo sija: sniegas (išankstinis patikrinimas)",show_price:"Rodyti kain
 s_span:"Tarpatramis horizontaliai / šlaitu, m",s_mu:"Formos koef. μ1",s_snow:"Sniegas ant stogo, kN/m²",s_w:"Projektinė apkrova sijai (6.10a / 6.10b), kN/m",s_m:"Lenkimo momentas M, kNm",s_v:"Skersinė jėga V, kN",s_d:"Įlinkis / leistinas, mm",s_ok:"pakankama",s_bad:"nepakankama",
 snow_miss:"Sniego patikrai trūksta: ",
 snow_note:"Supaprastintas skaičiavimas: sija tarp kraigo ir sienos, vienas tarpatramis, apkrovų deriniai pagal NS-EN 1990 (6.10a: 1,35G + 1,05S; 6.10b: 1,2G + 1,5S – reikia patikrinti su inžinieriumi). Vėjas (plėšimas, stabilumas) NESKAIČIUOJAMAS – jį ir galutinį sprendimą pagal TEK17 § 10-2 turi patvirtinti statybos inžinierius (RIB).",
+h_rep:"Projektas gamybai ir konstruktoriui",c_name:"Klientas / projekto pavadinimas",c_addr:"Statybos adresas",
+b_rep:"Parengti projekto suvestinę",b_print:"Spausdinti / išsaugoti PDF",b_json:"Atsisiųsti duomenis (JSON)",b_copy:"Kopijuoti duomenis",
+rep_hint:"Suvestinėje – visi matmenys, angos, sunumeruotos plokštės su išpjovomis, stogo I sijos ir patikrinimai. Spausdinkite arba išsaugokite PDF ir siųskite konstruktoriui; JSON failas – duomenys gamybos programai.",
+r_made:"Suvestinė parengta – žr. apačioje.",r_copied:"Duomenys nukopijuoti.",r_nocopy:"Nukopijuoti nepavyko – pažymėkite tekstą suvestinės apačioje.",r_noprint:"Spausdinti šiame peržiūros lange negalima – atidarykite skaičiuoklę svetainėje (GitHub) ir spauskite dar kartą.",
+r_title:"Projekto suvestinė",r_idnote:"Nr.: siena + aukštas – eilė – plokštė (A1-1-01 = siena A, 1 aukštas, 1 eilė, 1 plokštė iš kairės). G – frontonas, R1/R2 – stogo šlaitai, F1 – grindys, F2 – tarpaukštinė perdanga.",r_date:"Data",r_house:"Namas",r_panels:"Plokščių sąrašas gamybai",r_id:"Nr.",r_part:"Vieta",r_size:"Dydis, mm",r_cut:"Išpjovos (x, y nuo apatinio kairiojo kampo; plotis × aukštis), mm",r_roof:"Stogas ir I sijos",r_joists:"I sijos",r_pcs:"vnt.",r_len:"ilgis",r_checks:"Patikrinimai",r_eng:"Konstruktoriaus patvirtinimas (RIB): ____________________   Data: __________",r_full:"pilna",r_trap:"trapecija, kraštų aukščiai",r_slope:"šlaitas",
 add_w:"+ Langas",add_d:"+ Durys",o_win:"Langas",o_door:"Durys",o_del:"Šalinti",o_wall:"Siena",o_st:"Aukštas",o_pos:"Nuo kampo, m",o_w:"Plotis, m",o_h:"Aukštis, m",o_sill:"Palangė, m",
 wA:"A – priekinė (ilgoji)",wB:"B – galinė (ilgoji)",wC:"C – kairė (frontas)",wD:"D – dešinė (frontas)",
 open_hint:"Atstumas – nuo kairiojo sienos kampo (žiūrint į sieną iš lauko) iki angos krašto. A ir B – namo ilgis, C ir D – plotis. Sienų raidės matomos 3D vaizde.",
@@ -323,6 +359,11 @@ h_snow:"Takbjelke: snø (foreløpig kontroll)",show_price:"Vis priskalkulasjon",
 s_span:"Spenn horisontalt / langs taket, m",s_mu:"Formfaktor μ1",s_snow:"Snø på tak, kN/m²",s_w:"Dimensjonerende last per bjelke (6.10a / 6.10b), kN/m",s_m:"Bøyemoment M, kNm",s_v:"Skjærkraft V, kN",s_d:"Nedbøyning / tillatt, mm",s_ok:"tilstrekkelig",s_bad:"ikke tilstrekkelig",
 snow_miss:"For snøkontroll mangler: ",
 snow_note:"Forenklet: bjelke mellom møne og vegg, ett spenn, lastkombinasjoner etter NS-EN 1990 (6.10a: 1,35G + 1,05S; 6.10b: 1,2G + 1,5S – må kontrolleres av ingeniør). Vind (avløft, stabilitet) er IKKE beregnet – dette og endelig løsning etter TEK17 § 10-2 må bekreftes av rådgivende ingeniør (RIB).",
+h_rep:"Prosjekt til produksjon og RIB",c_name:"Kunde / prosjektnavn",c_addr:"Byggeadresse",
+b_rep:"Lag prosjektsammendrag",b_print:"Skriv ut / lagre PDF",b_json:"Last ned data (JSON)",b_copy:"Kopier data",
+rep_hint:"Sammendraget har alle mål, åpninger, nummererte elementer med utsparinger, I-bjelker i taket og kontroller. Skriv ut eller lagre som PDF og send til RIB; JSON-filen er data til produksjonsprogrammet.",
+r_made:"Sammendraget er laget – se nederst.",r_copied:"Data er kopiert.",r_nocopy:"Kunne ikke kopiere – merk teksten nederst i sammendraget.",r_noprint:"Utskrift går ikke i denne forhåndsvisningen – åpne kalkulatoren på nettsiden (GitHub) og trykk igjen.",
+r_title:"Prosjektsammendrag",r_idnote:"Nr.: vegg + etasje – rad – element (A1-1-01 = vegg A, 1. etasje, rad 1, element 1 fra venstre). G – gavl, R1/R2 – takflater, F1 – gulv, F2 – etasjeskiller.",r_date:"Dato",r_house:"Hus",r_panels:"Elementliste til produksjon",r_id:"Nr.",r_part:"Plassering",r_size:"Mål, mm",r_cut:"Utsparinger (x, y fra nedre venstre hjørne; bredde × høyde), mm",r_roof:"Tak og I-bjelker",r_joists:"I-bjelker",r_pcs:"stk.",r_len:"lengde",r_checks:"Kontroller",r_eng:"Kontrollert av RIB: ____________________   Dato: __________",r_full:"hel",r_trap:"trapes, kanthøyder",r_slope:"takflate",
 add_w:"+ Vindu",add_d:"+ Dør",o_win:"Vindu",o_door:"Dør",o_del:"Fjern",o_wall:"Vegg",o_st:"Etasje",o_pos:"Fra hjørnet, m",o_w:"Bredde, m",o_h:"Høyde, m",o_sill:"Brystning, m",
 wA:"A – front (langvegg)",wB:"B – bak (langvegg)",wC:"C – venstre (gavl)",wD:"D – høyre (gavl)",
 open_hint:"Avstanden måles fra veggens venstre hjørne (sett utenfra) til åpningens kant. A og B er husets lengde, C og D bredden. Veggbokstavene vises i 3D-visningen.",
@@ -368,6 +409,50 @@ function applyLang(){
   $("lt").setAttribute("aria-pressed",lang==="lt");$("no").setAttribute("aria-pressed",lang==="no");
   document.title=t.title;renderOpen();calc();
 }
+let LAST=null;
+const mm=x=>Math.round(x*1000);
+function makePanels(c){
+  const {L,W,S,H,pw,ph,a,o,floor,mid,open}=c,P=[],t=Math.tan(a),pad=n=>String(n).padStart(2,"0");
+  const len={A:L,B:L,C:W,D:W};
+  ["A","B","C","D"].forEach(w=>{for(let s=1;s<=S;s++){for(let row=0;row*ph<H-1e-9;row++){
+    const v0=row*ph,h=Math.min(ph,H-v0);
+    for(let i=0;i*pw<len[w]-1e-9;i++){const u0=i*pw,ww=Math.min(pw,len[w]-u0),cuts=[];
+      open.filter(q=>q.wall===w&&q.st===s).forEach((q,qi)=>{
+        const x0=Math.max(u0,q.pos),x1=Math.min(u0+ww,q.pos+q.w),y0=Math.max(v0,q.sill),y1=Math.min(v0+h,q.sill+q.h);
+        if(x1>x0+1e-6&&y1>y0+1e-6)cuts.push({x:mm(x0-u0),y:mm(y0-v0),w:mm(x1-x0),h:mm(y1-y0),op:(q.t==="w"?"L":"D")+(open.indexOf(q)+1)})});
+      P.push({id:`${w}${s}-${row+1}-${pad(i+1)}`,part:"wall",wall:w,storey:s,w:mm(ww),h:mm(h),cuts});}
+  }}});
+  ["C","D"].forEach(w=>{const n=Math.ceil(W/pw-1e-9);for(let i=0;i<n;i++){const z0=i*pw,z1=Math.min(W,z0+pw),hz=z=>Math.min(z,W-z)*t;
+    const hl=hz(z0),hr=hz(z1),hm=(z0<W/2&&z1>W/2)?hz(W/2):Math.max(hl,hr);
+    const rows=Math.max(1,Math.ceil(hm/ph-1e-9));for(let r=0;r<rows;r++)P.push({id:`${w}G-${r+1}-${pad(i+1)}`,part:"gable",wall:w,w:mm(z1-z0),h:mm(Math.min(ph,hm-r*ph)),edges:[mm(Math.max(0,Math.min(ph,hl-r*ph))),mm(Math.max(0,Math.min(ph,hr-r*ph)))],peak:hm>Math.max(hl,hr)+1e-6?mm(Math.min(ph,hm-r*ph)):null,cuts:[]});}});
+  const R=(W/2+o)/Math.cos(a),RL=L+2*o,nr=Math.ceil(RL/pw-1e-9),nl=Math.ceil(R/ph-1e-9);
+  [1,2].forEach(sl=>{for(let i=0;i<nr;i++)for(let k=0;k<nl;k++)P.push({id:`R${sl}-${k+1}-${pad(i+1)}`,part:"roof",slope:sl,w:mm(Math.min(pw,RL-i*pw)),h:mm(Math.min(ph,R-k*ph)),cuts:[]});});
+  const fl=(pre)=>{const nx=Math.ceil(L/pw-1e-9),nz=Math.ceil(W/ph-1e-9);for(let i=0;i<nx;i++)for(let k=0;k<nz;k++)P.push({id:`${pre}-${k+1}-${pad(i+1)}`,part:"floor",w:mm(Math.min(pw,L-i*pw)),h:mm(Math.min(ph,W-k*ph)),cuts:[]})};
+  if(floor==="sip")fl("F1");if(mid)fl("F2");
+  return {panels:P,joists:{perSlope:nr+1,total:2*(nr+1),length:mm(R)}};
+}
+function buildReport(){
+  if(!LAST)return null;const t=T[lang],c=LAST,{panels,joists}=makePanels(c),d=new Date().toISOString().slice(0,10);
+  const wn=w=>t["w"+w],partName=p=>p.part==="wall"?`${wn(p.wall)}, ${p.storey} a.`:p.part==="gable"?`${wn(p.wall)}`:p.part==="roof"?`${t.r_slope} ${p.slope}`:t.gfloor;
+  const sz=p=>p.part==="gable"?`${p.w} × ${t.r_trap} ${p.edges[0]} / ${p.edges[1]}${p.peak?" (max "+p.peak+")":""}`:`${p.w} × ${p.h}`;
+  const rows=panels.map(p=>`<tr><td class="tag">${p.id}</td><td>${partName(p)}</td><td class="n">${sz(p)}</td><td>${p.cuts.map(x=>`${x.op}: ${x.x}, ${x.y}; ${x.w} × ${x.h}`).join("<br>")||""}</td></tr>`).join("");
+  const ops=c.open.map((q,i)=>`<tr><td class="tag">${q.t==="w"?"L":"D"}${i+1}</td><td>${q.t==="w"?t.o_win:t.o_door}</td><td>${wn(q.wall)}, ${q.st} a.</td><td class="n">${mm(q.pos)}</td><td class="n">${mm(q.w)} × ${mm(q.h)}</td><td class="n">${mm(q.sill)}</td></tr>`).join("");
+  const html=`<h3>HEIMSTAD · ${t.r_title}</h3>
+  <div class="meta"><div><b>${t.c_name}:</b> ${esc($("CN").value)||"—"}</div><div><b>${t.c_addr}:</b> ${esc($("CA").value)||"—"}</div><div><b>${t.r_date}:</b> ${d}</div></div>
+  <h3>${t.r_house}</h3>
+  <div class="meta"><div>${t.len}: ${f(c.L,2)}</div><div>${t.wid}: ${f(c.W,2)}</div><div>${t.storeys}: ${c.S}</div><div>${t.wallh}: ${f(c.H,2)}</div><div>${t.pitch}: ${f(c.deg,0)}</div><div>${t.over}: ${f(c.o,2)}</div><div>${t.floor}: ${c.floor==="sip"?t.f_sip:t.f_slab}</div><div>${t.pw}/${t.ph}: ${mm(c.pw)} / ${mm(c.ph)} mm</div><div>${t.dw}: ${c.dw??"—"}</div><div>${t.jh}: ${c.jh??"—"}</div></div>
+  <h3>${t.h_open}</h3><div class="tbl"><table><thead><tr><th>${t.r_id}</th><th></th><th>${t.o_wall}</th><th class="n">${t.o_pos.replace(", m","")}, mm</th><th class="n">${t.r_size}</th><th class="n">${t.o_sill.replace(", m","")}, mm</th></tr></thead><tbody>${ops}</tbody></table></div>
+  <h3>${t.h_qty}</h3><div class="tbl"><table>${$("qty").innerHTML}</table></div>
+  <h3>${t.r_panels} (${panels.length} ${t.r_pcs})</h3><p class="note">${t.r_idnote}</p>
+  <div class="tbl"><table><thead><tr><th>${t.r_id}</th><th>${t.r_part}</th><th class="n">${t.r_size}</th><th>${t.r_cut}</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <h3>${t.r_roof}</h3><p>${t.r_joists}: ${joists.total} ${t.r_pcs} (${joists.perSlope} × 2), ${t.r_len} ${joists.length} mm.</p>
+  <h3>${t.r_checks}</h3><div class="tbl"><table>${$("ut").innerHTML}</table></div><div class="tbl"><table>${$("snow").innerHTML}</table></div>
+  <p class="note">${t.u_note}</p><p class="note">${t.snow_note}</p><p class="note">${t.foot}</p>
+  <p style="margin-top:28px">${t.r_eng}</p>`;
+  const data={project:{name:$("CN").value,address:$("CA").value,date:d,tool:"HEIMSTAD SIP kalkulator"},house:{length_m:c.L,width_m:c.W,storeys:c.S,wall_height_m:c.H,roof_pitch_deg:c.deg,overhang_m:c.o,floor:c.floor,mid_floor_sip:c.mid,panel_w_mm:mm(c.pw),panel_h_mm:mm(c.ph),wall_core_mm:c.dw,ijoist_h_mm:c.jh,lambda:c.lam,snow_sk:c.sk},openings:c.open.map((q,i)=>({id:(q.t==="w"?"L":"D")+(i+1),...q})),panels,roof_joists:joists};
+  return {html,data};
+}
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 function calc(){
   const t=T[lang];
   const L=num("L")||0,W=num("W")||0,S=parseInt($("S").value),H=num("H")||0,pw=num("PW")||0.6,ph=num("PH")||2.8;
@@ -444,10 +529,20 @@ function calc(){
     $("k_price").textContent=rate?"NOK "+f(gross*rate,0):"€ "+f(gross,0);$("miss").textContent="";
   }else{$("k_price").textContent="–";$("miss").textContent=t.need+miss.join(", ")+".";}
   $("cost").innerHTML=html;
+  LAST={L,W,S,H,pw,ph,a,deg:num("P")||0,o,floor,mid,open:OPEN,dw:num("DWALL"),jh:num("JH"),lam:num("LAM"),sk:num("SK")};
+  if(!$("report").hidden){const r=buildReport();$("report").innerHTML=r.html}
   try{const s={};document.querySelectorAll("input,select").forEach(e=>{if(e.id)s[e.id]=e.type==="checkbox"?e.checked:e.value});localStorage.setItem("heimstad-sip",JSON.stringify({s,lang,open:OPEN}))}catch(e){}
 }
 try{const d=JSON.parse(localStorage.getItem("heimstad-sip")||"null");if(d){Object.entries(d.s).forEach(([k,v])=>{const e=$(k);if(e){if(e.type==="checkbox")e.checked=v;else e.value=v}});lang=d.lang||lang;if(Array.isArray(d.open))OPEN=d.open}}catch(e){}
 document.querySelectorAll("input[id],select[id]").forEach(e=>e.addEventListener("input",calc));
+const say=k=>{$("repMsg").textContent=T[lang][k]};
+$("mkRep").onclick=()=>{const r=buildReport();$("report").innerHTML=r.html;$("report").hidden=false;say("r_made");$("report").scrollIntoView({behavior:"smooth"})};
+$("prRep").onclick=()=>{const r=buildReport();$("report").innerHTML=r.html;$("report").hidden=false;
+  const before=Date.now();try{window.print()}catch(e){}if(Date.now()-before<50)say("r_noprint")};
+$("dlJson").onclick=()=>{const r=buildReport();const b=new Blob([JSON.stringify(r.data,null,2)],{type:"application/json"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="heimstad-projektas-"+(r.data.project.date)+".json";document.body.appendChild(a);a.click();a.remove()};
+$("cpJson").onclick=()=>{const r=buildReport(),txt=JSON.stringify(r.data,null,2);
+  try{navigator.clipboard.writeText(txt).then(()=>say("r_copied"),()=>say("r_nocopy"))}catch(e){say("r_nocopy")}};
 $("addW").onclick=()=>{OPEN.push({t:"w",wall:"A",st:1,pos:0.6,w:1.2,h:1.2,sill:0.9});renderOpen();calc()};
 $("addD").onclick=()=>{OPEN.push({t:"d",wall:"A",st:1,pos:0.6,w:1.0,h:2.1,sill:0});renderOpen();calc()};
 $("priceBox").addEventListener("toggle",calc);
