@@ -345,6 +345,16 @@ main .section:not(.ground-inverse) :is(h1,h2,h3), .hero h1 { color: #2a241c; }
 .cartsum, .calc { background: #ead9bd; }
 header.nav, header.nav .nav__bar { background: #23302a; }
 .tbl th, .tbl td { border-color: #e2d3bb; }
+
+/* Fixes 2026-12-07: nav crowding, catalog width, calculator height */
+@media (min-width:1024px) and (max-width:1279px){
+  header.nav .cartbtn [data-t="cart_btn"]{display:none}
+  header.nav .nav__link{padding-inline:8px}
+  header.nav .nav__links{gap:0}
+}
+@media (min-width:1024px) and (max-width:1149px){ header.nav .nav__link{padding-inline:6px;font-size:14px} header.nav .nav__logo svg{width:120px;height:auto} }
+@media (max-width:1279px){ .catalog{grid-template-columns:minmax(0,1fr)} }
+@media (min-width:1024px){ .calc iframe{height:auto;min-height:1200px} }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -771,10 +781,10 @@ function layers(label,opt={}){const k=opt.k||34,P=mk(k),Y=opt.Y||1.5,gap=opt.gap
     }else s+=box(P,x0,0,0,x1,Y,Z,cls);
     if(l.c==="clad")for(let y=0.15;y<Y;y+=0.15)s+=line(P,[x1,y,0],[x1,y,Z],"d-seam");
     if(l.c==="osb")for(let i2=0;i2<14;i2++){const y=0.1+((i2*37)%13)/13*(Y-0.2),z=0.2+((i2*53)%17)/17*(Z-0.4);s+=line(P,[x1,y,z],[x1,y+0.12,z+0.05],"d-osb")}
-    tops.push(P(x0+l.t/2,0,Z));all.push([x0,0,0],[x1,Y,Z],[x1,Y,0],[x0,0,Z],[x0+l.t/2,0,Z+0.95],[x0,Y,-0.75]);x=x1+gap});
+    tops.push(P(x0+l.t/2,0,Z));all.push([x0,0,0],[x1,Y,Z],[x1,Y,0],[x0,0,Z],[x0+l.t/2,0,Z+1.9],[x0,Y,-0.75]);x=x1+gap});
   /* number tags above */
   if(opt.noTags)tops.length=0;
-  tops.forEach((p,i)=>{const ty=p[1]-26-(i%2)*0;s+=`<line class="d-tagl" x1="${p[0].toFixed(1)}" y1="${(p[1]-3).toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${(ty+9).toFixed(1)}"/><circle class="d-tag" cx="${p[0].toFixed(1)}" cy="${ty.toFixed(1)}" r="9"/><text class="d-tagt" x="${p[0].toFixed(1)}" y="${(ty+3.6).toFixed(1)}">${i+1}</text>`});
+  tops.forEach((p,i)=>{const ty=p[1]-26-(i%2)*32;s+=`<line class="d-tagl" x1="${p[0].toFixed(1)}" y1="${(p[1]-3).toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${(ty+9).toFixed(1)}"/><circle class="d-tag" cx="${p[0].toFixed(1)}" cy="${ty.toFixed(1)}" r="9"/><text class="d-tagt" x="${p[0].toFixed(1)}" y="${(ty+3.6).toFixed(1)}">${i+1}</text>`});
   const a=P(0,Y,0),b=P(x-gap,Y,0);
   s+=`<text class="d-side-t" x="${(a[0]-4).toFixed(1)}" y="${(a[1]+22).toFixed(1)}">${label[0]}</text><text class="d-side-t" x="${(b[0]+4).toFixed(1)}" y="${(b[1]+22).toFixed(1)}" text-anchor="end">${label[1]}</text>`;
   return wrap(P,s,all,label[2],12)}
@@ -1016,7 +1026,7 @@ function render(){
   /* docs, rules, faq */
   {const tb=$("docs");tb.innerHTML="";const th=el("thead"),tr=el("tr");[Dd.docsHead[0],Dd.docsHead[1]].forEach(h=>tr.appendChild(el("th",null,h)));th.appendChild(tr);tb.appendChild(th);const bd=el("tbody");
     Dd.docs.forEach(r=>{const tr=el("tr");const a1=el("td");a1.appendChild(el("span",null,r[0]));if(r[2])a1.appendChild(el("small","muted",r[2]));const [k,t]=String(r[1]).split("|");const a2=el("td");a2.appendChild(el("span","chip chip--"+k,t));tr.append(a1,a2);bd.appendChild(tr)});tb.appendChild(bd)}
-  $("wall").innerHTML=ISO.layers(lang==="lt"?["LAUKAS","VIDUS","Sienos sluoksniai"]:["UTE","INNE","Veggens lag"],{gap:0.35,k:30});
+  $("wall").innerHTML=ISO.layers(lang==="lt"?["LAUKAS","VIDUS","Sienos sluoksniai"]:["UTE","INNE","Veggens lag"],{gap:0.5,k:30});
   document.querySelectorAll("[data-scene]").forEach(f=>{const n=+f.dataset.scene;f.innerHTML=ISO.scene(n,S["st"+n+"h"])});
   table($("rules"),Dd.rules_th,Dd.rules);
   const F=$("faq");F.innerHTML="";FAQ_IX.forEach(i=>{const q=Dd.faq[i];if(!q)return;const it=el("div","faq__item");it.appendChild(el("h3",null,q[0]));it.appendChild(el("p",null,q[1]));F.appendChild(it)});
@@ -1027,7 +1037,7 @@ function render(){
   try{const fr=$("kalk");fr.contentWindow&&fr.contentWindow.postMessage({hsLang:lang},"*")}catch(e){}
 }
 $("lang").addEventListener("click",()=>{lang=lang==="no"?"lt":"no";try{localStorage.setItem("hs3-lang",lang)}catch(e){}render()});
-(function(){const fr=$("kalk");addEventListener("message",e=>{if(e.source===fr.contentWindow&&e.data&&e.data.hsCalcH>200)fr.style.height=(innerWidth>=1024?Math.min(e.data.hsCalcH+4,1380):e.data.hsCalcH+4)+"px"});fr.addEventListener("load",()=>{try{fr.contentWindow.postMessage({hsLang:lang},"*")}catch(e){}})})();
+(function(){const fr=$("kalk");addEventListener("message",e=>{if(e.source===fr.contentWindow&&e.data&&e.data.hsCalcH>200)fr.style.height=(e.data.hsCalcH+4)+"px"});fr.addEventListener("load",()=>{try{fr.contentWindow.postMessage({hsLang:lang},"*")}catch(e){}})})();
 
 /* enquiries */
 const MAILTO="nordicwoolsip@pm.me";
