@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="nb" data-type="product" data-radius="sharp" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Søknad og regler | Heimstad</title>
+<meta name="description" content="Elementhus for bolig og hytte: vegger og tak kuttet, fylt med steinull og nummerert. Samme elementer for garasje, bod og minihus.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Heimstad: elementhus i steinull">
+<meta property="og:description" content="Garasje, bod, grillhytte og minihus som byggesett med steinull i hele veggen.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/heimstad-favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1e2d29">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="product">
+<link rel="preload" href="fonts/Archivo-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+@font-face { font-family: "Archivo"; src: url("fonts/Archivo-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/Archivo-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/Archivo-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+:root {
+  --p-bg: #f1f0ec; --p-surface: #e7e4dd; --p-ink: #1a1f1d; --p-muted: #5c635f;
+  --p-accent: #24453d; --p-accent-ink: #ffffff; --p-action: #2d5a4d; --p-action-ink: #ffffff;
+  --p-inv-bg: #1e2d29; --p-inv-surface: #26372f; --p-inv-ink: #eef2ef; --p-inv-muted: #a9b7b1;
+  --p-inv-accent: #93c2b3; --p-inv-accent-ink: #0e1513; --p-inv-action: #f1f0ec; --p-inv-action-ink: #24453d;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+  --display-stretch: 100%;
+}
+/* page CSS: inside visuals and the few parts the kit lacks (cart, catalog, tables, chips) */
+.lang, .cartbtn { border: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
+.lang { font-weight: 600; letter-spacing: .04em; }
+.cartbtn .cnt { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: var(--p-accent); color: var(--p-accent-ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chip { display: inline-flex; align-items: center; min-height: 26px; padding: 2px 10px; border-radius: 999px; font-size: var(--t-small); font-weight: 500; line-height: 1.3; background: var(--surface); color: var(--ink); }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; background: currentColor; flex: none; }
+.chip--ok::before { background: #3f7d4e; } .chip--warn::before { background: #b5532a; } .chip--info::before { background: #4a5560; } .chip--main { background: var(--p-accent); color: var(--p-accent-ink); } .chip--main::before { display: none; }
+/* kits */
+.kits { row-gap: var(--s-7); }
+.kit { display: grid; grid-template-rows: auto auto auto auto; align-content: start; gap: var(--s-3); }
+.kit__img { overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 16 / 10; background: var(--surface); }
+.kit__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kit h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin-top: var(--s-2); }
+.kit p { max-width: 40ch; }
+.kit__f { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; justify-content: space-between; }
+.kits__note { margin-top: var(--s-7); max-width: 90ch; }
+/* levels */
+.level { display: grid; align-content: start; gap: var(--s-4); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+.level.is-main { background: var(--p-inv-bg); color: var(--p-inv-ink); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted); --line: rgba(255,255,255,.16); }
+.level__h { display: flex; gap: var(--s-3); align-items: center; justify-content: space-between; }
+.level h3 { font: 500 var(--t-card)/1.3 var(--font-text); }
+.level.is-main .checks li::before { background-color: var(--p-accent); color: var(--p-accent-ink); }
+.calc iframe[style] { overflow: auto; }
+.minus { display: grid; gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--line); color: var(--muted); }
+.minus li { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); }
+.minus li::before { content: "–"; }
+.levels__note { margin-top: var(--s-6); max-width: 90ch; }
+/* wall layers */
+.layers__h { font: 500 var(--t-card)/1.3 var(--font-text); margin-bottom: var(--s-4); }
+.layers { display: grid; gap: 6px; counter-reset: ly; }
+.layers li { display: grid; grid-template-columns: 34px 1fr auto; gap: var(--s-3); align-items: center; padding: 12px 16px; border-radius: var(--r-md, 10px); background: color-mix(in oklab, var(--p-accent-ink) 8%, transparent); counter-increment: ly; }
+.layers li::before { content: counter(ly, decimal-leading-zero); font-variant-numeric: tabular-nums; font-weight: 600; }
+.layers li:nth-child(4) { background: var(--p-accent-ink); color: var(--p-accent); padding-block: 22px; }
+.layers li:nth-child(4) .muted { color: var(--p-accent); }
+/* snow */
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit)); }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rows__value { font-variant-numeric: tabular-nums; }
+/* tables */
+.tbl { overflow-x: auto; }
+.tbl table { width: 100%; border-collapse: collapse; font-size: var(--t-body); }
+.tbl th { text-align: left; font-weight: 500; color: var(--muted); font-size: var(--t-small); padding: 0 var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--line-strong); }
+.tbl td { padding: var(--s-4) var(--s-4) var(--s-4) 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl td:first-child { font-weight: 500; }
+/* calculator */
+.calc { border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.calc iframe { display: block; width: 100%; height: 620px; border: 0; }
+/* catalog */
+.cats { display: flex; flex-wrap: wrap; gap: var(--s-2); align-content: end; }
+#materialer .section-head--split { align-items: end; }
+.item { padding-block: 8px; }
+.mini :is(input, select) { min-height: 36px; }
+.catb { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: none; color: var(--ink); font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; }
+.catb[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter, 24px); }
+.item { display: grid; gap: var(--s-3); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+.item__t { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s-3); }
+.item__t p { grid-column: 2; font-size: var(--t-small); }
+.item__code { font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.item__f :is(input, select), .pl input { min-height: 40px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; width: 100%; }
+.item__u { font-size: var(--t-small); min-width: 3.5em; }
+/* project + journey */
+.offer h3, .journey__h, .faq__h { font: 500 var(--t-card)/1.3 var(--font-text); }
+.journey__h { margin-bottom: var(--s-5); }
+.journey { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--gutter, 24px); }
+.journey li { display: grid; align-content: start; gap: var(--s-2); padding-top: var(--s-4); border-top: 2px solid var(--ink); }
+.journey__n { font: 500 13px/1 var(--font-text); font-variant-numeric: tabular-nums; color: var(--muted); }
+.journey__who { font-size: var(--t-small); }
+.journey p { font-size: var(--t-small); }
+/* form */
+.consent { display: flex; gap: var(--s-3); align-items: flex-start; font-size: var(--t-small); }
+.consent input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--ink); }
+.form__status.is-err { color: #9b3a1f; } .form__status.is-ok { color: #2f6b3e; }
+.cartsum { padding: var(--s-5); border-radius: var(--r-lg); background: var(--surface); }
+.cartsum .rows { margin-top: var(--s-3); }
+.inbox { margin-top: var(--s-8); }
+/* drawer */
+.drawer { position: fixed; inset: 0; z-index: 200; }
+.drawer__shade { position: absolute; inset: 0; background: rgba(17,17,17,.45); }
+.drawer__panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--bg); padding: var(--s-6); display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-4); overflow-y: auto; }
+.drawer__head { display: flex; justify-content: space-between; align-items: center; }
+.drawer__head h2 { font-size: 28px; }
+.pl { display: grid; grid-template-columns: 1fr 84px 40px; gap: var(--s-3); align-items: center; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.pl small { display: block; }
+.pl__x { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line-strong); background: none; color: var(--ink); font-size: 20px; cursor: pointer; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; z-index: 300; padding: 12px 18px; border-radius: 999px; background: var(--p-inv-bg); color: var(--p-inv-ink); font-size: var(--t-small); pointer-events: none; transition: opacity .2s, transform .2s; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.footer .credits { color: var(--muted); }
+
+/* drawings */
+.draw { --d-line: var(--ink); background: #e9e6df; display: grid; place-items: center; }
+.draw svg { width: 100%; height: 100%; display: block; }
+.iso polygon, .iso line, .iso polyline { stroke: var(--d-line); stroke-width: 1.1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.iso .d-wall { fill: #fbfaf7; } .iso .d-side { fill: #dcd8cf; } .iso .d-top { fill: #f1eee7; }
+.iso .d-roof { fill: #2f3439; } .iso .d-roofl { fill: #454b51; } .iso .d-fascia { fill: #1d1f21; } .iso .d-rib { stroke: #4a5157; stroke-width: .8; }
+.iso .d-seam { stroke: #b9b4a9; stroke-width: .8; } .iso .d-open { fill: #2f3439; } .iso .d-port { fill: #c9c4b9; } .iso .d-portl { stroke: #8f897d; stroke-width: .8; }
+.iso .d-glass { fill: #9fb3bf; } .iso .d-mull { stroke: #f1eee7; stroke-width: 1.2; }
+.iso .d-hole { fill: #c8c2b5; stroke-dasharray: 3 3; }
+.iso .d-wool, .iso .d-wooltop { fill: var(--p-accent); } .iso .d-wooltop { fill: #efc463; }
+.iso .d-woolz { fill: none; stroke: #8a5f0c; stroke-width: .8; }
+.iso .d-arr { stroke: var(--p-accent); stroke-width: 2; stroke-dasharray: 4 3; }
+.iso .d-shadow { fill: rgba(29,31,33,.10); stroke: none; } .iso .d-floor { fill: #dedad1; stroke: none; }
+.iso .d-deck { fill: #d4b48a; } .iso .d-deckf { fill: #b8956a; } .iso .d-slab { fill: #cfcac0; } .iso .d-tyre { fill: #1d1f21; }
+.iso .d-ghost polygon { fill: none; stroke: #9a958a; stroke-dasharray: 4 4; }
+.iso .d-rope { stroke: #1d1f21; stroke-width: 1.2; } .iso .d-num { font: 600 11px var(--font-text); fill: #1d1f21; }
+.mo-pc__visual.draw { aspect-ratio: 16 / 11; border-radius: var(--r-lg); padding: 4%; }
+.kit__img.draw { padding: 3% 4%; }
+.kit:hover .kit__img svg { transform: scale(1.03); } .kit__img svg { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.ic { width: 22px; height: 22px; flex: none; color: var(--ink); }
+.ic .ic-acc { stroke: #c08a12; }
+.level.is-main .ic { color: var(--p-inv-ink); } .level.is-main .ic .ic-acc { stroke: var(--p-accent); }
+.level__t { display: flex; gap: 10px; align-items: center; }
+.level__t .ic { width: 28px; height: 28px; }
+.pro .rows__name { display: flex; gap: 10px; align-items: center; }
+#teknikk .ic .ic-acc { stroke: #fff6dd; }
+.journey__n { display: flex; justify-content: space-between; align-items: center; }
+.journey__n .ic { width: 26px; height: 26px; }
+
+.wall { display: grid; gap: var(--s-4); }
+.wall__draw { border-radius: var(--r-lg); background: #f6f3ec; padding: 4% 6%; display: block; }
+.wall__draw svg { height: auto; max-height: 400px; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px var(--s-5); font-size: var(--t-small); }
+.legend li { display: flex; gap: 10px; align-items: baseline; }
+.legend__n { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; background: var(--p-accent-ink); color: var(--p-accent); font-weight: 600; font-size: 12px; transform: translateY(-1px); }
+.iso .d-l-clad { fill: #c9a679; } .iso .d-l-cladt, .iso .d-l-clade { fill: #dcc199; }
+.iso .d-l-memb, .iso .d-l-membt, .iso .d-l-membe { fill: #5d7d8f; }
+.iso .d-l-cem, .iso .d-l-cemt, .iso .d-l-ceme { fill: #b7b3ab; }
+.iso .d-l-osb { fill: #d9b06a; } .iso .d-l-osbt, .iso .d-l-osbe { fill: #c99c55; } .iso .d-osb { stroke: #9b7334; stroke-width: 1.2; }
+.iso .d-l-vap, .iso .d-l-vapt, .iso .d-l-vape { fill: #8fb3a3; }
+.iso .d-l-gips, .iso .d-l-gipst, .iso .d-l-gipse { fill: #fbfaf7; }
+.iso .d-l-joist { fill: #c99c55; } .iso .d-l-joistf { fill: #d9b06a; }
+.iso .d-tag { fill: #1d1f21; stroke: none; } .iso .d-tagt { font: 600 11px var(--font-text); fill: #e3a82b; text-anchor: middle; } .iso .d-tagl { stroke: #1d1f21; stroke-width: 1; }
+.iso .d-side-t { font: 600 11px var(--font-text); letter-spacing: .08em; fill: #4a5560; }
+@media (max-width: 639px) { .legend { grid-template-columns: 1fr; } }
+
+/* technology, dark */
+#teknikk .section-head { margin-bottom: var(--s-6); }
+.wall2 { margin: 0; display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--s-7); align-items: center; padding: 18px 40px; border-radius: var(--r-lg); background: var(--p-inv-surface); }
+.wall2__draw svg { display: block; width: 100%; height: 340px; }
+.legend2 { display: grid; gap: 10px; font-size: var(--t-body); }
+.legend2 li { display: flex; gap: 12px; align-items: baseline; }
+.legend2 .legend__n { background: var(--p-accent); color: var(--p-accent-ink); }
+.ptiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter, 24px); margin-top: var(--s-7); }
+.ptile { border-top: 2px solid var(--p-accent); padding-top: var(--s-4); }
+.ptile h3 { display: flex; gap: 10px; align-items: center; font: 500 17px/1.3 var(--font-text); margin-bottom: var(--s-2); }
+.ptile p { font-size: var(--t-small); color: var(--p-inv-muted); }
+#teknikk .ic { color: var(--p-inv-ink); } #teknikk .ic .ic-acc { stroke: var(--p-accent); }
+#teknikk .iso .d-side-t { fill: #999a99; } #teknikk .iso .d-tag { fill: #111; } 
+#teknikk .tbl th, #teknikk .tbl td { border-color: rgba(255,255,255,.14); }
+#teknikk .chip { background: rgba(255,255,255,.08); color: var(--p-inv-ink); }
+@media (max-width: 1023px) { .wall2 { grid-template-columns: 1fr; padding: 16px; } .ptiles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 639px) { .wall2__draw svg { height: 220px; } .ptiles { grid-template-columns: 1fr; } }
+/* wall section drawing */
+.wall { margin: 0; --deep-ink: var(--ink); --deep-muted: color-mix(in oklab, var(--ink) 62%, transparent); --stone: var(--ink); --deep: color-mix(in oklab, var(--ink) 16%, transparent); }
+.wall svg { display: block; width: 100%; height: auto; }
+.wall text { font-family: var(--font-text) !important; }
+.tbl td small { display: block; font-weight: 400; font-size: var(--t-small); margin-top: 2px; }
+#teknikk .tbl th, #teknikk .tbl td { border-color: color-mix(in oklab, var(--ink) 22%, transparent); }
+#teknikk .chip { background: color-mix(in oklab, var(--p-accent-ink) 10%, transparent); }
+.layers li { padding-block: 9px; }
+.close__word { padding-top: .14em; }
+/* catalog: one line per item */
+.item { grid-template-columns: minmax(0, 1fr) 150px 92px auto; align-items: end; gap: var(--s-3); }
+.item__t { align-self: center; grid-template-columns: 44px 1fr; }
+.mini { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.mini :is(input, select) { min-height: 38px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; width: 100%; }
+@media (min-width: 1024px) { .calc iframe { height: 1380px; } }
+@media (max-width: 639px) {
+  .kit__img { aspect-ratio: 16 / 8; } .kit p { font-size: var(--t-small); } .kits { row-gap: var(--s-6); }
+  .tbl table, .tbl thead, .tbl tbody, .tbl tr, .tbl td { display: block; } .tbl thead { display: none; }
+  .tbl tr { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); } .tbl td { border: 0; padding: 2px 0; }
+  .journey p { display: none; }
+  .item { grid-template-columns: minmax(0, 1fr) 76px auto; } .item__t { grid-column: 1 / -1; } .mini--spec { grid-column: 1; }
+}
+
+@media (max-width: 1023px) {
+  .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); }
+  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  .journey { grid-template-columns: minmax(0, 1fr); }
+  .calc iframe { height: 760px; }
+  .hero--product .hero__stage { aspect-ratio: 4 / 3; }
+}
+
+/* ===== Heimstad brand book overrides ===== */
+.kits5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-6) var(--gutter, 24px); }
+.kits5 .kit p { font-size: var(--t-small); } .kits5 .kit h3 { font-size: 19px; } .kits5 .kit__f { flex-direction: column; align-items: flex-start; }
+@media (max-width: 1023px) { .kits5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .kits5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) 16px; } .kits5 .kit__img { aspect-ratio: 4 / 3; } .kits5 .kit p { display: none; } }
+.house__draw { padding: 3% 4%; min-height: 0; }
+.house__draw svg { width: 100%; height: auto; max-height: 520px; }
+#hus .offer > p { font-size: var(--t-lead, 20px); line-height: 1.55; }
+.checks--lg li { font-size: var(--t-lead, 20px); padding-block: 6px; }
+.nav__logo svg { height: 36px; width: auto; display: block; }
+.footer .nav__logo svg { height: 40px; }
+.chip--main { background: var(--p-accent); color: #fff; }
+.chip--ok::before { background: #2c6e4a; } .chip--warn::before { background: #9a4e1c; } .chip--info::before { background: #2b5877; }
+.kit__img.draw, .mo-pc__visual.draw, .draw { background: #e7e4dd; }
+.kit__img, .level, .calc, .cartsum, .wall2, .mo-pc__visual.draw, .develop, .hero__stage img { border-radius: 0 !important; }
+.btn { border-radius: 2px; }
+.mini :is(input, select), .item__f :is(input, select), .pl input, .catb { border-radius: 2px; }
+.catb { border-color: var(--muted); }
+.catb[aria-pressed="true"] { background: var(--p-accent); border-color: var(--p-accent); color: #fff; }
+.item__code, .journey__n, .rows__value, .legend__n, .data, .tbl td small { font-family: var(--font-mono); }
+.journey li { border-top-color: var(--p-accent); }
+.hero__label { font: 500 12px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; display: block; }
+.ph-label { position: absolute; left: 16px; bottom: 16px; background: rgba(241,240,236,.92); color: #1a1f1d; font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; padding: 7px 10px; }
+.hero__stage { position: relative; }
+.ic { color: var(--p-accent); } .ic .ic-acc { stroke: #7e9a8c; }
+.level.is-main { background: var(--p-inv-bg); } .level.is-main .checks li::before { background-color: #93c2b3; color: #0e1513; }
+.level.is-main .ic, .level.is-main .ic .ic-acc { color: var(--p-inv-ink); stroke: #93c2b3; }
+/* drawings: accent lines, stone and soft fills */
+.iso polygon, .iso line, .iso polyline { stroke: #24453d; stroke-width: 1.3; }
+.iso .d-wall, .iso .d-top { fill: #f1f0ec; } .iso .d-side { fill: #e7e4dd; } .iso .d-roof { fill: #d9d6cf; } .iso .d-roofl { fill: #e7e4dd; } .iso .d-fascia { fill: #24453d; }
+.iso .d-seam, .iso .d-rib { stroke: #7e9a8c; stroke-width: .8; } .iso .d-glass { fill: #c9d6cf; } .iso .d-open, .iso .d-port { fill: #ffffff; } .iso .d-portl { stroke: #7e9a8c; } .iso .d-mull { stroke: #24453d; stroke-width: .8; }
+.iso .d-wool, .iso .d-wooltop { fill: #7e9a8c; } .iso .d-woolz { stroke: #24453d; } .iso .d-arr { stroke: #24453d; } .iso .d-shadow { fill: none; } .iso .d-hole { fill: #ffffff; }
+.iso .d-deck, .iso .d-deckf, .iso .d-slab, .iso .d-floor { fill: #e7e4dd; } .iso .d-tyre { fill: #24453d; } .iso .d-ghost polygon { stroke: #7e9a8c; } .iso .d-rope { stroke: #24453d; }
+.draw .iso { background: transparent; }
+/* technology band = deep */
+#teknikk { --p-accent: #93c2b3; }
+#teknikk .wall2 { background: #26372f; }
+#teknikk .legend2 .legend__n { background: #93c2b3; color: #0e1513; }
+#teknikk .ptile { border-top-color: #93c2b3; }
+#teknikk .ic { color: #eef2ef; } #teknikk .ic .ic-acc { stroke: #93c2b3; }
+#teknikk .iso polygon, #teknikk .iso line, #teknikk .iso polyline { stroke: #eef2ef; }
+#teknikk .iso .d-tag { fill: #eef2ef; } #teknikk .iso .d-tagt { fill: #1e2d29; font-family: var(--font-mono); } #teknikk .iso .d-tagl { stroke: #a9b7b1; } #teknikk .iso .d-side-t { fill: #a9b7b1; font-family: var(--font-mono); }
+#teknikk .iso :is(.d-l-clad,.d-l-cladt,.d-l-clade,.d-l-cem,.d-l-cemt,.d-l-ceme,.d-l-osb,.d-l-osbt,.d-l-osbe,.d-l-joist,.d-l-joistf) { fill: #34463f; }
+#teknikk .iso :is(.d-l-memb,.d-l-membt,.d-l-membe,.d-l-vap,.d-l-vapt,.d-l-vape) { fill: #2b3b36; }
+#teknikk .iso :is(.d-l-gips,.d-l-gipst,.d-l-gipse) { fill: #1e2d29; }
+#teknikk .iso :is(.d-wool,.d-wooltop) { fill: #7e9a8c; } #teknikk .iso :is(.d-seam,.d-osb) { stroke: #a9b7b1; } #teknikk .iso .d-woolz { stroke: #1e2d29; }
+#teknikk .chip { background: rgba(255,255,255,.08); }
+/* closing band with photo */
+.close-photo { position: relative; height: 360px; margin: 0 0 var(--s-7); overflow: hidden; }
+.close-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.close-photo .in { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px; display: flex; justify-content: space-between; align-items: end; gap: 24px; color: #fff; background: linear-gradient(transparent, rgba(14,21,19,.55)); }
+.close-photo h2 { color: #fff; max-width: 18ch; } .close-photo p { color: rgba(255,255,255,.85); }
+.close-photo .btn--primary { background: #f1f0ec; color: #24453d; }
+.toast { background: var(--p-accent); }
+@media (max-width: 639px) { .close-photo { height: 420px; } .close-photo .in { flex-direction: column; align-items: start; padding: 20px; } }
+
+/* ===== Logo 5: deep header, honey accent ===== */
+:root { --p-action: #d9a441; --p-action-ink: #1a1f1d; --p-inv-action: #d9a441; --p-inv-action-ink: #1a1f1d; }
+header.nav, header.nav .nav__bar { background: #1e2d29; color: #eef2ef; }
+header.nav { border-bottom: 0; }
+header.nav .nav__link, header.nav .lang, header.nav .cartbtn, header.nav .nav__toggle { color: #eef2ef; }
+header.nav .nav__menu { color: var(--ink); }
+header.nav .nav__menu .nav__link { color: var(--ink); }
+.btn--primary { background: #d9a441 !important; color: #1a1f1d !important; border-color: #d9a441 !important; }
+.btn--primary:hover { background: #e6b65a !important; }
+.cartbtn .cnt { background: #d9a441; color: #1a1f1d; }
+.ph-label { background: #d9a441; }
+body, .section:not(.ground-inverse), .hero, main { background: #f4efe6; }
+.journey li { border-top-color: #b9822a; }
+.ic .ic-acc { stroke: #b9822a; }
+.chip--main { background: #d9a441; color: #1a1f1d; }
+.level.is-main .checks li::before { background-color: #d9a441; color: #1a1f1d; }
+.level.is-main .ic .ic-acc { stroke: #d9a441; }
+.catb[aria-pressed="true"] { background: #1e2d29; border-color: #1e2d29; }
+.iso .d-wall, .iso .d-top { fill: #f6efe2; } .iso .d-side { fill: #dcc8a8; } .iso .d-roof { fill: #2f4a41; } .iso .d-roofl { fill: #3f5c52; }
+.iso .d-deck, .iso .d-deckf { fill: #c9a679; } .iso .d-seam { stroke: #b08d5f; } .iso .d-rib { stroke: #5c7a6f; }
+.iso .d-wool, .iso .d-wooltop { fill: #d9a441; } .iso .d-woolz { stroke: #8a5f0c; } .iso .d-arr { stroke: #b9822a; }
+.kit__img.draw, .mo-pc__visual.draw, .draw { background: #ebe2d2; }
+#teknikk { --p-accent: #d9a441; } #teknikk .legend2 .legend__n { background: #d9a441; color: #1a1f1d; } #teknikk .ptile { border-top-color: #d9a441; } #teknikk .ic .ic-acc { stroke: #d9a441; }
+#teknikk .iso :is(.d-wool,.d-wooltop) { fill: #d9a441; } #teknikk .iso .d-woolz { stroke: #1e2d29; } #teknikk .iso .d-tagt { fill: #1e2d29; } #teknikk .iso .d-tag { fill: #d9a441; }
+.close-photo .btn--primary { background: #d9a441 !important; }
+:focus-visible { outline-color: #b9822a; }
+
+/* ===== Project photos ===== */
+.gal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter, 24px); }
+.gal figure { margin: 0; overflow: hidden; aspect-ratio: 3 / 4; max-height: 560px; }
+.gal img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.gal figure:hover img { transform: scale(1.03); }
+.mo-pc__visual.photo { aspect-ratio: 4 / 3; overflow: hidden; margin: 0; }
+.mo-pc__visual.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) { .gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.det { display: grid; grid-template-columns: 5fr 4fr; grid-template-rows: auto auto; gap: var(--gutter, 24px); }
+.det figure { margin: 0; background: #fff; padding: 16px; display: grid; place-items: center; }
+.det img { width: 100%; height: auto; display: block; max-height: 300px; object-fit: contain; }
+.det .det__big { grid-row: 1 / span 2; } .det .det__big img { max-height: 620px; }
+@media (max-width: 1023px) { .det { grid-template-columns: 1fr; } .det .det__big { grid-row: auto; } }
+/* ===== Warmer ===== */
+body, .section:not(.ground-inverse), .hero, main { background: #f3e9d8; }
+:root { --p-ink: #2a241c; --p-muted: #6b5d4b; --line: #e2d3bb; }
+body { color: #2a241c; }
+main .section:not(.ground-inverse) .muted, .hero .muted { color: #6b5d4b !important; }
+main .section:not(.ground-inverse) :is(h1,h2,h3), .hero h1 { color: #2a241c; }
+#materialer .section-head--split { display: block; } #materialer .cats { margin-top: var(--s-5); display: flex !important; flex-flow: row wrap; gap: 8px; max-width: none; } #materialer .catb { width: auto !important; flex: none; padding: 0 16px; }
+.kit__img.draw, .mo-pc__visual.draw, .draw { background: #ead9bd !important; }
+.iso .d-wall, .iso .d-top { fill: #fbf3e4; } .iso .d-side { fill: #d8b98c; } .iso .d-deck, .iso .d-deckf { fill: #c49a64; } .iso .d-seam { stroke: #a87f4a; }
+.iso .d-glass { fill: #f2d27e; }
+.level { background: #ead9bd; }
+.level.is-main { background: #d9a441; color: #2a241c; --ink: #2a241c; --muted: #4f3f22; }
+.level.is-main .checks li::before { background-color: #1e2d29; color: #f3e9d8; }
+.level.is-main .ic, .level.is-main .ic .ic-acc { color: #1e2d29; stroke: #1e2d29; }
+.level.is-main .chip--main { background: #1e2d29; color: #f3e9d8; }
+#prosjekt { background: #d9a441 !important; } #prosjekt .muted, #prosjekt p { color: #2a241c !important; }
+#prosjekt .checks li::before { background-color: #1e2d29; color: #f3e9d8; }
+#prosjekt .btn--secondary { border-color: #2a241c; }
+.cartsum, .calc { background: #ead9bd; }
+header.nav, header.nav .nav__bar { background: #23302a; }
+.tbl th, .tbl td { border-color: #e2d3bb; }
+
+/* Fixes 2026-12-07: nav crowding, catalog width, calculator height */
+@media (min-width:1024px) and (max-width:1279px){
+  header.nav .cartbtn [data-t="cart_btn"]{display:none}
+  header.nav .nav__link{padding-inline:8px}
+  header.nav .nav__links{gap:0}
+}
+@media (min-width:1024px) and (max-width:1149px){ header.nav .nav__link{padding-inline:6px;font-size:14px} header.nav .nav__logo svg{width:120px;height:auto} }
+@media (max-width:1279px){ .catalog{grid-template-columns:minmax(0,1fr)} }
+@media (min-width:1024px){ .calc iframe{height:auto;min-height:1200px} }
+
+/* four steps, static row (replaces pinned chapters) */
+.steps4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter,24px);counter-reset:st}
+.steps4 li{display:grid;align-content:start;gap:10px;counter-increment:st}
+.steps4__img{margin:0 0 6px;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-card,6px);background:var(--soft,#EAD9BD)}
+.steps4__img img{width:100%;height:100%;object-fit:cover;display:block}
+.steps4__img.draw svg{width:100%;height:100%;display:block}
+.steps4 h3{font-size:var(--t-h4,1.15rem);margin:0}
+.steps4 h3::before{content:"0" counter(st);display:block;font-family:var(--font-mono,monospace);font-size:12px;color:var(--muted);margin-bottom:4px}
+.steps4 p{margin:0;color:var(--muted);font-size:var(--t-small,15px)}
+@media (max-width:1023px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+@media (max-width:539px){.steps4{grid-template-columns:minmax(0,1fr)}}
+
+/* multi-page: page title at section-heading size, home cards */
+.pg-h1{font-size:var(--t-h2);line-height:1.1}
+main > section:first-child:not(.hero){padding-top:clamp(40px,6vw,72px)}
+.cards3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter,24px)}
+.card3{display:grid;gap:10px;align-content:start;color:inherit;text-decoration:none}
+.card3__img{margin:0 0 6px;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-card,6px);background:var(--soft,#EAD9BD)}
+.card3__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.card3__img.draw svg{width:100%;height:100%;display:block}
+.card3:hover .card3__img img{transform:scale(1.03)}
+.card3 h3{margin:0;font-size:var(--t-h4,1.2rem)}
+.card3 p{margin:0;color:var(--muted)}
+.card3__more{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:#D9A441;text-underline-offset:4px;text-decoration-thickness:2px}
+@media (max-width:899px){.cards3{grid-template-columns:minmax(0,1fr)}}
+header.nav .nav__link[aria-current="page"]{color:#D9A441}
+
+/* whole photographs, no cropping (client request 2026-12-07) */
+.hero--product .hero__stage{aspect-ratio:auto!important;height:auto!important;max-height:none!important;overflow:visible!important}
+.hero--product .hero__stage img{position:static!important;display:block;width:min(100%, calc(80vh * 4 / 3))!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin-inline:auto;transform:none}
+.card3__img{aspect-ratio:3/4}
+.develop{height:auto!important;aspect-ratio:16/9!important}
+.develop > img{height:100%}
+.close-photo{height:auto!important;aspect-ratio:16/9}
+@media (max-width:639px){.close-photo{aspect-ratio:auto;background:#1e2d29}.close-photo img{height:auto;aspect-ratio:16/9}.close-photo .in{position:static;background:none}}
+.gal figure{max-height:none}
+
+@media (max-width:899px){.card3{grid-template-columns:40% 1fr;column-gap:16px;align-items:start}.card3__img{grid-row:1 / span 3;margin:0}.card3 > :not(figure){grid-column:2}}
+
+/* ===== v2 multi-page polish (2026-12-07) ===== */
+/* 1 ordinary spacing, no full-screen sections */
+main > :is(section,.section):not(.hero),footer.closing{height:auto!important;min-height:0!important;padding-block:clamp(56px,7vw,104px)!important;display:block!important}
+main > :is(section,.section):not(.hero) > .wrap{height:auto!important}
+main > .hero{height:auto!important;min-height:0!important}
+main > .crumb + section{padding-top:clamp(24px,3vw,40px)!important}
+/* 2 breadcrumb strip */
+.crumb{display:flex;gap:8px;align-items:center;padding-top:calc(var(--padt,96px) - 8px);font-size:14px;color:var(--muted)}
+.crumb a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.crumb a:hover{color:var(--ink)}
+.crumb span:last-child{color:var(--ink);font-weight:500}
+/* 3 closing band: slim, no photo */
+.close-photo{height:auto!important;aspect-ratio:auto!important;background:#24453D;margin:0 0 var(--s-7)}
+.close-photo img{display:none!important}
+.close-photo .in{position:static!important;background:none!important;padding:44px 40px!important}
+@media (max-width:639px){.close-photo .in{padding:28px 20px!important}}
+/* 4 journey compact: titles only */
+.journey p{display:none}
+/* 5 hero: text left, whole photo right */
+@media (min-width:1024px){
+  .hero--product .hero-text{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+  .hero--product .hero__stage{margin:0}
+  .hero--product .hero__stage img{width:100%!important}
+}
+/* 6 home cards: same height */
+.card3__img{aspect-ratio:4/3!important}
+/* 7 calmer headings: grey half only on #hus and #teknikk */
+main section:not(#hus):not(#teknikk) h2 .muted{color:inherit!important}
+/* 8 gallery: one large, four small */
+.gal{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.gal figure:first-child{grid-column:span 2;grid-row:span 2}
+@media (max-width:1023px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gal figure:first-child{grid-column:span 2;grid-row:span 1}}
+/* 10 no cart button in the header */
+header.nav .cartbtn{display:none!important}
+
+/* hero fix: stage back inside its column */
+@media (min-width:1024px){
+  .hero--product .hero__head{display:block!important}
+  .hero--product .hero__head > *{max-width:none;grid-column:auto!important}
+  .hero--product .hero__head .hero__lead{margin-top:20px;max-width:46ch}
+  .hero--product .hero__head .btn-row,.hero--product .hero__head .hero__cta{margin-top:24px}
+  .hero--product .hero__stage{width:auto!important;max-width:100%!important;left:auto!important;right:auto!important;inset:auto!important;margin:0!important;transform:none!important;min-width:0}
+  .hero--product .hero__stage img{width:100%!important;height:auto!important;max-width:100%!important}
+  .hero--product .hero-text{padding-top:24px}
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+</head>
+<body>
+<!-- type: product (site-kind other) · kind: product
+     deal: hero product (photo stage), nav nav-mega, close close-word, footer footer-dark, rhythm brand-band (#teknikk),
+     buttons solid, mark arc; palette: client colours through start.mjs brand (warm grey #F2F1EE, charcoal, slate,
+     ochre #E3A82B on actions) from the review of 14 Norwegian builder sites: Neo, Rindalshytter and Øverbygg sit on
+     forest green and warm neutrals, Mesterhus, Nordbohus and ABChus on navy and cream, so a grey ground with one ochre
+     accent stands apart; type bricolage (dealt fraunces is a thin serif like Neo's)
+     moments: picture-develops (#snolast)
+     photographs: stand-ins from the client's earlier site, each used once; I-beams and delivery from the element supplier -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top" data-t="skip">Til innholdet</a>
+    <a class="nav__logo" href="index.html" aria-label="Heimstad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 271.11 84.00" width="271" height="84" aria-hidden="true" aria-label="Heimstad"><g transform="translate(0 0) scale(1.0) translate(-8 -8)"><g transform="rotate(0 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(45 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(90 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(135 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(180 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(225 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(270 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(315 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><circle cx="50" cy="50" r="7.2" fill="none" stroke="#D9A441" stroke-width="2.6"/></g><path d="M102.4953125 45.1298828125H106.1046875V36.2978515625H115.497265625V45.1298828125H119.1203125V24.7587890625H115.497265625V33.1669921875H106.1046875V24.7587890625H102.4953125ZM126.4309375 45.1298828125H140.581328125V41.9990234375H130.0403125V36.3251953125H139.788359375V33.2490234375H130.0403125V27.8896484375H140.581328125V24.7587890625H126.4309375ZM150.72203125 24.7587890625H147.11265625V45.1298828125H150.72203125ZM158.03265624999997 45.1298828125H161.58734374999997V34.7392578125C161.58734374999997 33.3720703125 161.51898437499997 31.2529296875 161.47796874999997 29.2431640625C162.18890624999997 31.4443359375 162.87249999999997 33.5498046875 163.29632812499997 34.7392578125L167.20648437499997 45.1298828125H170.15960937499997L174.04242187499997 34.7392578125C174.47992187499997 33.4951171875 175.17718749999997 31.2529296875 175.90179687499997 28.9560546875C175.84710937499997 31.0478515625 175.77874999999997 33.3037109375 175.77874999999997 34.7392578125V45.1298828125H179.33343749999997V24.7587890625H174.11078124999997L170.21429687499997 35.4638671875C169.84515624999997 36.5986328125 169.18890624999997 38.6357421875 168.71039062499997 40.2216796875C168.23187499999997 38.6357421875 167.57562499999997 36.5986328125 167.19281249999997 35.4638671875L163.22796874999997 24.7587890625H158.03265624999997ZM194.01320312499996 45.4580078125C198.83937499999996 45.4580078125 201.86085937499996 43.0517578125 201.86085937499996 39.2509765625C201.86085937499996 36.2568359375 199.96046874999996 34.4931640625 195.73585937499996 33.5498046875L193.67140624999996 33.0712890625C191.01906249999996 32.4560546875 189.96632812499996 31.6904296875 189.96632812499996 30.3232421875C189.96632812499996 28.6552734375 191.56593749999996 27.4931640625 193.82179687499996 27.4931640625C196.20070312499996 27.4931640625 197.75929687499996 28.7919921875 197.90968749999996 30.9384765625H201.34132812499996C201.21828124999996 26.8916015625 198.38820312499996 24.4306640625 193.83546874999996 24.4306640625C189.33742187499996 24.4306640625 186.34328124999996 26.8642578125 186.34328124999996 30.5009765625C186.34328124999996 33.3583984375 188.21632812499996 35.1494140625 192.29054687499996 36.0791015625L194.47804687499996 36.5712890625C197.19874999999996 37.2001953125 198.26515624999996 38.0341796875 198.26515624999996 39.4697265625C198.26515624999996 41.2607421875 196.58351562499996 42.4091796875 194.04054687499996 42.4091796875C191.21046874999996 42.4091796875 189.51515624999996 40.9462890625 189.48781249999996 38.4853515625H185.94679687499996C185.94679687499996 42.8466796875 188.96828124999996 45.4580078125 194.01320312499996 45.4580078125ZM207.40781249999998 27.8896484375H213.75156249999998V45.1298828125H217.37460937499998V27.8896484375H223.69101562499998V24.7587890625H207.40781249999998ZM228.431328125 45.1298828125H232.314140625L233.982109375 40.2626953125H241.884453125L243.51140625 45.1298828125H247.489921875L240.243828125 24.7587890625H235.704765625ZM234.993828125 37.2958984375 235.978203125 34.4248046875C236.5934375 32.5517578125 237.208671875 30.5966796875 237.974296875 28.0263671875C238.739921875 30.5966796875 239.341484375 32.5517578125 239.943046875 34.4248046875L240.900078125 37.2958984375ZM260.159921875 45.1298828125C266.394296875 45.1298828125 270.12671875 41.2197265625 270.12671875 34.9169921875C270.12671875 28.6552734375 266.366953125 24.7587890625 260.3103125 24.7587890625H253.28296875V45.1298828125ZM256.89234375 42.0400390625V27.8486328125H260.077890625C264.370859375 27.8486328125 266.476328125 30.4326171875 266.476328125 34.9169921875C266.476328125 39.4423828125 264.398203125 42.0400390625 259.968515625 42.0400390625Z" fill="#F1F0EC"/><path d="M101.4767578125 59.2412109375H105.3486328125V58.4373046875H102.4119140625V56.5546875H105.1189453125V55.7548828125H102.4119140625V53.9337890625H105.3240234375V53.1298828125H101.4767578125ZM109.11864583333333 59.2412109375H112.82235677083334V58.4373046875H110.05380208333334V53.1298828125H109.11864583333333ZM116.44471354166666 59.2412109375H120.31658854166666V58.4373046875H117.37986979166666V56.5546875H120.08690104166666V55.7548828125H117.37986979166666V53.9337890625H120.29197916666666V53.1298828125H116.44471354166666ZM124.0866015625 59.2412109375H124.99714843749999V55.9517578125C124.99714843749999 55.4841796875 124.97664062499999 54.70078125 124.960234375 54.0609375C125.1940234375 54.815625 125.436015625 55.5826171875 125.57546875 55.9517578125L126.84285156249999 59.2412109375H127.64265624999999L128.8936328125 55.9517578125C129.0330859375 55.5703125 129.2873828125 54.7828125 129.504765625 54.0404296875C129.4924609375 54.7212890625 129.471953125 55.5005859375 129.471953125 55.9517578125V59.2412109375H130.4030078125V53.1298828125H129.0166796875L127.70417968749999 56.63671875C127.585234375 56.973046875 127.39246093749999 57.65390625 127.24890624999999 58.1994140625C127.10945312499999 57.6416015625 126.9166796875 56.96484375 126.79773437499999 56.63671875L125.46472656249999 53.1298828125H124.0866015625ZM134.32888020833332 59.2412109375H138.2007552083333V58.4373046875H135.26403645833332V56.5546875H137.97106770833332V55.7548828125H135.26403645833332V53.9337890625H138.17614583333332V53.1298828125H134.32888020833332ZM141.97076822916665 59.2412109375H142.91822916666666V55.98046875C142.91822916666666 55.6646484375 142.88541666666666 55.0330078125 142.84850260416664 54.266015625C143.29147135416665 55.086328125 143.52526041666664 55.5087890625 143.82467447916665 55.988671875L145.88776041666665 59.2412109375H146.97057291666664V53.1298828125H146.02311197916666V56.6080078125C146.02311197916666 56.9607421875 146.03951822916665 57.530859375 146.08463541666666 58.121484375C145.81393229166665 57.5349609375 145.53912760416665 57.071484375 145.35045572916664 56.76796875L143.04947916666666 53.1298828125H141.97076822916665ZM150.59292968749997 53.9337890625H152.50015624999997V59.2412109375H153.43941406249996V53.9337890625H155.33843749999997V53.1298828125H150.59292968749997ZM158.9607942708333 59.2412109375H159.8959505208333V56.5177734375H162.92290364583332V59.2412109375H163.8621614583333V53.1298828125H162.92290364583332V55.7138671875H159.8959505208333V53.1298828125H158.9607942708333ZM170.22846354166663 59.335546875C171.68861979166664 59.335546875 172.65658854166665 58.425 172.65658854166665 57.1412109375V53.1298828125H171.71733072916663V57.06328125C171.71733072916663 57.8876953125 171.14721354166664 58.4865234375 170.22846354166663 58.4865234375C169.30561197916663 58.4865234375 168.72729166666664 57.8876953125 168.72729166666664 57.06328125V53.1298828125H167.79213541666664V57.1412109375C167.79213541666664 58.425 168.75600260416664 59.335546875 170.22846354166663 59.335546875ZM178.63734374999996 59.34375C180.07289062499996 59.34375 180.90140624999995 58.5890625 180.90140624999995 57.5513671875C180.90140624999995 56.448046875 179.92113281249996 56.0296875 179.14183593749996 55.8287109375L178.54710937499996 55.6728515625C178.07953124999995 55.5498046875 177.44789062499996 55.332421875 177.44789062499996 54.7541015625C177.44789062499996 54.2373046875 177.91546874999995 53.8599609375 178.65785156249996 53.8599609375C179.35101562499995 53.8599609375 179.84730468749996 54.1798828125 179.90882812499996 54.7376953125H180.81937499999995C180.79066406249996 53.765625 179.93343749999997 53.0478515625 178.67835937499996 53.0478515625C177.44789062499996 53.0478515625 176.51273437499995 53.74921875 176.51273437499995 54.807421875C176.51273437499995 55.644140625 177.10335937499997 56.1568359375 178.10414062499996 56.4234375L178.81781249999995 56.6203125C179.47406249999995 56.7966796875 179.97855468749995 57.005859375 179.97855468749995 57.5390625C179.97855468749995 58.1296875 179.40843749999996 58.5234375 178.63324218749995 58.5234375C177.92777343749995 58.5234375 177.33714843749996 58.21171875 177.28382812499996 57.5431640625H176.34457031249997C176.40199218749996 58.6587890625 177.26332031249996 59.34375 178.63734374999996 59.34375ZM190.00412760416665 56.9443359375C190.34045572916665 56.9443359375 190.60705729166665 56.677734375 190.60705729166665 56.34140625C190.60705729166665 56.0009765625 190.34045572916665 55.734375 190.00412760416665 55.734375C189.66369791666665 55.734375 189.39709635416665 56.0009765625 189.39709635416665 56.34140625C189.39709635416665 56.677734375 189.66369791666665 56.9443359375 190.00412760416665 56.9443359375ZM199.03712239583334 53.9337890625H200.94434895833334V59.2412109375H201.88360677083332V53.9337890625H203.78263020833333V53.1298828125H199.03712239583334ZM207.40498697916667 59.2412109375H208.34014322916667V56.93203125H209.58701822916666C209.60342447916668 56.93203125 209.62393229166668 56.93203125 209.64033854166667 56.93203125L210.87901041666666 59.2412109375H211.94131510416668L210.59600260416667 56.7720703125C211.33838541666665 56.4931640625 211.71162760416667 55.8697265625 211.71162760416667 55.0494140625C211.71162760416667 53.921484375 211.01026041666665 53.1298828125 209.59522135416665 53.1298828125H207.40498697916667ZM208.34014322916667 56.1322265625V53.9296875H209.48858072916667C210.39092447916667 53.9296875 210.76416666666665 54.3603515625 210.76416666666665 55.0494140625C210.76416666666665 55.734375 210.39092447916667 56.1322265625 209.49678385416667 56.1322265625ZM217.9712890625 59.3232421875C219.5544921875 59.3232421875 220.7234375 58.1419921875 220.7234375 56.1896484375C220.7234375 55.2298828125 220.44453124999998 54.4546875 219.96875 53.9173828125L220.3953125 53.30625L219.8375 52.920703125L219.4560546875 53.4703125C219.03359375 53.1955078125 218.5291015625 53.0478515625 217.9712890625 53.0478515625C216.38398437499998 53.0478515625 215.2109375 54.2291015625 215.2109375 56.1896484375C215.2109375 57.1494140625 215.4939453125 57.9205078125 215.9697265625 58.4619140625L215.54316406249998 59.0689453125L216.1009765625 59.4544921875L216.48652343749998 58.9048828125C216.908984375 59.1755859375 217.4134765625 59.3232421875 217.9712890625 59.3232421875ZM216.515234375 57.6826171875C216.27734375 57.309375 216.13789062499998 56.808984375 216.13789062499998 56.1896484375C216.13789062499998 54.708984375 216.9212890625 53.9009765625 217.9712890625 53.9009765625C218.336328125 53.9009765625 218.67265625 53.9994140625 218.9515625 54.1921875ZM217.9712890625 58.4701171875C217.6021484375 58.4701171875 217.269921875 58.3716796875 216.991015625 58.1830078125L219.4232421875 54.6966796875C219.6611328125 55.069921875 219.796484375 55.5703125 219.796484375 56.1896484375C219.796484375 57.6662109375 219.0130859375 58.4701171875 217.9712890625 58.4701171875ZM224.44013020833333 59.2412109375H225.38759114583334V55.98046875C225.38759114583334 55.6646484375 225.35477864583333 55.0330078125 225.31786458333332 54.266015625C225.76083333333332 55.086328125 225.99462239583332 55.5087890625 226.29403645833332 55.988671875L228.35712239583333 59.2412109375H229.43993489583332V53.1298828125H228.49247395833333V56.6080078125C228.49247395833333 56.9607421875 228.50888020833332 57.530859375 228.55399739583333 58.121484375C228.28329427083332 57.5349609375 228.00848958333333 57.071484375 227.81981770833332 56.76796875L225.51884114583333 53.1298828125H224.44013020833333ZM235.35916666666665 59.2412109375C237.21717447916666 59.2412109375 238.29588541666666 58.088671875 238.29588541666666 56.17734375C238.29588541666666 54.2783203125 237.21717447916666 53.1298828125 235.41658854166664 53.1298828125H233.36990885416665V59.2412109375ZM234.30506510416666 58.4208984375V53.9501953125H235.35506510416664C236.68807291666664 53.9501953125 237.37713541666665 54.741796875 237.37713541666665 56.17734375C237.37713541666665 57.6251953125 236.68807291666664 58.4208984375 235.30584635416665 58.4208984375ZM242.0084765625 59.2412109375H245.88035156249998V58.4373046875H242.9436328125V56.5546875H245.6506640625V55.7548828125H242.9436328125V53.9337890625H245.8557421875V53.1298828125H242.0084765625ZM249.65036458333333 59.2412109375H253.35407552083333V58.4373046875H250.58552083333333V53.1298828125H249.65036458333333ZM256.50885416666665 59.2412109375H257.5219401041666L258.06744791666665 57.629296875H260.47096354166666L261.03287760416663 59.2412109375H262.04596354166665L259.83111979166665 53.1298828125H258.68268229166665ZM258.33404947916665 56.85 258.67447916666663 55.841015625C258.82623697916665 55.3734375 259.01490885416666 54.7376953125 259.25279947916664 53.8640625C259.49479166666663 54.7294921875 259.67936197916663 55.3529296875 259.84342447916663 55.841015625L260.19615885416664 56.85ZM268.0759375 59.3232421875C269.5566015625 59.3232421875 270.627109375 58.3552734375 270.627109375 56.808984375V56.1076171875H268.215390625V56.8787109375H269.7124609375C269.691953125 57.8548828125 269.0480078125 58.4701171875 268.0800390625 58.4701171875C267.001328125 58.4701171875 266.22203125 57.6580078125 266.22203125 56.185546875C266.22203125 54.708984375 267.0136328125 53.9009765625 268.043125 53.9009765625C268.84703125 53.9009765625 269.3925390625 54.348046875 269.6140234375 55.06171875H270.5737890625C270.3687109375 53.872265625 269.3515234375 53.0478515625 268.034921875 53.0478515625C266.45171875 53.0478515625 265.295078125 54.2373046875 265.295078125 56.1896484375C265.295078125 58.121484375 266.4148046875 59.3232421875 268.0759375 59.3232421875Z" fill="#A9B7B1"/></svg>
+</a>
+    <nav class="nav__links" aria-label="Hovedmeny" data-ta="nav_label">
+      <div class="nav__item"><a class="nav__link" href="hus.html" data-t="n_hus">Hus og hytte</a></div>
+      <div class="nav__item"><a class="nav__link" href="bygg.html" data-t="n_mindre">Mindre bygg</a></div>
+      <div class="nav__item"><a class="nav__link" href="teknikk.html" data-t="n_tek">Teknikk</a></div>
+      <div class="nav__item"><a class="nav__link" href="beregn.html" data-t="n_kalk">Kalkulator</a></div>
+      <div class="nav__item"><a class="nav__link" href="regler.html" aria-current="page" data-t="n_regler">Regler</a></div>
+      <div class="nav__item"><a class="nav__link" href="kontakt.html" data-t="ft_kont">Kontakt</a></div>
+    </nav>
+    <div class="nav__actions">
+      <button class="nav__link lang" type="button" id="lang" aria-label="Kalba: lietuvių">LT</button>
+      <button class="nav__link cartbtn" type="button" id="cart-open"><span data-t="cart_btn">Forespørsel</span> <span class="cnt" id="cart-cnt">0</span></button>
+      <a class="btn btn--primary" href="kontakt.html" data-t="cta">Be om tilbud</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Meny">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <nav class="crumb wrap" aria-label="Brødsmule"><a href="index.html" data-t="n_hjem">Hjem</a><span aria-hidden="true">/</span><span data-t="n_regler">Regler</span></nav>
+  <section class="section g2" id="regler" aria-labelledby="reg-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h1 class="pg-h1" id="reg-h"><span data-t="r_h">Når trenger du søknad?</span> <span class="muted" data-t="r_hm">En forenklet oversikt. Sjekk alltid med kommunen før du bestiller.</span></h1>
+        </div>
+        <div class="tbl"><table id="rules"></table></div>
+        <p class="t-small muted" data-t="rg_src">Kilder: DiBK – SAK10 §§ 3-1, 4-1, 6-8; TEK17 §§ 10-2, 14-2, 14-3, 14-5. Forenklet oversikt, ikke juridisk rådgivning.</p>
+      </div>
+      <div class="grid grid--top">
+        <h3 class="span-5 faq__h" data-t="f_h">Spørsmål vi ofte får</h3>
+        <div class="faq span-6 start-7" id="faq"></div>
+      </div>
+    </div>
+  </section>
+<div hidden><div id="cats"></div><ul id="catalog"></ul></div></main>
+
+<footer class="footer closing footer--dark ground-inverse" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="close-photo">
+      <img src="img/froya-skjaergard-warm.webp" alt="Skjærgården ved Frøya sett fra lufta" data-ta="skj_alt" loading="lazy">
+      <div class="in"><div><h2 id="close-h" data-t="cl_h">Be om tilbud på ditt bygg</h2><p class="t-lead" data-t="cl_p">Send mål og sted. Du får pris og leveringstid på e-post.</p></div>
+      <a class="btn btn--primary" href="kontakt.html" data-t="cta">Be om tilbud</a></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html" aria-label="Heimstad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 271.11 84.00" width="271" height="84" aria-hidden="true" aria-label="Heimstad"><g transform="translate(0 0) scale(1.0) translate(-8 -8)"><g transform="rotate(0 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(45 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(90 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(135 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(180 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(225 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(270 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><g transform="rotate(315 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"/><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"/></g><circle cx="50" cy="50" r="7.2" fill="none" stroke="#D9A441" stroke-width="2.6"/></g><path d="M102.4953125 45.1298828125H106.1046875V36.2978515625H115.497265625V45.1298828125H119.1203125V24.7587890625H115.497265625V33.1669921875H106.1046875V24.7587890625H102.4953125ZM126.4309375 45.1298828125H140.581328125V41.9990234375H130.0403125V36.3251953125H139.788359375V33.2490234375H130.0403125V27.8896484375H140.581328125V24.7587890625H126.4309375ZM150.72203125 24.7587890625H147.11265625V45.1298828125H150.72203125ZM158.03265624999997 45.1298828125H161.58734374999997V34.7392578125C161.58734374999997 33.3720703125 161.51898437499997 31.2529296875 161.47796874999997 29.2431640625C162.18890624999997 31.4443359375 162.87249999999997 33.5498046875 163.29632812499997 34.7392578125L167.20648437499997 45.1298828125H170.15960937499997L174.04242187499997 34.7392578125C174.47992187499997 33.4951171875 175.17718749999997 31.2529296875 175.90179687499997 28.9560546875C175.84710937499997 31.0478515625 175.77874999999997 33.3037109375 175.77874999999997 34.7392578125V45.1298828125H179.33343749999997V24.7587890625H174.11078124999997L170.21429687499997 35.4638671875C169.84515624999997 36.5986328125 169.18890624999997 38.6357421875 168.71039062499997 40.2216796875C168.23187499999997 38.6357421875 167.57562499999997 36.5986328125 167.19281249999997 35.4638671875L163.22796874999997 24.7587890625H158.03265624999997ZM194.01320312499996 45.4580078125C198.83937499999996 45.4580078125 201.86085937499996 43.0517578125 201.86085937499996 39.2509765625C201.86085937499996 36.2568359375 199.96046874999996 34.4931640625 195.73585937499996 33.5498046875L193.67140624999996 33.0712890625C191.01906249999996 32.4560546875 189.96632812499996 31.6904296875 189.96632812499996 30.3232421875C189.96632812499996 28.6552734375 191.56593749999996 27.4931640625 193.82179687499996 27.4931640625C196.20070312499996 27.4931640625 197.75929687499996 28.7919921875 197.90968749999996 30.9384765625H201.34132812499996C201.21828124999996 26.8916015625 198.38820312499996 24.4306640625 193.83546874999996 24.4306640625C189.33742187499996 24.4306640625 186.34328124999996 26.8642578125 186.34328124999996 30.5009765625C186.34328124999996 33.3583984375 188.21632812499996 35.1494140625 192.29054687499996 36.0791015625L194.47804687499996 36.5712890625C197.19874999999996 37.2001953125 198.26515624999996 38.0341796875 198.26515624999996 39.4697265625C198.26515624999996 41.2607421875 196.58351562499996 42.4091796875 194.04054687499996 42.4091796875C191.21046874999996 42.4091796875 189.51515624999996 40.9462890625 189.48781249999996 38.4853515625H185.94679687499996C185.94679687499996 42.8466796875 188.96828124999996 45.4580078125 194.01320312499996 45.4580078125ZM207.40781249999998 27.8896484375H213.75156249999998V45.1298828125H217.37460937499998V27.8896484375H223.69101562499998V24.7587890625H207.40781249999998ZM228.431328125 45.1298828125H232.314140625L233.982109375 40.2626953125H241.884453125L243.51140625 45.1298828125H247.489921875L240.243828125 24.7587890625H235.704765625ZM234.993828125 37.2958984375 235.978203125 34.4248046875C236.5934375 32.5517578125 237.208671875 30.5966796875 237.974296875 28.0263671875C238.739921875 30.5966796875 239.341484375 32.5517578125 239.943046875 34.4248046875L240.900078125 37.2958984375ZM260.159921875 45.1298828125C266.394296875 45.1298828125 270.12671875 41.2197265625 270.12671875 34.9169921875C270.12671875 28.6552734375 266.366953125 24.7587890625 260.3103125 24.7587890625H253.28296875V45.1298828125ZM256.89234375 42.0400390625V27.8486328125H260.077890625C264.370859375 27.8486328125 266.476328125 30.4326171875 266.476328125 34.9169921875C266.476328125 39.4423828125 264.398203125 42.0400390625 259.968515625 42.0400390625Z" fill="#F1F0EC"/><path d="M101.4767578125 59.2412109375H105.3486328125V58.4373046875H102.4119140625V56.5546875H105.1189453125V55.7548828125H102.4119140625V53.9337890625H105.3240234375V53.1298828125H101.4767578125ZM109.11864583333333 59.2412109375H112.82235677083334V58.4373046875H110.05380208333334V53.1298828125H109.11864583333333ZM116.44471354166666 59.2412109375H120.31658854166666V58.4373046875H117.37986979166666V56.5546875H120.08690104166666V55.7548828125H117.37986979166666V53.9337890625H120.29197916666666V53.1298828125H116.44471354166666ZM124.0866015625 59.2412109375H124.99714843749999V55.9517578125C124.99714843749999 55.4841796875 124.97664062499999 54.70078125 124.960234375 54.0609375C125.1940234375 54.815625 125.436015625 55.5826171875 125.57546875 55.9517578125L126.84285156249999 59.2412109375H127.64265624999999L128.8936328125 55.9517578125C129.0330859375 55.5703125 129.2873828125 54.7828125 129.504765625 54.0404296875C129.4924609375 54.7212890625 129.471953125 55.5005859375 129.471953125 55.9517578125V59.2412109375H130.4030078125V53.1298828125H129.0166796875L127.70417968749999 56.63671875C127.585234375 56.973046875 127.39246093749999 57.65390625 127.24890624999999 58.1994140625C127.10945312499999 57.6416015625 126.9166796875 56.96484375 126.79773437499999 56.63671875L125.46472656249999 53.1298828125H124.0866015625ZM134.32888020833332 59.2412109375H138.2007552083333V58.4373046875H135.26403645833332V56.5546875H137.97106770833332V55.7548828125H135.26403645833332V53.9337890625H138.17614583333332V53.1298828125H134.32888020833332ZM141.97076822916665 59.2412109375H142.91822916666666V55.98046875C142.91822916666666 55.6646484375 142.88541666666666 55.0330078125 142.84850260416664 54.266015625C143.29147135416665 55.086328125 143.52526041666664 55.5087890625 143.82467447916665 55.988671875L145.88776041666665 59.2412109375H146.97057291666664V53.1298828125H146.02311197916666V56.6080078125C146.02311197916666 56.9607421875 146.03951822916665 57.530859375 146.08463541666666 58.121484375C145.81393229166665 57.5349609375 145.53912760416665 57.071484375 145.35045572916664 56.76796875L143.04947916666666 53.1298828125H141.97076822916665ZM150.59292968749997 53.9337890625H152.50015624999997V59.2412109375H153.43941406249996V53.9337890625H155.33843749999997V53.1298828125H150.59292968749997ZM158.9607942708333 59.2412109375H159.8959505208333V56.5177734375H162.92290364583332V59.2412109375H163.8621614583333V53.1298828125H162.92290364583332V55.7138671875H159.8959505208333V53.1298828125H158.9607942708333ZM170.22846354166663 59.335546875C171.68861979166664 59.335546875 172.65658854166665 58.425 172.65658854166665 57.1412109375V53.1298828125H171.71733072916663V57.06328125C171.71733072916663 57.8876953125 171.14721354166664 58.4865234375 170.22846354166663 58.4865234375C169.30561197916663 58.4865234375 168.72729166666664 57.8876953125 168.72729166666664 57.06328125V53.1298828125H167.79213541666664V57.1412109375C167.79213541666664 58.425 168.75600260416664 59.335546875 170.22846354166663 59.335546875ZM178.63734374999996 59.34375C180.07289062499996 59.34375 180.90140624999995 58.5890625 180.90140624999995 57.5513671875C180.90140624999995 56.448046875 179.92113281249996 56.0296875 179.14183593749996 55.8287109375L178.54710937499996 55.6728515625C178.07953124999995 55.5498046875 177.44789062499996 55.332421875 177.44789062499996 54.7541015625C177.44789062499996 54.2373046875 177.91546874999995 53.8599609375 178.65785156249996 53.8599609375C179.35101562499995 53.8599609375 179.84730468749996 54.1798828125 179.90882812499996 54.7376953125H180.81937499999995C180.79066406249996 53.765625 179.93343749999997 53.0478515625 178.67835937499996 53.0478515625C177.44789062499996 53.0478515625 176.51273437499995 53.74921875 176.51273437499995 54.807421875C176.51273437499995 55.644140625 177.10335937499997 56.1568359375 178.10414062499996 56.4234375L178.81781249999995 56.6203125C179.47406249999995 56.7966796875 179.97855468749995 57.005859375 179.97855468749995 57.5390625C179.97855468749995 58.1296875 179.40843749999996 58.5234375 178.63324218749995 58.5234375C177.92777343749995 58.5234375 177.33714843749996 58.21171875 177.28382812499996 57.5431640625H176.34457031249997C176.40199218749996 58.6587890625 177.26332031249996 59.34375 178.63734374999996 59.34375ZM190.00412760416665 56.9443359375C190.34045572916665 56.9443359375 190.60705729166665 56.677734375 190.60705729166665 56.34140625C190.60705729166665 56.0009765625 190.34045572916665 55.734375 190.00412760416665 55.734375C189.66369791666665 55.734375 189.39709635416665 56.0009765625 189.39709635416665 56.34140625C189.39709635416665 56.677734375 189.66369791666665 56.9443359375 190.00412760416665 56.9443359375ZM199.03712239583334 53.9337890625H200.94434895833334V59.2412109375H201.88360677083332V53.9337890625H203.78263020833333V53.1298828125H199.03712239583334ZM207.40498697916667 59.2412109375H208.34014322916667V56.93203125H209.58701822916666C209.60342447916668 56.93203125 209.62393229166668 56.93203125 209.64033854166667 56.93203125L210.87901041666666 59.2412109375H211.94131510416668L210.59600260416667 56.7720703125C211.33838541666665 56.4931640625 211.71162760416667 55.8697265625 211.71162760416667 55.0494140625C211.71162760416667 53.921484375 211.01026041666665 53.1298828125 209.59522135416665 53.1298828125H207.40498697916667ZM208.34014322916667 56.1322265625V53.9296875H209.48858072916667C210.39092447916667 53.9296875 210.76416666666665 54.3603515625 210.76416666666665 55.0494140625C210.76416666666665 55.734375 210.39092447916667 56.1322265625 209.49678385416667 56.1322265625ZM217.9712890625 59.3232421875C219.5544921875 59.3232421875 220.7234375 58.1419921875 220.7234375 56.1896484375C220.7234375 55.2298828125 220.44453124999998 54.4546875 219.96875 53.9173828125L220.3953125 53.30625L219.8375 52.920703125L219.4560546875 53.4703125C219.03359375 53.1955078125 218.5291015625 53.0478515625 217.9712890625 53.0478515625C216.38398437499998 53.0478515625 215.2109375 54.2291015625 215.2109375 56.1896484375C215.2109375 57.1494140625 215.4939453125 57.9205078125 215.9697265625 58.4619140625L215.54316406249998 59.0689453125L216.1009765625 59.4544921875L216.48652343749998 58.9048828125C216.908984375 59.1755859375 217.4134765625 59.3232421875 217.9712890625 59.3232421875ZM216.515234375 57.6826171875C216.27734375 57.309375 216.13789062499998 56.808984375 216.13789062499998 56.1896484375C216.13789062499998 54.708984375 216.9212890625 53.9009765625 217.9712890625 53.9009765625C218.336328125 53.9009765625 218.67265625 53.9994140625 218.9515625 54.1921875ZM217.9712890625 58.4701171875C217.6021484375 58.4701171875 217.269921875 58.3716796875 216.991015625 58.1830078125L219.4232421875 54.6966796875C219.6611328125 55.069921875 219.796484375 55.5703125 219.796484375 56.1896484375C219.796484375 57.6662109375 219.0130859375 58.4701171875 217.9712890625 58.4701171875ZM224.44013020833333 59.2412109375H225.38759114583334V55.98046875C225.38759114583334 55.6646484375 225.35477864583333 55.0330078125 225.31786458333332 54.266015625C225.76083333333332 55.086328125 225.99462239583332 55.5087890625 226.29403645833332 55.988671875L228.35712239583333 59.2412109375H229.43993489583332V53.1298828125H228.49247395833333V56.6080078125C228.49247395833333 56.9607421875 228.50888020833332 57.530859375 228.55399739583333 58.121484375C228.28329427083332 57.5349609375 228.00848958333333 57.071484375 227.81981770833332 56.76796875L225.51884114583333 53.1298828125H224.44013020833333ZM235.35916666666665 59.2412109375C237.21717447916666 59.2412109375 238.29588541666666 58.088671875 238.29588541666666 56.17734375C238.29588541666666 54.2783203125 237.21717447916666 53.1298828125 235.41658854166664 53.1298828125H233.36990885416665V59.2412109375ZM234.30506510416666 58.4208984375V53.9501953125H235.35506510416664C236.68807291666664 53.9501953125 237.37713541666665 54.741796875 237.37713541666665 56.17734375C237.37713541666665 57.6251953125 236.68807291666664 58.4208984375 235.30584635416665 58.4208984375ZM242.0084765625 59.2412109375H245.88035156249998V58.4373046875H242.9436328125V56.5546875H245.6506640625V55.7548828125H242.9436328125V53.9337890625H245.8557421875V53.1298828125H242.0084765625ZM249.65036458333333 59.2412109375H253.35407552083333V58.4373046875H250.58552083333333V53.1298828125H249.65036458333333ZM256.50885416666665 59.2412109375H257.5219401041666L258.06744791666665 57.629296875H260.47096354166666L261.03287760416663 59.2412109375H262.04596354166665L259.83111979166665 53.1298828125H258.68268229166665ZM258.33404947916665 56.85 258.67447916666663 55.841015625C258.82623697916665 55.3734375 259.01490885416666 54.7376953125 259.25279947916664 53.8640625C259.49479166666663 54.7294921875 259.67936197916663 55.3529296875 259.84342447916663 55.841015625L260.19615885416664 56.85ZM268.0759375 59.3232421875C269.5566015625 59.3232421875 270.627109375 58.3552734375 270.627109375 56.808984375V56.1076171875H268.215390625V56.8787109375H269.7124609375C269.691953125 57.8548828125 269.0480078125 58.4701171875 268.0800390625 58.4701171875C267.001328125 58.4701171875 266.22203125 57.6580078125 266.22203125 56.185546875C266.22203125 54.708984375 267.0136328125 53.9009765625 268.043125 53.9009765625C268.84703125 53.9009765625 269.3925390625 54.348046875 269.6140234375 55.06171875H270.5737890625C270.3687109375 53.872265625 269.3515234375 53.0478515625 268.034921875 53.0478515625C266.45171875 53.0478515625 265.295078125 54.2373046875 265.295078125 56.1896484375C265.295078125 58.121484375 266.4148046875 59.3232421875 268.0759375 59.3232421875Z" fill="#A9B7B1"/></svg>
+</a>
+          <p class="footer__lede" data-t="foot_l">Varme byggesett i steinull. Trøndelag, Norge.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3 data-t="n_bygg">Bygg</h3><ul><li><a href="bygg.html" data-t="ft_bygg">Byggesett</a></li><li><a href="kontakt.html#prosjekt" data-t="m_hus">Bolig og hytte</a></li><li><a href="kontakt.html#prosjekt" data-t="m_b2b">Bedrifter</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-t="n_tek">Teknikk</h3><ul><li><a href="teknikk.html" data-t="ft_vegg">Veggen</a></li><li><a href="teknikk.html#snolast" data-t="ft_sno">Snølast</a></li><li><a href="teknikk.html#dokumenter" data-t="ft_dok">Dokumenter</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-t="ft_hjelp">Hjelp</h3><ul><li><a href="beregn.html" data-t="n_kalk">Kalkulator</a></li><li><a href="#regler" data-t="ft_regler">Søknad og regler</a></li><li><a href="kontakt.html" data-t="ft_kont">Kontakt</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 <span data-t="foot">Heimstad er et varemerke for Nordic Wool SIP AS (under etablering)</span></span>
+        <span class="credits" data-t="photo_note2">Foto: Heimstad, Sørburøy på Frøya. Tegninger: Heimstad.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__shade" id="cart-shade"></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-h">
+    <div class="drawer__head"><h2 id="cart-h" data-t="cart_h">Forespørsel</h2><button class="btn btn--secondary" type="button" id="cart-close" data-t="close">Lukk</button></div>
+    <p class="t-small muted" data-t="cart_note">Ingen betaling. Vi sender pris og leveringstid på e-post.</p>
+    <div class="plist" id="plist"></div>
+    <div class="btn-row"><button class="btn btn--primary" type="button" id="cart-go" data-t="cart_go">Fortsett til kontaktskjema</button></div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>const D={"no": {"rowsData": [["dirbt", "", "Verksted og produksjonsbygg", "Verksted, liten produksjon eller lager med leddport. Oppvarmet eller uoppvarmet.", "warn", "Krever byggetillatelse"], ["hytte", "hero", "Hytte og fritidsbolig", "Hytte for selvbyggere og tømrere.", "warn", "Krever byggetillatelse"], ["anneks", "anneks", "Minihus", "Frittstående boenhet i én etasje, uten pipe.", "info", "Inntil 30 m² søker du selv"], ["bod", "bod", "Bod og uthus", "Bod, verksted eller vedskjul.", "ok", "Trolig søknadsfritt inntil 50 m²"], ["garasje", "garasje", "Garasje", "Enkel- eller dobbelgarasje med port.", "ok", "Trolig søknadsfritt inntil 50 m²"], ["grill", "grill", "Grillhytte", "Samlingssted i hagen eller ved hytta. Ikke for overnatting.", "ok", "Trolig søknadsfritt inntil 50 m²"], ["tilbygg", "tilbygg", "Tilbygg", "Mer plass til huset ditt: soverom, bod eller vindfang.", "ok", "Trolig søknadsfritt inntil 15 m²"]], "layersT": [["Kledning og lufting", ""], ["Vindsperre", ""], ["Sementbundet sponplate", "16 mm"], ["I-bjelke med steinull", "200–400 mm"], ["OSB-plate", "12 mm"], ["Dampsperre", ""], ["Gipsplate, monteres på stedet", "12,5 mm"]], "uRows": [["200 mm", "≈ 0,19–0,21", "oppfyller ikke", "oppfyller", "oppfyller"], ["240 mm", "≈ 0,16–0,18", "oppfyller", "oppfyller", "oppfyller"], ["300 mm", "≈ 0,13–0,14", "oppfyller", "oppfyller", "oppfyller"], ["360 mm", "≈ 0,11–0,12", "oppfyller", "oppfyller", "oppfyller"], ["400 mm", "≈ 0,10–0,11", "oppfyller", "oppfyller", "oppfyller"]], "uHead": ["I-bjelke", "U, W/m²K", "Bolig over 70 m² (§ 14-2: ≤ 0,18)", "Hytte 70–150 m², bygg inntil 70 m² (§ 14-3: ≤ 0,22)", "Hytte inntil 70 m² (§ 14-5: ingen krav)"], "pros": [["Ubrennbar isolasjon", "Steinull er i beste brannklasse A1 etter EN 13501-1 og tåler over 1000 °C."], ["Sikreste løsning etter veiledningen til TEK17", "DiBKs veiledning til TEK17 § 11-9 sier at ubrennbar isolasjon gir den sikreste og mest robuste brannsikkerheten."], ["Stiv plate, nøyaktig utfylling", "Vi bruker stiv steinull. Den presses inn mellom I-bjelkene på fabrikk, og målendringen er under 1 %, så det blir ingen hulrom i veggen."], ["Tåler fukt bedre enn organiske materialer", "Steinull suger ikke opp vann kapillært, er ikke næring for mugg og beholder egenskapene når den tørker."], ["Færre kuldebroer", "Det tynne steget i I-bjelken leder mindre varme enn et massivt stenderverk, og bjelken vrir seg ikke og krymper ikke."], ["Produsert under kontrollerte forhold", "Elementene kappes og fylles på fabrikk, ikke i regnvær på byggeplassen. Det gir bedre kontroll med kvaliteten."], ["Tørt byggeri", "Elementene har ingen våte prosesser, så vegger og tak kan monteres også i den kalde årstiden."], ["Tykkelse etter bygget", "Veggtykkelsen velges etter TEK17-kravet for ditt bygg: 200 mm for hytter og minihus, 240 mm for bolighus. Vil du ha det varmere – 300 eller 400 mm."]], "docs": [["Ytelseserklæringer (DoP) og CE for materialene", "info|Fra materialprodusentene", "Steinull, OSB, sementbundet plate, membraner"], ["Tegninger av huset og elementplan", "info|For hver bestilling", "Leveres i tilbudsfasen og før produksjon"], ["Varmeberegninger (U-verdier)", "ok|Klart", "Vår beregning etter NS-EN ISO 6946"], ["Beregning av takbelastning", "info|For hver bestilling", "Etter snø- og vindlast på din tomt; utføres av ingeniør"], ["Monteringsanvisning og detaljtegninger", "warn|Under arbeid", ""], ["Brannklasse for hele elementet", "warn|Venter på leverandør", "Inntil da oppgir vi bare isolasjonens klasse"], ["SINTEF Teknisk Godkjenning (TG)", "warn|Ikke søkt ennå", "Frivillig; huset prosjekteres også uten, med ansvarlige prosjekterende"]], "docsHead": ["Dokument", "Status", "Merknad"], "levels": [{"n": "Elementpakke", "who": "For deg som vil gjøre mest selv", "tag": "Størst besparelse", "inc": ["Vegg-, tak- og gulvelementer kappet etter tegning", "Åpninger for vinduer og dører", "Monteringstegning og skruer til elementene"], "exc": ["Vinduer, dører og taktekking", "Kledning og innvendige gipsplater"]}, {"n": "Tett bygg", "who": "Det vanligste valget", "tag": "Anbefalt", "main": true, "inc": ["Alt i elementpakken", "Vinduer og dører", "Vindsperre, undertak og taktekking", "Utvendig kledning"], "exc": ["Innvendige gipsplater og overflater", "Elektro og rør"]}, {"n": "Montert", "who": "Vi setter opp for deg", "tag": "", "inc": ["Alt i tett bygg", "Montering med lokal tømrer", "Avtalt dato for når bygget er tett"], "exc": ["Grunnmur, hvis ikke annet er avtalt"]}], "steps": [["Sammen", "Tomt og plan", "Du sjekker reguleringsplan og avstander med kommunen. Vi hjelper med spørsmålene."], ["Vi", "Prosjekt og tilbud", "Vi tegner huset etter dine behov og sender et tilbud med tydelig innhold."], ["Du", "Byggetillatelse", "Søknaden sendes av ansvarlig foretak eller av deg som selvbygger. Vi leverer tegninger og beregninger."], ["Vi", "Produksjon av elementer", "Vegger og tak kappes etter godkjent tegning."], ["Du", "Grunnmur", "Du eller din byggmester lager grunnmuren etter vår tegning."], ["Vi", "Levering", "Byggesettet kommer på trailer, pakket i monteringsrekkefølge."], ["Du / tømrer", "Montering", "Elementene reises på stedet. Nivået «Montert» gjør dette for deg."], ["Du", "Installasjoner og overflater", "Elektro, vann, ventilasjon og innvendige overflater."]], "faq": [["Må jeg kontakte kommunen?", "Det avhenger av byggets type, størrelse og bruk. Et første overblikk finner du i oversikten over regler nederst på denne siden, men sjekk alltid med kommunen før du bestiller."], ["Hva koster det?", "Prisene er ikke klare ennå. Send en forespørsel med mål – du får tilbud når leverandøravtalene er signert."], ["Kan jeg bygge selv?", "Ja, små bygg kan settes opp av to personer uten kran. Vanlig verktøy er nok."], ["Hvem lager grunnmuren?", "Du eller tømreren din. Vi tegner grunnmuren og oppgir hvilken last den må tåle."], ["Tåler taket snøen her?", "Taket beregnes for snølasten der bygget skal stå. Før produksjon bekrefter vi nøyaktig verdi for din tomt."], ["Kan man bygge om vinteren?", "Vegger og tak kan monteres også i den kalde årstiden, fordi elementene ikke har våte prosesser. Støpt grunnmur krever ekstra tiltak i kaldt vær."], ["Hvor lang tid tar byggingen?", "Det avhenger av husets størrelse og valgt nivå. Nøyaktig fremdriftsplan kommer i tilbudet."], ["Hjelper dere med dokumentasjon til søknaden?", "Vi lager tegninger og beregninger som trengs til søknaden. For bolighus sendes søknaden av ansvarlig foretak eller av deg selv som selvbygger (SAK10 § 6-8)."], ["Hva bør jeg tenke på før jeg planlegger huset?", "Hvor mange soverom du trenger, hvor stuen skal ligge (mot sør eller vest for lys), én eller to etasjer, og om du trenger garasje. Et hus i to etasjer trenger mindre grunnmur og tak per kvadratmeter. Pipe eller peis krever ekstra brannsikringstiltak."], ["Har systemet SINTEF-godkjenning?", "Ikke ennå, vi har ikke søkt. Materialene leveres med produsentenes dokumentasjon, og vi sier fra hvilke dokumenter som finnes for ditt bygg."], ["Er steinull varmere enn polystyren?", "Nei, det sier vi ikke. Per millimeter isolerer steinull omtrent som myk mineralull og litt dårligere enn den beste polystyrenen. Nødvendig U-verdi oppnår vi med tykkere vegg, og vi velger steinull for brannsikkerhet og holdbarhet."], ["Er elementet tyngre enn SIP med polystyren?", "Ja. Steinull er tettere enn polystyren, så elementene er tyngre. Små elementer bæres av to personer, for større hus brukes kran eller løfteutstyr."], ["Trenger huset mekanisk ventilasjon?", "Ja. Et tett bolighus trenger balansert ventilasjon med varmegjenvinning; det følger også av energikravene i TEK17 for boliger."]], "rules_th": ["Bygg", "Grenser", "Fremgangsmåte"], "rules": [["Bod, garasje, grillhytte – uten opphold", "≤ 50 m², mønehøyde ≤ 4,0 m, gesimshøyde ≤ 3,0 m, én etasje, ≥ 1 m til grense, bebygd eiendom", "Søknadsfritt (SAK10 § 4-1)"], ["Samme bygg, større", "≤ 70 m²", "Søknad uten ansvarlig foretak (SAK10 § 3-1)"], ["Tilbygg", "≤ 15 m²", "Søknadsfritt (SAK10 § 4-1)"], ["Tilbygg", "≤ 50 m²", "Søknad uten ansvarlig foretak (SAK10 § 3-1)"], ["Frittstående boenhet", "≤ 30 m², én etasje, uten pipe; ikke fritidsbolig", "Søknad uten ansvarlig foretak (SAK10 § 3-1)"], ["Hytte, bolighus", "Alle størrelser", "Søknad med ansvarlige foretak (pbl. § 20-3) eller selvbygger (SAK10 § 6-8)"]], "en_th": ["Formål", "Energikrav (TEK17)"], "en_rows": [["Fritidsbolig ≤ 70 m² oppvarmet BRA", "Ingen (§ 14-5)"], ["Frittstående bygg ≤ 70 m², fritidsbolig ≤ 150 m²", "§ 14-3: vegg ≤ 0,22, tak ≤ 0,18, gulv ≤ 0,18, vinduer ≤ 1,2, lekkasjetall ≤ 1,5"], ["Bolighus over 70 m²", "§ 14-2: energiramme eller tiltak (vegg ≤ 0,18, tak ≤ 0,13, gulv ≤ 0,10, vinduer ≤ 0,80, lekkasjetall ≤ 0,6 …)"]], "excl": ["Grunnmur og prosjektering av den", "Kran eller løfteutstyr til montering", "Stillas", "Byggetillatelse og kommunale gebyrer", "Varmepumpe og balansert ventilasjon med varmegjenvinning (bestilles separat)", "Elektro, vann og avløp", "Innvendige overflater (hvis ikke annet er avtalt)", "Bortkjøring av avfall", "Frakt – beregnes for hver bestilling"], "siteReq": [["Adkomst", "Byggesettet kommer på trailer. Det må være fast vei frem til tomten og plass til lossing."], ["Løft", "Elementene løftes av to personer eller, for større hus, med kran eller løfteutstyr. Dette avtales før levering."], ["Lagring", "Elementene lagres på plant underlag og tildekket mot regn til de monteres."]], "tips": [["Grunnmur", ["For bolighus anbefales oftest betongplate på komprimert grunn.", "Vann, avløp og strøm føres inn før støping.", "Type grunnmur og frostsikring velges etter grunnforhold og sted – dette angir vi på tegningen.", "Ved støping i kaldt vær må betongen beskyttes mot frost."]], ["Fasade", ["Fasaden er luftet: mellom kledning og vindsperre er det en luftspalte med åpninger nederst og øverst.", "Kledningen kan være av tre eller fasadeplater (f.eks. fibersement).", "Åpningene sikres med netting mot insekter og gnagere."]], ["Tak", ["Skrått tak tekkes med stålplater eller asfaltshingel.", "Torvtak er også mulig – det er tyngre og beregnes derfor separat.", "Takkonstruksjonen beregnes for snølasten på din tomt."]], ["Innvendige overflater", ["Vegger og tak kles oftest med gipsplater på dampsperre.", "Bad og andre våtrom får membransystem etter norske våtromskrav.", "Elementene har ingen våte prosesser, så overflatearbeidet kan starte når bygget er tett."]]], "strip": [["ibjelker", "I-bjelker kappet på fabrikk · foto: produsent"], ["levering", "Levering på trailer · foto: produsent"], ["montering", "Montering av vegger på stedet"], ["membran", "Tett bygg med vindsperre"]], "rg_warn": "Kommuneplan, reguleringsplan, strandsonen (100 m) og flere små bygg på samme eiendom kan endre dette.", "rg_src": "Kilder: DiBK – SAK10 §§ 3-1, 4-1, 6-8; TEK17 §§ 10-2, 14-2, 14-3, 14-5. Forenklet oversikt, ikke juridisk rådgivning.", "l_note": "Innholdet er vårt forslag og bekreftes i tilbudet. Montering tilbyr vi der vi har partner. Frakt beregnes for hver bestilling.", "k_note": "«Trolig søknadsfritt» gjelder bare når alle vilkår er oppfylt og reguleringsplanen tillater det. Sjekk alltid med kommunen. Tallene for huset (U-verdier) er beregnet av oss og ennå ikke testet.", "photo_note": "Bildene av hytter, boder og montering er illustrasjonsfoto. Bilder merket «produsent» er fra vår elementleverandør.", "ap_note": "Dette er generell informasjon, ikke prosjektering. Konkrete løsninger for ditt hus angir vi i tegninger og tilbud."}, "lt": {"rowsData": [["dirbt", "", "Dirbtuvės ir gamybinis pastatas", "Dirbtuvės, nedidelė gamyba ar sandėlis su pakeliamais vartais. Šildomas arba nešildomas.", "warn", "Reikia statybos leidimo"], ["hytte", "hero", "Hytte ir poilsio namas", "Hytte statantiems patiems ir dailidėms.", "warn", "Reikia statybos leidimo"], ["anneks", "anneks", "Mini namas", "Atskiras gyvenamasis vienetas viename aukšte, be kamino.", "info", "Iki 30 m² prašymą teikiate patys"], ["bod", "bod", "Sandėliukas ir ūkinis pastatas", "Sandėlis, dirbtuvės ar malkinė.", "ok", "Tikriausiai be leidimo iki 50 m²"], ["garasje", "garasje", "Garažas", "Vienvietis arba dvivietis garažas su vartais.", "ok", "Tikriausiai be leidimo iki 50 m²"], ["grill", "grill", "Grilio namelis", "Susibūrimo vieta sode ar prie hytte. Ne nakvynei.", "ok", "Tikriausiai be leidimo iki 50 m²"], ["tilbygg", "tilbygg", "Priestatas", "Daugiau vietos jūsų namui: miegamasis, sandėliukas ar prieangis.", "ok", "Tikriausiai be leidimo iki 15 m²"]], "layersT": [["Apkala ir vėdinamas tarpas", ""], ["Vėjo izoliacija", ""], ["Cementinė drožlių plokštė", "16 mm"], ["I-sija su akmens vata", "200–400 mm"], ["OSB plokštė", "12 mm"], ["Garo izoliacija", ""], ["Gipskartonis, montuojamas vietoje", "12,5 mm"]], "uRows": [["200 mm", "≈ 0,19–0,21", "netinka", "tinka", "tinka"], ["240 mm", "≈ 0,16–0,18", "tinka", "tinka", "tinka"], ["300 mm", "≈ 0,13–0,14", "tinka", "tinka", "tinka"], ["360 mm", "≈ 0,11–0,12", "tinka", "tinka", "tinka"], ["400 mm", "≈ 0,10–0,11", "tinka", "tinka", "tinka"]], "uHead": ["I-sija", "U, W/m²K", "Namas virš 70 m² (§14-2: ≤ 0,18)", "Hytte 70–150 m², pastatas iki 70 m² (§14-3: ≤ 0,22)", "Hytte iki 70 m² (§14-5: reikalavimų nėra)"], "pros": [["Nedegi izoliacija", "Akmens vata priskiriama aukščiausiai degumo klasei A1 pagal EN 13501-1 ir atlaiko daugiau kaip 1000 °C."], ["Saugiausias sprendimas pagal TEK17 gaires", "DiBK gairėse prie TEK17 §11-9 nurodoma, kad nedegi izoliacija duoda saugiausią ir patikimiausią gaisrinės saugos sprendimą."], ["Tvirta plokštė, tikslus užpildymas", "Naudojame kietą akmens vatą. Ji įspaudžiama tarp I-sijų gamykloje, o jos matmenų pokytis mažesnis nei 1 %, todėl sienoje nelieka tarpų."], ["Atsparesnė drėgmei nei organinės medžiagos", "Akmens vata nesugeria vandens kapiliariškai, nėra maistas pelėsiui ir išdžiūvusi išlaiko savybes."], ["Mažiau šalčio tiltelių", "Plona I-sijos sienelė praleidžia mažiau šilumos nei masyvus statramstis, o pati sija nesusisuka ir nesitraukia."], ["Pagaminta kontroliuojamomis sąlygomis", "Elementai pjaunami ir užpildomi gamykloje, ne lyjant statybvietėje. Tai leidžia tiksliau kontroliuoti kokybę."], ["Sausas statymas", "Elementuose nėra šlapių procesų, todėl sienas ir stogą galima montuoti ir šaltuoju metų laiku."], ["Storis pagal pastatą", "Sienos storį parenkame pagal TEK17 reikalavimą jūsų pastatui: 200 mm hytte ir mini namams, 240 mm namui. Norintiems šilčiau – 300 arba 400 mm."]], "docs": [["Medžiagų eksploatacinių savybių deklaracijos (DoP) ir CE", "info|Iš medžiagų gamintojų", "Akmens vata, OSB, cementinė plokštė, membranos"], ["Namo brėžiniai ir elementų išdėstymas", "info|Kiekvienam užsakymui", "Pateikiami pasiūlymo etape ir prieš gamybą"], ["Šilumos skaičiavimai (U vertės)", "ok|Paruošta", "Mūsų skaičiavimas pagal NS-EN ISO 6946"], ["Stogo apkrovų skaičiavimas", "info|Kiekvienam užsakymui", "Pagal sniego ir vėjo apkrovą jūsų sklype; atlieka inžinierius"], ["Montavimo instrukcija ir mazgų brėžiniai", "warn|Ruošiama", ""], ["Viso elemento gaisrinė klasė", "warn|Laukiame iš tiekėjo", "Kol jos nėra, rašome tik apie izoliacijos klasę"], ["SINTEF techninis patvirtinimas (TG)", "warn|Dar netaikėme", "Neprivalomas; namas projektuojamas ir be jo, su atsakingais projektuotojais"]], "docsHead": ["Dokumentas", "Būklė", "Pastaba"], "levels": [{"n": "Elementų paketas", "who": "Norintiems daugiausia padaryti patiems", "tag": "Didžiausias sutaupymas", "inc": ["Sienų, stogo ir grindų elementai, supjaustyti pagal brėžinį", "Angos langams ir durims", "Montavimo brėžinys ir varžtai elementams"], "exc": ["Langai, durys ir stogo danga", "Apkala ir vidaus gipskartonis"]}, {"n": "Sandarus pastatas", "who": "Dažniausias pasirinkimas", "tag": "Rekomenduojama", "main": true, "inc": ["Viskas iš elementų paketo", "Langai ir durys", "Vėjo izoliacija, pakloti ir stogo danga", "Išorės apkala"], "exc": ["Vidaus gipskartonis ir apdaila", "Elektra ir vandentiekis"]}, {"n": "Sumontuota", "who": "Pastatome už jus", "tag": "", "inc": ["Viskas iš sandaraus pastato", "Montavimas su vietiniu dailide", "Sutarta data, kada pastatas bus sandarus"], "exc": ["Pamatai, jei nesutarta kitaip"]}], "steps": [["Kartu", "Sklypas ir planas", "Pasitikrinate sklypo planą ir atstumus savivaldybėje. Padedame su klausimais."], ["Mes", "Projektas ir pasiūlymas", "Nubraižome namą pagal jūsų poreikius ir atsiunčiame pasiūlymą su aiškiu turiniu."], ["Jūs", "Statybos leidimas", "Prašymą teikia atsakinga įmonė arba jūs kaip statantis sau. Pateikiame brėžinius ir skaičiavimus."], ["Mes", "Elementų gamyba", "Sienos ir stogas supjaustomi pagal patvirtintą brėžinį."], ["Jūs", "Pamatai", "Jūs arba jūsų statybininkas įrengiate pamatus pagal mūsų brėžinį."], ["Mes", "Pristatymas", "Rinkinys atvežamas vilkiku, supakuotas montavimo tvarka."], ["Jūs / dailidė", "Montavimas", "Elementai statomi vietoje. Lygis „Sumontuota“ tai padaro už jus."], ["Jūs", "Įrengimas ir apdaila", "Elektra, vanduo, vėdinimas ir vidaus apdaila."]], "faq": [["Ar reikia kreiptis į savivaldybę?", "Priklauso nuo pastato tipo, dydžio ir paskirties. Orientyrą rasite leidimų taisyklių suvestinėje šio puslapio apačioje, bet prieš užsakydami visada pasitikrinkite savivaldybėje."], ["Kiek tai kainuoja?", "Kainos dar neparuoštos. Atsiųskite užklausą su matmenimis – pasiūlymą gausite, kai bus pasirašytos tiekėjų sutartys."], ["Ar galiu pastatyti pats?", "Taip, mažus pastatus gali pastatyti du žmonės be krano. Užtenka įprastų įrankių."], ["Kas įrengia pamatus?", "Jūs arba jūsų dailidė. Mes nubraižome pamatus ir nurodome, kokią apkrovą jie turi atlaikyti."], ["Ar stogas atlaikys sniegą čia?", "Stogas skaičiuojamas sniego apkrovai ten, kur stovės pastatas. Prieš gamybą patvirtiname tikslią vertę jūsų sklypui."], ["Ar galima statyti žiemą?", "Sienas ir stogą galima montuoti ir šaltuoju metų laiku, nes elementuose nėra šlapių procesų. Betoniniams pamatams šaltu oru reikia papildomų priemonių."], ["Kiek laiko užtrunka statyba?", "Priklauso nuo namo dydžio ir pasirinkto lygio. Tikslų grafiką pateiksime pasiūlyme."], ["Ar padedate su dokumentais leidimui?", "Paruošiame pastato brėžinius ir skaičiavimus, kurių reikia prašymui. Gyvenamajam namui prašymą teikia atsakinga įmonė arba jūs pats kaip statantis sau (SAK10 §6-8)."], ["Ką pagalvoti prieš planuojant namą?", "Kiek reikia miegamųjų, kur bus svetainė (šviesai – į pietus ar vakarus), vienas ar du aukštai, ar reikia garažo. Dviejų aukštų namui reikia mažiau pamatų ir stogo vienam kvadratiniam metrui. Kaminui ar židiniui reikalingi papildomi gaisrinės saugos sprendimai."], ["Ar sistema turi SINTEF patvirtinimą?", "Dar ne – paraiškos dar neteikėme. Medžiagos tiekiamos su gamintojų dokumentais, ir pasakysime, kokie dokumentai yra jūsų pastatui."], ["Ar akmens vata šiltesnė už polistireną?", "Ne, to nesakome. Esant tam pačiam storiui, akmens vata šiltina panašiai kaip minkšta mineralinė vata ir šiek tiek prasčiau nei geriausias polistirenas. Reikiamą U vertę pasiekiame storesne siena, o akmens vatą renkamės dėl gaisrinės saugos ir patvarumo."], ["Ar sunkesnis elementas nei polistireninis SIP?", "Taip. Akmens vata tankesnė už polistireną, todėl elementai sunkesni. Mažus elementus nešioja du žmonės, didesniems namams naudojamas kranas ar keltuvas."], ["Ar namui reikia mechaninio vėdinimo?", "Taip. Sandariam gyvenamajam namui reikia mechaninio vėdinimo su šilumos atgavimu; to reikalauja ir TEK17 energijos reikalavimai gyvenamiesiems namams."]], "rules_th": ["Pastatas", "Ribos", "Tvarka"], "rules": [["Sandėliukas, garažas, grilio namelis – be buvimo", "≤ 50 m², kraigo aukštis ≤ 4,0 m, karnizo aukštis ≤ 3,0 m, vienas aukštas, ≥ 1 m iki ribos, užstatytas sklypas", "Be prašymo (SAK10 §4-1)"], ["Tie patys pastatai, didesni", "≤ 70 m²", "Prašymas be atsakingos įmonės (SAK10 §3-1)"], ["Priestatas", "≤ 15 m²", "Be prašymo (SAK10 §4-1)"], ["Priestatas", "≤ 50 m²", "Prašymas be atsakingos įmonės (SAK10 §3-1)"], ["Atskiras gyvenamasis vienetas", "≤ 30 m², vienas aukštas, be kamino; ne poilsio namui", "Prašymas be atsakingos įmonės (SAK10 §3-1)"], ["Hytte, gyvenamasis namas", "Bet koks dydis", "Prašymas su atsakingomis įmonėmis (pbl. §20-3) arba statantis pats (SAK10 §6-8)"]], "en_th": ["Paskirtis", "Energijos reikalavimai (TEK17)"], "en_rows": [["Poilsio namas ≤ 70 m² šildomo ploto", "Nėra (§14-5)"], ["Atskiras pastatas ≤ 70 m², poilsio namas ≤ 150 m²", "§14-3: siena ≤ 0,22, stogas ≤ 0,18, grindys ≤ 0,18, langai ≤ 1,2, sandarumas ≤ 1,5"], ["Gyvenamasis namas virš 70 m²", "§14-2: energijos rėmas arba priemonės (siena ≤ 0,18, stogas ≤ 0,13, grindys ≤ 0,10, langai ≤ 0,80, sandarumas ≤ 0,6 …)"]], "excl": ["Pamatai ir jų projektas", "Kranas ar keltuvas montavimui", "Pastoliai", "Statybos leidimas ir savivaldybės mokesčiai", "Šilumos siurblys ir rekuperacinė vėdinimo sistema (užsakoma atskirai)", "Elektra, vanduo ir kanalizacija", "Vidaus apdaila (jei nesutarta kitaip)", "Atliekų išvežimas", "Pervežimas – skaičiuojamas kiekvienam užsakymui atskirai"], "siteReq": [["Privažiavimas", "Rinkinys atvežamas vilkiku. Iki sklypo turi būti tvirtas kelias ir vietos iškrauti."], ["Kėlimas", "Elementus kelia du žmonės arba, didesniems namams, kranas ar keltuvas. Tai sutariame prieš pristatymą."], ["Laikymas", "Elementai laikomi ant lygaus pagrindo ir uždengti nuo lietaus, kol bus sumontuoti."]], "tips": [["Pamatai", ["Namui dažniausiai rekomenduojama betoninė plokštė ant sutankinto pagrindo.", "Vandentiekio, kanalizacijos ir elektros įvadai išvedami prieš betonuojant.", "Pamatų tipas ir apsauga nuo įšalo parenkami pagal gruntą ir vietovę – tai nurodome brėžinyje.", "Betonuojant šaltu oru betoną reikia saugoti nuo šalčio."]], ["Fasadas", ["Fasadas vėdinamas: tarp apkalos ir vėjo izoliacijos paliekamas oro tarpas su angomis apačioje ir viršuje.", "Apkala gali būti medinė arba iš fasado plokščių (pvz., pluoštinio cemento).", "Angos apsaugomos tinkleliu nuo vabzdžių ir graužikų."]], ["Stogas", ["Šlaitinis stogas dengiamas skarda arba bituminėmis čerpelėmis.", "Galima ir žaliasis (velėninis) stogas – jo svoris didesnis, todėl skaičiuojamas atskirai.", "Stogo konstrukcija skaičiuojama sniego apkrovai jūsų sklype."]], ["Vidaus apdaila", ["Sienos ir lubos dažniausiai dengiamos gipskartoniu ant garo izoliacijos.", "Vonioje ir kitose drėgnose patalpose įrengiama sandarinimo sistema pagal Norvegijos drėgnų patalpų reikalavimus.", "Elementuose nėra šlapių procesų, todėl apdailą galima pradėti, kai pastatas sandarus."]]], "strip": [["ibjelker", "I-sijos supjaustytos gamykloje · foto: gamintojas"], ["levering", "Pristatymas vilkiku · foto: gamintojas"], ["montering", "Sienų montavimas vietoje"], ["membran", "Sandarus pastatas su vėjo izoliacija"]], "rg_warn": "Savivaldybės planas, detalusis planas, pakrantės zona (100 m) ir keli maži pastatai viename sklype gali tai pakeisti.", "rg_src": "Šaltiniai: DiBK – SAK10 §3-1, §4-1, §6-8; TEK17 §10-2, §14-2, §14-3, §14-5. Supaprastinta suvestinė, ne teisinė konsultacija.", "l_note": "Turinys yra mūsų pasiūlymas ir patvirtinamas pasiūlyme. Montavimą siūlome ten, kur turime partnerį. Pervežimas skaičiuojamas kiekvienam užsakymui.", "k_note": "„Tikriausiai be leidimo“ galioja tik tada, kai įvykdytos visos sąlygos ir sklypo planas tai leidžia. Visada pasitikrinkite savivaldybėje. Namo skaičius (U vertes) apskaičiavome patys, bandymais jie dar nepatikrinti.", "photo_note": "Namelių, sandėliukų ir montavimo nuotraukos yra iliustracinės. Nuotraukos, pažymėtos „gamintojas“, yra mūsų elementų tiekėjo.", "ap_note": "Tai bendra informacija, ne projektas. Konkrečius sprendimus jūsų namui nurodome brėžiniuose ir pasiūlyme."}};
+/* Heimstad drawings: isometric buildings of 600 mm elements, step scenes and line icons (inline SVG, CSS colours) */
+const ISO=(()=>{
+const C=0.8660254;
+function mk(k){const P=(x,y,z)=>[(x-y)*C*k,(x+y)*0.5*k-z*k];return P}
+function pts(P,a){return a.map(p=>P(...p).map(v=>v.toFixed(1)).join(",")).join(" ")}
+function poly(P,a,cls,extra=""){return `<polygon class="${cls}" points="${pts(P,a)}" ${extra}/>`}
+function line(P,a,b,cls){const p=P(...a),q=P(...b);return `<line class="${cls}" x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"/>`}
+function bbox(P,list){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;list.forEach(p=>{const q=P(...p);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});return [x0,y0,x1,y1]}
+function wrap(P,body,pts3,label,pad=14,ar){let [x0,y0,x1,y1]=bbox(P,pts3);x0-=pad;y0-=pad;x1+=pad;y1+=pad;let w=x1-x0,h=y1-y0;
+  if(ar){const want=w/ar;if(want>h){y0-=(want-h)/2;h=want}else{const ww=h*ar;x0-=(ww-w)/2;w=ww}}
+  return `<svg class="iso" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">${body}</svg>`}
+/* a box (x0..x1,y0..y1,z0..z1): visible faces +x, +y, top */
+function box(P,x0,y0,z0,x1,y1,z1,c={}){return poly(P,[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],c.top||"d-top")+poly(P,[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],c.x||"d-side")+poly(P,[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],c.y||"d-wall")}
+function wool(P,face,a0,a1,z0,z1,fixed){/* zigzag on a face: face 'y' at y=fixed varying x a0..a1, face 'x' at x=fixed varying y */
+  let s="";const n=Math.max(3,Math.round((z1-z0)/0.22));for(let i=0;i<n;i++){const z=z0+(i+0.5)*(z1-z0)/n;const seg=[];const m=6;for(let j=0;j<=m;j++){const a=a0+(a1-a0)*j/m,dz=(j%2?0.06:-0.06);seg.push(face==="y"?[a,fixed,z+dz]:[fixed,a,z+dz])}
+    s+=`<polyline class="d-woolz" points="${pts(P,seg)}"/>`}return s}
+
+/* building: W along x, D along y, H wall, roof gable (ridge along y) or mono (high at x=0) */
+function building(o){const k=o.k||26,P=mk(k);const W=o.W,D=o.D,H=o.H,R=o.R||0,ov=o.ov??0.3,mono=o.roof==="mono";
+  const zTop=x=>mono?H+R*(1-x/W):H+R*(1-Math.abs(x-W/2)/(W/2));
+  let s="",all=[[0,0,0],[W,0,0],[W,D,0],[0,D,0],[0,D,H+R],[W/2,0,H+R],[W+ov,-ov,H],[W+ov,D+ov,H]];
+  /* shadow */
+  const sh=0.9;s+=poly(P,[[W,-0.2,0],[W+sh,0.4,0],[W+sh,D+sh*0.6,0],[0.6,D+sh*0.6,0],[0,D,0],[W,D,0]],"d-shadow");
+  if(o.ghost){const g=o.ghost,gx0=-1.2,gx1=gx0+g.W,gy0=-g.D,mid=(gx0+gx1)/2;all.push([gx0,gy0,g.H+g.R],[gx1,gy0,0],[gx0,0,0],[mid,gy0,g.H+g.R]);
+    s+=`<g class="d-ghost">`+poly(P,[[gx1,gy0,0],[gx1,0,0],[gx1,0,g.H],[gx1,gy0,g.H]],"")+poly(P,[[gx0,0,0],[gx1,0,0],[gx1,0,g.H],[mid,0,g.H+g.R],[gx0,0,g.H]],"")+poly(P,[[mid,gy0,g.H+g.R],[mid,0,g.H+g.R],[gx1,0,g.H],[gx1,gy0,g.H]],"")+poly(P,[[mid,gy0,g.H+g.R],[mid,0,g.H+g.R],[gx0,0,g.H],[gx0,gy0,g.H]],"")+`</g>`}
+  if(o.deck){const d=o.deck;s+=box(P,W*0.0,D,0,W,D+d,0.18,{top:"d-deck",x:"d-side",y:"d-deckf"});for(let x=0.15;x<W;x+=0.15)s+=line(P,[x,D,0.18],[x,D+d,0.18],"d-seam");all.push([0,D+d,0],[W,D+d,0])}
+  /* side wall x=W */
+  s+=poly(P,[[W,0,0],[W,D,0],[W,D,H],[W,0,H]],"d-side");
+  for(let y=0.6;y<D-0.01;y+=0.6)s+=line(P,[W,y,0],[W,y,H],"d-seam");
+  /* gable wall y=D */
+  const gp=mono?[[0,D,0],[W,D,0],[W,D,H],[0,D,H+R]]:[[0,D,0],[W,D,0],[W,D,H],[W/2,D,H+R],[0,D,H]];
+  s+=poly(P,gp,"d-wall");
+  for(let x=0.6;x<W-0.01;x+=0.6)s+=line(P,[x,D,0],[x,D,zTop(x)-0.02],"d-seam");
+  /* openings */
+  (o.gable||[]).forEach(q=>{s+=poly(P,[[q.x,D,q.z],[q.x+q.w,D,q.z],[q.x+q.w,D,q.z+q.h],[q.x,D,q.z+q.h]],q.t==="port"?"d-port":q.t==="glass"?"d-glass":"d-open");
+    if(q.t==="port")for(let z=q.z+0.3;z<q.z+q.h;z+=0.3)s+=line(P,[q.x,D,z],[q.x+q.w,D,z],"d-portl");
+    if(q.t==="glass"){s+=line(P,[q.x+q.w/2,D,q.z],[q.x+q.w/2,D,q.z+q.h],"d-mull")}});
+  (o.side||[]).forEach(q=>{s+=poly(P,[[W,q.y,q.z],[W,q.y+q.w,q.z],[W,q.y+q.w,q.z+q.h],[W,q.y,q.z+q.h]],q.t==="glass"?"d-glass":q.t==="open"?"d-open":"d-glass");
+    if(q.t!=="open")s+=line(P,[W,q.y+q.w/2,q.z],[W,q.y+q.w/2,q.z+q.h],"d-mull")});
+  /* roof */
+  if(mono){s+=poly(P,[[-ov,-ov,H+R+ov*R/W],[-ov,D+ov,H+R+ov*R/W],[W+ov,D+ov,H-ov*R/W],[W+ov,-ov,H-ov*R/W]],"d-roof");
+    s+=poly(P,[[-ov,D+ov,H+R+ov*R/W],[W+ov,D+ov,H-ov*R/W],[W+ov,D+ov,H-ov*R/W-0.16],[-ov,D+ov,H+R+ov*R/W-0.16]],"d-fascia")}
+  else{const dz=ov*R/(W/2);
+    s+=poly(P,[[W/2,-ov,H+R],[W/2,D+ov,H+R],[-ov,D+ov,H-dz],[-ov,-ov,H-dz]],"d-roofl");
+    s+=poly(P,[[W/2,-ov,H+R],[W/2,D+ov,H+R],[W+ov,D+ov,H-dz],[W+ov,-ov,H-dz]],"d-roof");
+    s+=poly(P,[[-ov,D+ov,H-dz],[W/2,D+ov,H+R],[W+ov,D+ov,H-dz],[W+ov,D+ov,H-dz-0.16],[W/2,D+ov,H+R-0.16],[-ov,D+ov,H-dz-0.16]],"d-fascia");
+    for(let y=0.5;y<D+ov;y+=0.5)s+=line(P,[W/2,y-ov+0.25,H+R],[W+ov,y-ov+0.25,H-dz],"d-rib")}
+  /* exploded element */
+  if(o.explode!==false){const y0=o.ey??Math.max(0.6,D-1.8),t=0.32,gap=o.gap??0.9;
+    s+=poly(P,[[W,y0,0],[W,y0+0.6,0],[W,y0+0.6,H],[W,y0,H]],"d-hole");
+    const x0=W+gap;s+=poly(P,[[x0,y0,H],[x0+t,y0,H],[x0+t,y0+0.6,H],[x0,y0+0.6,H]],"d-wooltop");
+    s+=poly(P,[[x0+t,y0,0],[x0+t,y0+0.6,0],[x0+t,y0+0.6,H],[x0+t,y0,H]],"d-side");
+    s+=poly(P,[[x0,y0+0.6,0],[x0+t,y0+0.6,0],[x0+t,y0+0.6,H],[x0,y0+0.6,H]],"d-wool");
+    s+=wool(P,"y",x0+0.04,x0+t-0.04,0.08,H-0.08,y0+0.6);
+    s+=`<g class="d-arrow">`+line(P,[W+0.12,y0+0.3,H*0.5],[x0-0.12,y0+0.3,H*0.5],"d-arr")+`</g>`;
+    all.push([x0+t,y0+0.6,0],[x0+t,y0,H])}
+  return wrap(P,s,all,o.label||"",o.pad??16,o.ar)}
+
+/* scene helpers for the four steps */
+function panelStack(P,x,y,n,w,d,t,z0=0){let s="";for(let i=0;i<n;i++){const z=z0+i*t;s+=box(P,x,y,z,x+w,y+d,z+t,{top:"d-wall",x:"d-side",y:"d-wool"})+wool(P,"y",x+0.1,x+w-0.1,z+0.04,z+t-0.04,y+d)}return s}
+function ibeam(P,x0,x1,y,h){const f=0.18,w=0.06,t=0.05;return box(P,x0,y-f/2,0,x1,y+f/2,t,{top:"d-wooltop",x:"d-side",y:"d-wall"})+box(P,x0,y-w/2,t,x1,y+w/2,h-t,{top:"d-top",x:"d-side",y:"d-top"})+box(P,x0,y-f/2,h-t,x1,y+f/2,h,{top:"d-wooltop",x:"d-side",y:"d-wall"})}
+function scene(n,label){const k=24,P=mk(k);let s="",all=[];
+  if(n===1){/* factory: element stacks and I-joists */
+    s+=poly(P,[[-0.5,-0.5,0],[7,-0.5,0],[7,4.6,0],[-0.5,4.6,0]],"d-floor");
+    s+=panelStack(P,0,0,5,2.6,1.3,0.3)+panelStack(P,0,2.4,3,2.6,1.3,0.3);
+    for(let i=0;i<5;i++)s+=ibeam(P,3.6,6.6,0.3+i*0.85,0.4);
+    all=[[-0.5,-0.5,0],[7,4.6,0],[-0.5,4.6,0],[7,-0.5,0],[0,0,1.6]]}
+  if(n===2){/* truck with stacked elements */
+    s+=poly(P,[[-0.6,-0.4,0],[11,-0.4,0],[11,3.2,0],[-0.6,3.2,0]],"d-floor");
+    s+=box(P,0,0,0.55,8,2.5,0.9,{top:"d-top",x:"d-side",y:"d-wall"});
+    [1.2,2.4,6.2].forEach(x=>{s+=box(P,x,2.42,0,x+0.9,2.5,0.75,{y:"d-tyre",x:"d-tyre",top:"d-tyre"})});
+    s+=panelStack(P,0.3,0.25,4,3.6,2,0.3,0.9)+panelStack(P,4.1,0.25,3,3.6,2,0.3,0.9);
+    s+=box(P,8.3,0.1,0.55,10.4,2.4,3.0,{top:"d-roof",x:"d-side",y:"d-wall"})+box(P,9.3,2.32,0,10.2,2.4,0.75,{y:"d-tyre",x:"d-tyre",top:"d-tyre"});
+    s+=poly(P,[[10.4,0.4,1.8],[10.4,2.1,1.8],[10.4,2.1,2.7],[10.4,0.4,2.7]],"d-glass");
+    all=[[-0.6,-0.4,0],[11,3.2,0],[-0.6,3.2,0],[11,-0.4,0],[10.4,0.1,3.0],[0.3,0.25,2.1]]}
+  if(n===3){/* raising walls on a slab */
+    s+=box(P,0,0,0,6,4.8,0.25,{top:"d-slab",x:"d-side",y:"d-wall"});
+    for(let y=0;y<4.79;y+=0.6)s+=box(P,0,y,0.25,0.3,y+0.6,2.65,{top:"d-wooltop",x:"d-side",y:"d-wall"});
+    for(let x=0.3;x<3.3;x+=0.6)s+=box(P,x,0,0.25,x+0.6,0.3,2.65,{top:"d-wooltop",x:"d-side",y:"d-wall"});
+    const x=3.4,z0=1.3;s+=box(P,x,0.4,z0,x+0.6,0.72,z0+2.4,{top:"d-wooltop",x:"d-side",y:"d-wool"})+wool(P,"y",x+0.06,x+0.54,z0+0.1,z0+2.3,0.72);
+    const h=P(x+0.3,0.56,z0+2.4);s+=`<line class="d-rope" x1="${h[0].toFixed(1)}" y1="${(h[1]-60).toFixed(1)}" x2="${h[0].toFixed(1)}" y2="${h[1].toFixed(1)}"/>`;
+    all=[[0,0,0],[6,4.8,0],[0,4.8,0],[6,0,0],[0,0,2.65],[x,0.4,z0+4.2]]}
+  if(n===4){return building({W:6,D:4.8,H:2.6,R:1.4,explode:false,gable:[{t:"port",x:0.6,w:3,z:0,h:2.2},{t:"glass",x:4.2,w:1.2,z:1,h:1}],side:[{t:"glass",y:1.2,w:1.2,z:1,h:1}],label})}
+  return wrap(P,s,all,label,16)}
+
+
+/* exploded wall: seven layers from outside (left) to inside (right) */
+function layers(label,opt={}){const k=opt.k||34,P=mk(k),Y=opt.Y||1.5,gap=opt.gap??0.55,step=opt.step||0;let Z=2.1;let s="",x=0,all=[];
+  const L=[{t:0.10,c:"clad"},{t:0.03,c:"memb"},{t:0.08,c:"cem"},{t:0.62,c:"core"},{t:0.07,c:"osb"},{t:0.03,c:"vap"},{t:0.07,c:"gips"}];
+  const tops=[];
+  L.forEach((l,i)=>{Z=2.1-i*step;const x0=x,x1=x+l.t;const cls={top:"d-l-"+l.c+"t",x:"d-l-"+l.c,y:"d-l-"+l.c+"e"};
+    if(l.c==="core"){/* I-joists at both edges, wool between */
+      s+=box(P,x0,0,0,x1,Y,Z,{top:"d-wooltop",x:"d-wool",y:"d-wool"});
+      s+=wool(P,"y",x0+0.04,x1-0.04,0.1,Z-0.1,Y);
+      [0.0,Y-0.12].forEach(y=>{s+=poly(P,[[x0,y,Z],[x1,y,Z],[x1,y+0.12,Z],[x0,y+0.12,Z]],"d-l-joist")});
+      s+=poly(P,[[x0+0.04,Y-0.12,0],[x1-0.04,Y-0.12,0],[x1-0.04,Y-0.12,Z],[x0+0.04,Y-0.12,Z]],"d-l-joistf");
+    }else s+=box(P,x0,0,0,x1,Y,Z,cls);
+    if(l.c==="clad")for(let y=0.15;y<Y;y+=0.15)s+=line(P,[x1,y,0],[x1,y,Z],"d-seam");
+    if(l.c==="osb")for(let i2=0;i2<14;i2++){const y=0.1+((i2*37)%13)/13*(Y-0.2),z=0.2+((i2*53)%17)/17*(Z-0.4);s+=line(P,[x1,y,z],[x1,y+0.12,z+0.05],"d-osb")}
+    tops.push(P(x0+l.t/2,0,Z));all.push([x0,0,0],[x1,Y,Z],[x1,Y,0],[x0,0,Z],[x0+l.t/2,0,Z+1.9],[x0,Y,-0.75]);x=x1+gap});
+  /* number tags above */
+  if(opt.noTags)tops.length=0;
+  tops.forEach((p,i)=>{const ty=p[1]-26-(i%2)*32;s+=`<line class="d-tagl" x1="${p[0].toFixed(1)}" y1="${(p[1]-3).toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${(ty+9).toFixed(1)}"/><circle class="d-tag" cx="${p[0].toFixed(1)}" cy="${ty.toFixed(1)}" r="9"/><text class="d-tagt" x="${p[0].toFixed(1)}" y="${(ty+3.6).toFixed(1)}">${i+1}</text>`});
+  const a=P(0,Y,0),b=P(x-gap,Y,0);
+  s+=`<text class="d-side-t" x="${(a[0]-4).toFixed(1)}" y="${(a[1]+22).toFixed(1)}">${label[0]}</text><text class="d-side-t" x="${(b[0]+4).toFixed(1)}" y="${(b[1]+22).toFixed(1)}" text-anchor="end">${label[1]}</text>`;
+  return wrap(P,s,all,label[2],12)}
+/* line icons, 24 grid, stroke currentColor, one accent fill */
+const IC={
+fire:'<path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-2 1-3 2-4 .3 1.6 1 2.3 2 2.5C11.5 8 11 5.5 12 3z"/><path class="ic-acc" d="M4 20h16"/><path d="M4 16l2 2M18 18l2-2"/>',
+board:'<rect x="4" y="5" width="16" height="14" rx="1"/><path class="ic-acc" d="M7 8l2 2-2 2 2 2-2 2M11 8l2 2-2 2 2 2-2 2M15 8l2 2-2 2 2 2-2 2"/>',
+drop:'<path d="M12 3.5c3 4 5 6.8 5 9.5a5 5 0 0 1-10 0c0-2.7 2-5.5 5-9.5z"/><path class="ic-acc" d="M9.5 13.5l1.8 1.8 3.4-3.6"/>',
+thick:'<path d="M5 4v16M19 4v16"/><path class="ic-acc" d="M8 12h8M8 12l2-2M8 12l2 2M16 12l-2-2M16 12l-2 2"/>',
+stack:'<path d="M3 15l9 4 9-4"/><path d="M3 11.5l9 4 9-4"/><path class="ic-acc" d="M3 8l9-4 9 4-9 4z"/>',
+house:'<path d="M4 11l8-6 8 6"/><path d="M6 9.5V19h12V9.5"/><path class="ic-acc" d="M10 19v-5h4v5"/>',
+crane:'<path d="M6 21V4h1.5L20 7.5"/><path d="M6 7.5h14"/><path d="M17 7.5v4"/><path class="ic-acc" d="M14.5 11.5h5v6h-5z"/><path d="M3 21h8"/>',
+plot:'<path d="M3 9l6-3 6 3 6-3v12l-6 3-6-3-6 3z"/><path class="ic-acc" d="M12 8.5c1.7 0 2.8 1.2 2.8 2.7 0 2-2.8 4.6-2.8 4.6s-2.8-2.6-2.8-4.6c0-1.5 1.1-2.7 2.8-2.7z"/>',
+pencil:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path class="ic-acc" d="M14 7l3 3"/><path d="M13 20h7"/>',
+stamp:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 12h6"/><path class="ic-acc" d="M9.5 16.5l1.8 1.8 3.2-3.3"/>',
+factory:'<path d="M3 20V10l5 3V10l5 3V6h3v14z"/><path d="M16 20h5V9h-5"/><path class="ic-acc" d="M7 17h2M11 17h2"/>',
+found:'<path d="M3 13h18v4H3z"/><path class="ic-acc" d="M5 13V9h14v4"/><path d="M6 17v3M18 17v3"/>',
+truck:'<path d="M2 6h11v10H2z"/><path d="M13 9h4l3 3v4h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/><path class="ic-acc" d="M4.5 9h6M4.5 12h6"/>',
+raise:'<path d="M3 20h18"/><path d="M6 20V9h4v11"/><path class="ic-acc" d="M13 20l4-9 3 1.3-4 7.7"/><path d="M15 6l3-2"/>',
+plug:'<path d="M9 3v5M15 3v5"/><path d="M6.5 8h11v3a5.5 5.5 0 0 1-11 0z"/><path class="ic-acc" d="M12 16.5V21"/>'
+};
+function icon(n){return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[n]||""}</svg>`}
+return {building,scene,icon,layers};
+})();
+
+const KIT_DRAW={
+garasje:{W:6,D:6.6,H:2.5,R:1.3,gable:[{t:"port",x:0.6,w:4.8,z:0,h:2.1}],side:[{t:"open",y:1.2,w:0.9,z:0,h:2.1},{t:"glass",y:3.6,w:1.2,z:1.1,h:0.8}]},
+bod:{W:3.6,D:3,H:2.3,R:1,gable:[{t:"open",x:1.2,w:1.2,z:0,h:2}],side:[{t:"glass",y:1.2,w:0.6,z:1.2,h:0.6}],ey:0.6},
+grill:{W:4.2,D:4.2,H:2.4,R:0.7,roof:"mono",gable:[{t:"glass",x:0.6,w:1.8,z:0.9,h:1.1},{t:"open",x:3,w:0.9,z:0,h:2}],side:[{t:"glass",y:1.2,w:1.8,z:0.9,h:1.1}],ey:0.6},
+anneks:{W:4.8,D:6,H:2.5,R:1.2,deck:1.8,gable:[{t:"glass",x:0.6,w:1.8,z:0,h:2.1},{t:"open",x:3,w:0.9,z:0,h:2.1}],side:[{t:"glass",y:1.8,w:1.2,z:1,h:1}]},
+tilbygg:{W:3.6,D:3.6,H:2.5,R:0.4,roof:"mono",ghost:{W:7.2,D:6,H:2.6,R:2.2},gable:[{t:"glass",x:0.6,w:1.8,z:0.6,h:1.5}],side:[{t:"glass",y:0.6,w:1.8,z:0.6,h:1.5}],ey:2.4,explode:false},
+hytte:{W:6,D:8.4,H:2.5,R:2,deck:2.4,gable:[{t:"glass",x:0.6,w:2.4,z:0,h:2.3},{t:"glass",x:3.6,w:1.8,z:0,h:2.3},{t:"glass",x:2.4,w:1.2,z:2.8,h:0.9}],side:[{t:"glass",y:2.4,w:1.2,z:1,h:1},{t:"glass",y:4.8,w:1.2,z:1,h:1}]}
+};
+
+/* Heimstad v3: strings, content render, quote cart, enquiry form (db), calculator iframe */
+const T={
+no:{skip:"Til innholdet",nav_label:"Hovedmeny",n_bygg:"Hus og bygg",n_slik:"Slik bygger du",n_tek:"Teknikk",n_kalk:"Kalkulator",n_mat:"Materialer",
+m_g1:"Mindre bygg",m_g2:"Hus",m_garasje:"Garasje",m_garasje_s:"Enkel eller dobbel, med port",m_bod:"Bod og grillhytte",m_bod_s:"Bod, verksted, vedskjul",m_grill:"Grillhytte",m_grill_s:"Samlingssted i hagen",
+m_anneks:"Minihus og tilbygg",m_anneks_s:"Inntil 30 m², du søker selv",m_hus:"Bolig",m_hus_s:"Elementpakke etter tegning",m_hytte:"Hytte og fritidsbolig",m_hytte_s:"Fra 200 mm vegg",m_b2b:"Byggmestere og bedrifter",m_b2b_s:"Flere like bygg per ordre",m_card:"Regn på ditt bygg",m_card_s:"Elementer, veggtykkelse og snølast",
+cart_btn:"Forespørsel",cta:"Be om tilbud",cta1:"Se husene",lang_btn:"LT",lang_lbl:"Kalba: lietuvių",
+h1:"Varme hus i steinull, levert som elementer",
+lead:"Bolig og hytte etter dine tegninger. Vegger og tak kommer kuttet, fylt med steinull og nummerert, 200 til 400 mm tykke. De samme elementene finnes for garasje, bod og minihus.",
+hero_alt:"Ferdig elementhus med garasje",tett_alt:"Tett bygg med vegger og takbjelker",dt_h:"Slik settes elementene sammen.",dt_hm:"Elementene skjøtes med isolerte bjelker.",ax_alt:"Aksonometri av et toetasjes hus satt sammen av veggelementer",m1_alt:"Detalj: skjøt mellom vegg og etasjeskille med isolerte bjelker",m2_alt:"Detalj: hjørne og bunnsvill med isolerte bjelker og lekter",pj_h:"Hus bygget med elementene.",pj_hm:"Fra råbygg til ferdig fasade.",g1_alt:"Toetasjes hus i elementer under bygging",g2_alt:"Ferdig hus med sort kledning og balkong",g3_alt:"Hus med stående trekledning",g4_alt:"Toetasjes hus med sort kledning",g5_alt:"Ferdig hus med puss og utvendig trapp i Vilnius",lev_alt:"Elementer losset på byggeplassen",mon_alt:"Veggelementer reises på grunnmuren",snow_alt:"Skjærgården ved Frøya",skj_alt:"Skjærgården ved Frøya sett fra lufta",kyst_alt:"Kysten på Frøya under tunge skyer",ph_loc:"Sørburøy, Frøya",ib_alt:"Stabler av I-bjelker i tre på fabrikken",lev_alt:"Elementer pakket på paller ved en trailer",mon_alt:"Tre arbeidere reiser en vegg av treelementer",mem_alt:"Vindsperre med regndråper over en treramme",
+b_h:"Mindre bygg av de samme elementene.",b_hm:"Ved hvert bygg står det om du trenger søknad.",hs_h:"Elementhus for bolig og hytte.",hs_hm:"Etter dine tegninger, til deg eller din byggmester.",hus_calc:"Regn på huset",house_alt:"Tegning av et toetasjes elementhus",kit_quote:"Be om tilbud",
+rg_warn2:"Bygg uten søknad kan ikke brukes til opphold eller overnatting. Kommuneplan, reguleringsplan, strandsonen (100 m) og flere små bygg på samme eiendom kan endre reglene.",
+sl_h2:"Fire steg fra trailer til tett bygg",
+st1h:"Kappet og fylt på fabrikk",st1:"I-bjelkene kappes etter tegningen, og steinulla presses inn mellom dem. Hvert element får et nummer.",
+st2h:"Levert på trailer",st2:"Byggesettet kommer pakket i monteringsrekkefølge, med tegning og skruer. Det trengs fast vei og plass til lossing.",
+st3h:"Reist av to personer",st3:"Små bygg settes opp med vanlig verktøy og uten kran. Større hus løftes med kran eller lift.",
+st4h:"Tett med vindsperre og tak",st4:"Vindsperre, lekter og kledning ute, taktekking på toppen. Du velger hvor mye du gjør selv.",
+lv_h:"Tre leveringsnivåer.",lv_hm:"Jo mer du gjør selv, jo mindre betaler du håndverkere.",ex_h:"Vanligvis ikke med i prisen",inc:"Med",exc:"Ikke med",
+t_h2:"Steinull i hele veggen.",t_hm:"Slik ser veggen ut fra ute til inne.",lay_h:"Veggen fra ute til inne",
+sn_h:"Taket regnes for snøen på din tomt",sn_p:"Snø- og vindlast varierer mye fra kyst til fjell. Før produksjon beregner en ingeniør taket for adressen der bygget skal stå.",
+u_note:"U-verdiene er vår beregning etter NS-EN ISO 6946 (λ 0,037) med I-bjelker. Verdiene er ikke testet ennå.",u_lbl:"Vegg",
+d_h:"Dokumenter i dag.",d_hm:"Hva som er klart og hva som mangler.",
+k_h:"Regn på ditt bygg.",k_hm:"Mål, tak og bruk gir elementer, veggtykkelse etter TEK17 og antatt snølast.",k_note2:"Resultatet er et utgangspunkt for tilbudet, ikke en endelig beregning.",
+m_h2:"Materialer for tømrere og selvbyggere.",m_hm:"Pris og leveringstid på e-post.",
+cat_all:"Alt",qty:"Mengde",spec:"Dimensjon",spec_ph:"f.eks. 6 m",add:"Legg til",added:"Lagt i forespørselen",
+pr_h:"Bolig, hytte og flere bygg.",pr_hm:"Bygg som trenger søknad leverer vi som elementpakke etter godkjente tegninger.",
+hus_h:"Bolig og hytte",hus_p:"Bolighus og hytter trenger søknad og ansvarlige foretak. Vi leverer elementpakken til byggmestere og selvbyggere, etter deres eller arkitektens tegninger.",
+hus_l:["Elementer kuttet etter godkjente tegninger","Tegninger og beregninger til søknaden","Selvbygger kan søke selv etter SAK10 § 6-8"],hus_btn:"Diskuter et prosjekt",
+n_hus:"Hus og hytte",n_mindre:"Mindre bygg",n_regler:"Regler",hm_h2:"Hva vil du bygge?",c1h:"Hus og hytte",c1p:"Bolighus og hytter etter dine tegninger, levert som elementpakke.",c2h:"Mindre bygg",c2p:"Garasje, bod, grillhytte, minihus og tilbygg av de samme elementene.",c3h:"Regn på ditt bygg",c3p:"Mål inn bygget og se antall elementer, veggtykkelse etter TEK17 og snølast.",more:"Les mer",n_hjem:"Hjem",b2b_h:"For byggmestere og bedrifter",b2b_p:"Tømrerfirma, utleiere, reiseliv og bedrifter som trenger verksted, lager eller flere like bygg.",b2b_mat:"Trenger du bare materialer – elementer, I-bjelker, plater eller membraner? Send oss listen eller tegningen, så får du pris og leveringstid på e-post.",
+b2b_l:["Flere like enheter per bestilling","Materialer i hele lastebillass","Tegninger og dokumentasjon per prosjekt"],b2b_btn:"Be om B2B-tilbud",j_h:"Fra tomt til ferdig hus",
+r_h:"Når trenger du søknad?",r_hm:"En forenklet oversikt. Sjekk alltid med kommunen før du bestiller.",f_h:"Spørsmål vi ofte får",
+c_h2:"Fortell oss om bygget",c_p:"Type, omtrentlige mål og hvor det skal stå. Varene i forespørselen sendes med automatisk.",c_note:"Tilbudet er uforpliktende. Ingen betaling. Vi svarer på e-post.",
+l_name:"Navn",l_firm:"Firma (valgfritt)",l_mail:"E-post",l_tel:"Telefon (valgfritt)",l_place:"Hvor skal bygget stå",l_msg:"Melding",l_ok:"Jeg godtar at Heimstad lagrer opplysningene for å svare på henvendelsen.",
+send:"Send forespørsel",sent:"Takk! Forespørselen er sendt. Vi svarer på e-post.",err_req:"Fyll inn navn, gyldig e-post og kryss av for samtykke.",err_nodb:"Skjemaet virker ikke i denne visningen. Send oss en e-post i stedet.",sent_mail:"E-postprogrammet ditt åpnes med forespørselen ferdig utfylt. Trykk Send der.",mail_subj:"Forespørsel fra heimstad-nettsiden",err_fail:"Noe gikk galt. Prøv igjen.",
+ib_h:"Mottatte forespørsler",th_d:"Dato",th_n:"Kontakt",th_m:"Melding og varer",
+cart_h:"Forespørsel",cart_note:"Ingen betaling. Vi sender pris og leveringstid på e-post.",cart_go:"Fortsett til kontaktskjema",cart_empty:"Forespørselen er tom. Legg til bygg eller materialer.",cart_in:"I forespørselen",remove:"Fjern",close:"Lukk",
+req_bygg:"Byggesett",req_hus:"Bolig- eller hytteprosjekt",req_b2b:"B2B-tilbud",
+cl_h:"Be om tilbud på ditt bygg",cl_p:"Send mål og sted. Du får pris og leveringstid på e-post.",foot_l:"Varme byggesett i steinull. Trøndelag, Norge.",
+ft_bygg:"Byggesett",ft_vegg:"Veggen",ft_sno:"Snølast",ft_dok:"Dokumenter",ft_hjelp:"Hjelp",ft_regler:"Søknad og regler",ft_kont:"Kontakt",
+foot:"Heimstad er et varemerke for Nordic Wool SIP AS (under etablering)",photo_note2:"Foto: Heimstad, Sørburøy på Frøya. Tegninger: Heimstad.",unit_pcs:"stk"},
+lt:{skip:"Į turinį",nav_label:"Pagrindinis meniu",n_bygg:"Namai ir pastatai",n_slik:"Kaip statoma",n_tek:"Technologija",n_kalk:"Skaičiuoklė",n_mat:"Medžiagos",
+m_g1:"Mažesni pastatai",m_g2:"Namai",m_garasje:"Garažas",m_garasje_s:"Vienvietis ar dvivietis, su vartais",m_bod:"Sandėliukas ir grilio namelis",m_bod_s:"Sandėlis, dirbtuvės, malkinė",m_grill:"Grilio namelis",m_grill_s:"Susibūrimo vieta sode",
+m_anneks:"Mini namas ir priestatas",m_anneks_s:"Iki 30 m², prašymą teikiate patys",m_hus:"Gyvenamasis namas",m_hus_s:"Elementų paketas pagal brėžinį",m_hytte:"Hytė ir poilsio namas",m_hytte_s:"Nuo 200 mm sienos",m_b2b:"Statybos įmonėms ir verslui",m_b2b_s:"Keli vienodi pastatai viename užsakyme",m_card:"Skaičiuokite savo pastatą",m_card_s:"Elementai, sienos storis ir sniego apkrova",
+cart_btn:"Užklausa",cta:"Prašyti pasiūlymo",cta1:"Žiūrėti namus",lang_btn:"NO",lang_lbl:"Språk: norsk",
+h1:"Šilti namai iš akmens vatos, pristatomi elementais",
+lead:"Gyvenamieji namai ir hytės pagal jūsų brėžinius. Sienos ir stogas atvežami supjaustyti, užpildyti akmens vata ir sunumeruoti, 200–400 mm storio. Tie patys elementai tinka garažui, sandėliukui ir mini namui.",
+hero_alt:"Baigtas elementinis namas su garažu",tett_alt:"Sandarus pastatas su sienomis ir stogo sijomis",dt_h:"Kaip sujungiami elementai.",dt_hm:"Elementai sujungiami apšiltintomis sijomis.",ax_alt:"Dviaukščio namo iš sienų elementų aksonometrija",m1_alt:"Mazgas: sienos ir perdangos sandūra su apšiltintomis sijomis",m2_alt:"Mazgas: kampas ir apatinis rėmas su apšiltintomis sijomis ir tašeliais",pj_h:"Namai, pastatyti iš elementų.",pj_hm:"Nuo karkaso iki baigto fasado.",g1_alt:"Dviaukštis namas iš elementų statybos metu",g2_alt:"Baigtas namas su juoda apkala ir balkonu",g3_alt:"Namas su vertikalia medine apkala",g4_alt:"Dviaukštis namas su juoda apkala",g5_alt:"Baigtas tinkuotas namas su lauko laiptais Vilniuje",lev_alt:"Elementai iškrauti statybvietėje",mon_alt:"Sienų elementai statomi ant pamato",snow_alt:"Frøjos salynas",skj_alt:"Frøjos salynas iš paukščio skrydžio",kyst_alt:"Frøjos pakrantė po sunkiais debesimis",ph_loc:"Sørburøy, Frøya",ib_alt:"Medinių I-sijų rietuvės gamykloje",lev_alt:"Ant padėklų supakuoti elementai prie vilkiko",mon_alt:"Trys darbininkai stato sieną iš medinių elementų",mem_alt:"Vėjo izoliacija su lietaus lašais ant medinio karkaso",
+b_h:"Mažesni pastatai iš tų pačių elementų.",b_hm:"Prie kiekvieno nurodyta, ar reikia prašymo.",hs_h:"Elementiniai namai ir hytės.",hs_hm:"Pagal jūsų brėžinius, jums ar jūsų statybos įmonei.",hus_calc:"Skaičiuoti namą",house_alt:"Dviaukščio elementinio namo brėžinys",kit_quote:"Prašyti pasiūlymo",
+rg_warn2:"Pastatų be prašymo negalima naudoti gyventi ar nakvoti. Savivaldybės planas, detalusis planas, pakrantės zona (100 m) ir keli maži pastatai viename sklype gali pakeisti taisykles.",
+sl_h2:"Keturi žingsniai nuo vilkiko iki sandaraus pastato",
+st1h:"Supjaustyta ir užpildyta gamykloje",st1:"I-sijos supjaustomos pagal brėžinį, o tarp jų įspaudžiama akmens vata. Kiekvienas elementas gauna numerį.",
+st2h:"Atvežama vilkiku",st2:"Rinkinys supakuotas montavimo tvarka, su brėžiniu ir varžtais. Reikia tvirto privažiavimo ir vietos iškrauti.",
+st3h:"Sustato du žmonės",st3:"Maži pastatai statomi paprastais įrankiais, be krano. Didesniems namams naudojamas kranas ar keltuvas.",
+st4h:"Sandarinama vėjo izoliacija ir stogu",st4:"Lauke vėjo izoliacija, grebėstai ir apkala, viršuje stogo danga. Patys renkatės, kiek darbų atliksite.",
+lv_h:"Trys pristatymo lygiai.",lv_hm:"Kuo daugiau padarote patys, tuo mažiau mokate statybininkams.",ex_h:"Į kainą paprastai neįeina",inc:"Įeina",exc:"Neįeina",
+t_h2:"Akmens vata visoje sienoje.",t_hm:"Taip atrodo siena iš lauko į vidų.",lay_h:"Siena iš lauko į vidų",
+sn_h:"Stogas skaičiuojamas jūsų sklypo sniegui",sn_p:"Sniego ir vėjo apkrova labai skiriasi pakrantėje ir kalnuose. Prieš gamybą inžinierius apskaičiuoja stogą tam adresui, kur stovės pastatas.",
+u_note:"U vertės – mūsų skaičiavimas pagal NS-EN ISO 6946 (λ 0,037), įskaitant I-sijas. Bandymais dar nepatvirtinta.",u_lbl:"Siena",
+d_h:"Dokumentai šiandien.",d_hm:"Kas paruošta ir ko dar trūksta.",
+k_h:"Skaičiuokite savo pastatą.",k_hm:"Matmenys, stogas ir paskirtis parodo elementus, sienos storį pagal TEK17 ir numatomą sniego apkrovą.",k_note2:"Rezultatas yra pasiūlymo pagrindas, ne galutinis skaičiavimas.",
+m_h2:"Medžiagos dailidėms ir statantiems patiems.",m_hm:"Kainą ir pristatymo laiką gausite el. paštu.",
+cat_all:"Visos",qty:"Kiekis",spec:"Matmuo",spec_ph:"pvz. 6 m",add:"Pridėti",added:"Pridėta į užklausą",
+pr_h:"Namai, hytės ir keli pastatai.",pr_hm:"Pastatus, kuriems reikia prašymo, tiekiame kaip elementų paketą pagal patvirtintus brėžinius.",
+hus_h:"Namai ir hytės",hus_p:"Gyvenamiesiems namams ir hytėms reikia prašymo ir atsakingų įmonių. Elementų paketą tiekiame statybos įmonėms ir statantiems patiems, pagal jų ar architekto brėžinius.",
+hus_l:["Elementai supjaustomi pagal patvirtintus brėžinius","Brėžiniai ir skaičiavimai prašymui","Statantis sau gali teikti prašymą pats (SAK10 § 6-8)"],hus_btn:"Aptarti projektą",
+n_hus:"Namai ir hytės",n_mindre:"Mažesni pastatai",n_regler:"Taisyklės",hm_h2:"Ką norite statyti?",c1h:"Namai ir hytės",c1p:"Gyvenamieji namai ir hytės pagal jūsų brėžinius, tiekiami kaip elementų paketas.",c2h:"Mažesni pastatai",c2p:"Garažas, sandėliukas, kepsninės namelis, mini namas ir priestatas iš tų pačių elementų.",c3h:"Paskaičiuokite savo pastatą",c3p:"Įveskite pastato matmenis ir pamatysite elementų kiekį, sienos storį pagal TEK17 ir sniego apkrovą.",more:"Plačiau",n_hjem:"Pradžia",b2b_h:"Statybos įmonėms ir verslui",b2b_p:"Dailidžių įmonės, nuomotojai, turizmas ir įmonės, kurioms reikia dirbtuvių, sandėlio ar kelių vienodų pastatų.",b2b_mat:"Reikia tik medžiagų – elementų, I sijų, plokščių ar membranų? Atsiųskite sąrašą ar brėžinį, o kainą ir pristatymo laiką gausite el. paštu.",
+b2b_l:["Keli vienodi vienetai viename užsakyme","Medžiagos pilnais vilkikais","Brėžiniai ir dokumentai kiekvienam projektui"],b2b_btn:"Prašyti B2B pasiūlymo",j_h:"Nuo sklypo iki baigto namo",
+r_h:"Kada reikia prašymo?",r_hm:"Supaprastinta apžvalga. Prieš užsakydami visada pasitikrinkite savivaldybėje.",f_h:"Dažniausi klausimai",
+c_h2:"Papasakokite apie pastatą",c_p:"Tipas, apytiksliai matmenys ir kur jis stovės. Prekės iš užklausos bus išsiųstos kartu automatiškai.",c_note:"Pasiūlymas neįpareigoja. Jokio mokėjimo. Atsakome el. paštu.",
+l_name:"Vardas",l_firm:"Įmonė (nebūtina)",l_mail:"El. paštas",l_tel:"Telefonas (nebūtina)",l_place:"Kur stovės pastatas",l_msg:"Žinutė",l_ok:"Sutinku, kad Heimstad saugotų duomenis atsakymui į užklausą.",
+send:"Siųsti užklausą",sent:"Ačiū! Užklausa išsiųsta. Atsakysime el. paštu.",err_req:"Įrašykite vardą, teisingą el. paštą ir pažymėkite sutikimą.",err_nodb:"Šiame vaizde forma neveikia. Parašykite mums el. laišką.",sent_mail:"Atsidarys jūsų el. pašto programa su užpildyta užklausa. Paspauskite ten „Siųsti“.",mail_subj:"Užklausa iš Heimstad svetainės",err_fail:"Nepavyko išsiųsti. Bandykite dar kartą.",
+ib_h:"Gautos užklausos",th_d:"Data",th_n:"Kontaktas",th_m:"Žinutė ir prekės",
+cart_h:"Užklausa",cart_note:"Jokio mokėjimo. Kainą ir pristatymo laiką atsiųsime el. paštu.",cart_go:"Toliau į kontaktų formą",cart_empty:"Užklausa tuščia. Pridėkite pastatų ar medžiagų.",cart_in:"Užklausoje",remove:"Pašalinti",close:"Uždaryti",
+req_bygg:"Pastato rinkinys",req_hus:"Namo ar hytės projektas",req_b2b:"B2B pasiūlymas",
+cl_h:"Prašykite pasiūlymo savo pastatui",cl_p:"Atsiųskite matmenis ir vietą. Kainą ir pristatymo laiką gausite el. paštu.",foot_l:"Šilti pastatų rinkiniai iš akmens vatos. Trøndelag, Norvegija.",
+ft_bygg:"Rinkiniai",ft_vegg:"Siena",ft_sno:"Sniego apkrova",ft_dok:"Dokumentai",ft_hjelp:"Pagalba",ft_regler:"Prašymai ir taisyklės",ft_kont:"Kontaktai",
+foot:"Heimstad yra Nordic Wool SIP AS (steigiama) prekės ženklas",photo_note2:"Nuotraukos: Heimstad, Sørburøy (Frøya). Brėžiniai: Heimstad.",unit_pcs:"vnt."}
+};
+const CATS=[["ele",{no:"Elementer",lt:"Elementai"}],["kon",{no:"Konstruksjon",lt:"Konstrukcija"}],["tak",{no:"Tak",lt:"Stogas"}],["fas",{no:"Fasade",lt:"Fasadas"}],["tet",{no:"Tetting",lt:"Sandarinimas"}],["fes",{no:"Festemidler",lt:"Tvirtinimas"}],["vin",{no:"Vinduer og dører",lt:"Langai ir durys"}]];
+const ITEMS=[
+["E-01","ele",{no:"m²",lt:"m²"},{no:"Vegg- og takelementer i steinull",lt:"Sienų ir stogo elementai su akmens vata"},{no:"I-bjelkeramme fylt med steinull, kuttet etter tegning. Tykkelse 200–400 mm.",lt:"I-sijų karkasas su akmens vata, supjaustytas pagal brėžinį. Storis 200–400 mm."},["200 mm","240 mm","300 mm","360 mm","400 mm"]],
+["K-01","kon",{no:"lm",lt:"m"},{no:"I-bjelker",lt:"I-sijos"},{no:"Lette I-bjelker i tre til vegger, bjelkelag og takkonstruksjoner.",lt:"Lengvos medinės I-sijos sienoms, perdangoms ir stogo konstrukcijoms."},["200 mm","240 mm","300 mm","360 mm","400 mm"]],
+["K-02","kon",{no:"plater",lt:"plokštės"},{no:"OSB-plater",lt:"OSB plokštės"},{no:"Konstruksjonsplater til vegg, tak og gulv.",lt:"Konstrukcinės plokštės sienoms, stogui ir grindims."},null],
+["T-01","tak",{no:"m²",lt:"m²"},{no:"Takplater i stål",lt:"Plieninė stogo danga"},{no:"Profilerte stålplater til saltak og pulttak.",lt:"Profiliuoti plieno lakštai dvišlaičiams ir vienšlaičiams stogams."},null],
+["T-02","tak",{no:"m²",lt:"m²"},{no:"Takshingel",lt:"Bituminės čerpelės"},{no:"Asfalt-takshingel for tak med underlag.",lt:"Bituminės čerpelės stogams su pakloju."},null],
+["T-03","tak",{no:"m²",lt:"m²"},{no:"Undertak",lt:"Paklotas po danga"},{no:"Undertaksduk og underlag for tekking.",lt:"Pakloto plėvelė ir pagrindas po stogo danga."},null],
+["F-01","fas",{no:"m²",lt:"m²"},{no:"Utvendig kledning i tre",lt:"Medinė fasado apkala"},{no:"Trekledning til ventilert fasade. Oppgi profil og dimensjon.",lt:"Medinė apkala vėdinamam fasadui. Nurodykite profilį ir matmenis."},null],
+["F-02","fas",{no:"lm",lt:"m"},{no:"Lekter og sløyfer",lt:"Grebėstai ir tašeliai"},{no:"Lekter til luftespalte bak kledning og på tak.",lt:"Grebėstai vėdinamam tarpui už apkalos ir ant stogo."},null],
+["D-01","tet",{no:"m²",lt:"m²"},{no:"Vindsperre",lt:"Vėjo izoliacija"},{no:"Diffusjonsåpen duk på utsiden av veggen.",lt:"Garui laidi plėvelė sienos išorėje."},null],
+["D-02","tet",{no:"m²",lt:"m²"},{no:"Dampsperre",lt:"Garo izoliacija"},{no:"Folie på varm side, med tape og mansjetter.",lt:"Plėvelė šiltojoje pusėje, su juostomis ir manžetėmis."},null],
+["S-01","fes",{no:"pakker",lt:"pakuotės"},{no:"Skruer til elementer",lt:"Varžtai elementams"},{no:"Skruer for montering av elementer. Mengden følger av tegningen.",lt:"Varžtai elementų montavimui. Kiekis nustatomas pagal brėžinį."},null],
+["S-02","fes",{no:"pakker",lt:"pakuotės"},{no:"Skruer og festemidler",lt:"Varžtai ir tvirtinimo detalės"},{no:"Skruer til kledning, tak og plater, beslag og vinkler.",lt:"Varžtai apkalai, stogui ir plokštėms, kampuočiai ir jungtys."},null],
+["V-01","vin",{no:"stk",lt:"vnt."},{no:"Vinduer",lt:"Langai"},{no:"Til bolig U ≤ 0,80 W/m²K etter TEK17 § 14-2. Oppgi mål.",lt:"Namui U ≤ 0,80 W/m²K pagal TEK17 § 14-2. Nurodykite matmenis."},["PVC","Tre / Medis","Termo-aluminium","Tre-aluminium / Medis-aliuminis"]],
+["V-02","vin",{no:"stk",lt:"vnt."},{no:"Ytterdører og porter",lt:"Lauko durys ir vartai"},{no:"Ytterdører og leddporter til garasje og verksted.",lt:"Lauko durys ir pakeliami vartai garažui ir dirbtuvėms."},null]
+];
+const KITS=["garasje","bod","grill","anneks","tilbygg"];
+const KIMG={garasje:"garasje",bod:"bod",grill:"grill",anneks:"anneks",tilbygg:"tilbygg",hytte:"hytte"};
+const FAQ_IX=[0,1,2,9,10];
+const PROS_IX=[0,2,3,7];
+
+let lang=(()=>{try{const s=localStorage.getItem("hs3-lang");if(s==="no"||s==="lt")return s}catch(e){}return /^lt/i.test(navigator.language||"")?"lt":"no"})();
+const __dummy=()=>document.createElement("div");const __d={};const $=id=>document.getElementById(id)||(__d[id]=__d[id]||__dummy());const goK=()=>{const K=document.getElementById("kontakt");if(K){K.scrollIntoView({behavior:"smooth"});return true}location.href="kontakt.html#kontakt";return false};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const s=()=>T[lang], d=()=>D[lang];
+
+function table(tb,head,rows,chips){tb.innerHTML="";const th=el("thead"),tr=el("tr");head.forEach(h=>tr.appendChild(el("th",null,h)));th.appendChild(tr);tb.appendChild(th);const b=el("tbody");
+  rows.forEach(r=>{const tr=el("tr");r.forEach((c,i)=>{const td=el("td");if(chips&&i===chips&&String(c).includes("|")){const [k,t]=String(c).split("|");td.appendChild(el("span","chip chip--"+k,t))}else td.textContent=c;tr.appendChild(td)});b.appendChild(tr)});tb.appendChild(b)}
+
+let toastT=0;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)}
+
+function L3(lt,no){return lang==="lt"?lt:no}
+function wallSvg(){
+  const top=70,bot=290,ink="var(--deep-ink)",mu="var(--deep-muted)",st="var(--stone)";
+  let g=`<svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L3("Sienos pjūvis","Veggsnitt","Wall section")}">`;
+  for(let y=top;y<bot;y+=22)g+=`<rect x="40" y="${y}" width="20" height="21" fill="none" stroke="${mu}" stroke-width=".8"/>`;
+  for(let y=top+30;y<bot;y+=110)g+=`<rect x="61" y="${y}" width="18" height="40" fill="none" stroke="${mu}" stroke-width=".8"/><line x1="61" y1="${y}" x2="79" y2="${y+40}" stroke="${mu}" stroke-width=".5"/>`;
+  g+=`<line x1="81" y1="${top}" x2="81" y2="${bot}" stroke="${st}" stroke-width="1.6" stroke-dasharray="6 3"/>`;
+  g+=`<rect x="83" y="${top}" width="16" height="${bot-top}" fill="none" stroke="${ink}" stroke-width="1"/>`;
+  for(let y=top+4;y<bot;y+=8)g+=`<circle cx="91" cy="${y}" r="1" fill="${mu}"/>`;
+  g+=`<rect x="99" y="${top}" width="300" height="${bot-top}" fill="none" stroke="${ink}" stroke-width="1"/>`;
+  for(let y=top+8;y<bot-4;y+=12){let d=`M101 ${y}`;for(let x=101;x<397;x+=12)d+=` l6 ${-5} l6 5`;g+=`<path d="${d}" fill="none" stroke="${st}" stroke-width=".7" opacity=".85"/>`}
+  const jy=(top+bot)/2;
+  g+=`<rect x="99" y="${jy-23}" width="45" height="46" fill="var(--deep)" stroke="${ink}" stroke-width="1"/><rect x="354" y="${jy-23}" width="45" height="46" fill="var(--deep)" stroke="${ink}" stroke-width="1"/><rect x="144" y="${jy-5}" width="210" height="10" fill="var(--deep)" stroke="${ink}" stroke-width="1"/>`;
+  [99,354].forEach(x=>{for(let k=-40;k<45;k+=9)g+=`<line x1="${Math.max(x,x+k)}" y1="${jy-23+Math.max(0,-k)}" x2="${Math.min(x+45,x+k+46)}" y2="${jy-23+Math.min(46,46-k)}" stroke="${mu}" stroke-width=".5"/>`});
+  g+=`<rect x="399" y="${top}" width="12" height="${bot-top}" fill="none" stroke="${ink}" stroke-width="1"/>`;
+  for(let y=top+3;y<bot;y+=6)g+=`<line x1="400" y1="${y}" x2="410" y2="${y+3}" stroke="${mu}" stroke-width=".5"/>`;
+  g+=`<line x1="413" y1="${top}" x2="413" y2="${bot}" stroke="${st}" stroke-width="1.6"/>`;
+  g+=`<rect x="415" y="${top}" width="13" height="${bot-top}" fill="none" stroke="${ink}" stroke-width="1"/>`;
+  const marks=[[50,1],[81,2],[91,3],[250,4],[405,5],[413,6],[421,7]];
+  marks.forEach(([x,n],i)=>{const lx=40+i*62;g+=`<path d="M${x} ${top} L${x} ${top-14} L${lx+8} ${36}" fill="none" stroke="${mu}" stroke-width=".7"/><circle cx="${lx+8}" cy="26" r="10" fill="none" stroke="${st}" stroke-width="1"/><text x="${lx+8}" y="30" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="${st}">${n}</text>`});
+  g+=`<line x1="40" y1="312" x2="428" y2="312" stroke="${mu}" stroke-width=".8"/><line x1="36" y1="316" x2="44" y2="308" stroke="${ink}"/><line x1="424" y1="316" x2="432" y2="308" stroke="${ink}"/>`;
+  g+=`<text x="234" y="330" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="${mu}">${L3("pvz. 300 mm I-sija ≈ 385 mm be apkalos","f.eks. 300 mm I-bjelke ≈ 385 mm uten kledning","e.g. 300 mm I-joist ≈ 385 mm without cladding")}</text>`;
+  g+=`<text x="458" y="${jy-6}" font-size="10" font-family="IBM Plex Mono, monospace" fill="${mu}" letter-spacing="1">${L3("VIDUS","INNE","INSIDE")}</text><text x="458" y="${jy+10}" font-size="10" font-family="IBM Plex Mono, monospace" fill="${mu}">+20 °C</text>`;
+  g+=`<text x="0" y="${jy-6}" font-size="10" font-family="IBM Plex Mono, monospace" fill="${mu}" letter-spacing="1" transform="translate(4 0)">${L3("LAUKAS","UTE","OUTSIDE")}</text>`;
+  return g+"</svg>";
+}
+/* cart */
+let cart=[];try{cart=JSON.parse(localStorage.getItem("hs2-cart")||"[]");if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
+const saveCart=()=>{try{localStorage.setItem("hs2-cart",JSON.stringify(cart))}catch(e){}renderCart()};
+function addCart(it){const k=it.code+"|"+(it.spec||"");const f=cart.find(c=>c.code+"|"+(c.spec||"")===k);if(f)f.qty=(Number(f.qty)||0)+(Number(it.qty)||1);else cart.push(it);saveCart();toast(s().added)}
+function itemName(c){if(c.kind==="bygg"){const r=d().rowsData.find(r=>r[0]===c.code);return r?r[2]:c.code}if(c.kind==="req")return s()[c.code]||c.code;const i=ITEMS.find(i=>i[0]===c.code);return i?i[3][lang]:c.code}
+function itemUnit(c){if(c.kind!=="mat")return s().unit_pcs;const i=ITEMS.find(i=>i[0]===c.code);return i?i[2][lang]:""}
+function renderCart(){
+  $("cart-cnt").textContent=String(cart.length);
+  const P=$("plist");P.innerHTML="";
+  if(!cart.length)P.appendChild(el("p","muted",s().cart_empty));
+  cart.forEach((c,ix)=>{const r=el("div","pl"),dv=el("div");dv.appendChild(el("b",null,itemName(c)));dv.appendChild(el("small","muted",[c.kind==="mat"?c.code:"",c.spec].filter(Boolean).join(" · ")));
+    const q=el("input");q.type="number";q.min="0";q.step="any";q.value=c.qty;q.setAttribute("aria-label",s().qty+" ("+itemUnit(c)+")");q.addEventListener("change",()=>{c.qty=Math.max(0,Number(q.value)||0);saveCart()});
+    const x=el("button","pl__x");x.type="button";x.textContent="×";x.setAttribute("aria-label",s().remove);x.addEventListener("click",()=>{cart.splice(ix,1);saveCart()});
+    r.append(dv,q,x);P.appendChild(r)});
+  const cs=$("cartsum");cs.innerHTML="";cs.hidden=!cart.length;
+  if(cart.length){cs.appendChild(el("p","t-label",s().cart_in+" ("+cart.length+")"));const ul=el("ul","rows");cart.forEach(c=>{const li=el("li");li.appendChild(el("span","rows__name",itemName(c)+(c.spec?" · "+c.spec:"")));li.appendChild(el("span","rows__value",c.qty+" "+itemUnit(c)));ul.appendChild(li)});cs.appendChild(ul)}
+}
+let lastFocus=null;
+function openCart(){lastFocus=document.activeElement;$("drawer").hidden=false;document.body.style.overflow="hidden";$("cart-close").focus()}
+function closeCart(){$("drawer").hidden=true;document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
+$("cart-open").addEventListener("click",openCart);$("cart-close").addEventListener("click",closeCart);$("cart-shade").addEventListener("click",closeCart);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("drawer").hidden)closeCart()});
+$("cart-go").addEventListener("click",()=>{closeCart();if(goK())$("f-name").focus({preventScroll:true})});
+document.querySelectorAll("[data-req]").forEach(b=>b.addEventListener("click",()=>{addCart({kind:"req",code:b.dataset.req,qty:1});goK()}));
+
+/* catalog */
+let cat="";
+function renderCatalog(){
+  const C=$("cats");C.innerHTML="";
+  [["",{no:s().cat_all,lt:s().cat_all}],...CATS].forEach(([id,n])=>{const b=el("button","catb",n[lang]);b.type="button";b.setAttribute("aria-pressed",String(cat===id));b.addEventListener("click",()=>{cat=id;renderCatalog()});C.appendChild(b)});
+  const U=$("catalog");U.innerHTML="";
+  ITEMS.filter(i=>!cat||i[1]===cat).forEach(i=>{const li=el("li","item");
+    const t=el("div","item__t");t.appendChild(el("span","item__code",i[0]));const nm=el("b",null,i[3][lang]);nm.title=i[4][lang];t.appendChild(nm);
+    const mk=(lbl,ctl,cls)=>{const L=el("label","mini"+(cls?" "+cls:""));L.appendChild(el("span",null,lbl));L.appendChild(ctl);return L};
+    let sp;if(i[5]){sp=el("select");i[5].forEach(o=>sp.appendChild(el("option",null,o)))}else{sp=el("input");sp.type="text";sp.placeholder=s().spec_ph}
+    const q=el("input");q.type="number";q.min="1";q.step="any";q.value="1";
+    const b=el("button","btn btn--secondary btn--sm",s().add);b.type="button";b.setAttribute("aria-label",s().add+": "+i[3][lang]);b.addEventListener("click",()=>addCart({kind:"mat",code:i[0],qty:Number(q.value)||1,spec:(sp.value||"").trim()}));
+    li.append(t,mk(s().spec,sp,"mini--spec"),mk(s().qty+", "+i[2][lang],q,"mini--qty"),b);U.appendChild(li)});
+}
+
+function render(){
+  const S=s(),Dd=d();
+  document.documentElement.lang=lang==="lt"?"lt":"nb";
+  document.querySelectorAll("[data-t]").forEach(n=>{const v=S[n.dataset.t];if(typeof v==="string")n.textContent=v});
+  document.querySelectorAll("[data-ta]").forEach(n=>{const v=S[n.dataset.ta];if(typeof v!=="string")return;if(n.tagName==="IMG")n.alt=v;else n.setAttribute("aria-label",v)});
+  ["hus_p","b2b_p"].forEach(k=>$(k)?0:0);
+  (document.querySelector('[data-t="hus_p"]')||{}).textContent=S.hus_p;(document.querySelector('[data-t="b2b_p"]')||{}).textContent=S.b2b_p;
+  $("lang").textContent=S.lang_btn;$("lang").setAttribute("aria-label",S.lang_lbl);
+  (document.querySelector('[data-t="rg_src"]')||{}).textContent=Dd.rg_src;
+  /* kits */
+  $("kits1").innerHTML="";$("housedraw").innerHTML=ISO.building({W:8.4,D:10.2,H:5.4,R:2.6,ov:0.4,label:S.house_alt,ar:1.45,ey:4.2,gable:[{t:"open",x:0.6,w:1.2,z:0,h:2.2},{t:"glass",x:3,w:2.4,z:0.6,h:1.6},{t:"glass",x:6,w:1.8,z:0.9,h:1.3},{t:"glass",x:1.2,w:1.8,z:3.3,h:1.3},{t:"glass",x:5.4,w:1.8,z:3.3,h:1.3},{t:"glass",x:3.6,w:1.2,z:6.1,h:0.8}],side:[{t:"glass",y:1.2,w:1.8,z:0.9,h:1.3},{t:"glass",y:6.6,w:1.8,z:0.9,h:1.3},{t:"glass",y:1.2,w:1.8,z:3.3,h:1.3},{t:"glass",y:6.6,w:1.8,z:3.3,h:1.3}]});
+  document.querySelectorAll("[data-copyhouse]").forEach(f=>{f.innerHTML=$("housedraw").innerHTML});
+  KITS.forEach((id,ki)=>{const K=$("kits1");const r=Dd.rowsData.find(r=>r[0]===id);if(!r)return;const a=el("article","kit");
+    const fr=el("div","kit__img draw");fr.innerHTML=ISO.building(Object.assign({label:r[2],ar:1.6},KIT_DRAW[id]));
+    const h=el("h3",null,r[2]);const p=el("p",null,r[3]);const c=el("span","chip chip--"+r[4],r[5]);
+    const b=el("button","btn btn--secondary btn--sm",S.kit_quote);b.type="button";b.addEventListener("click",()=>{addCart({kind:"bygg",code:id,qty:1});goK()});
+    const ft=el("div","kit__f");ft.append(c,b);a.append(fr,h,p,ft);K.appendChild(a)});
+  /* levels */
+  const L=$("levels");L.innerHTML="";
+  Dd.levels.forEach(v=>{const a=el("article","level span-4"+(v.main?" is-main":""));
+    const hd=el("div","level__h");const lt=el("div","level__t");lt.innerHTML=ISO.icon(["stack","house","crane"][Dd.levels.indexOf(v)]);lt.appendChild(el("h3",null,v.n));hd.appendChild(lt);if(v.tag)hd.appendChild(el("span","chip chip--"+(v.main?"main":"info"),v.tag));
+    a.appendChild(hd);a.appendChild(el("p","muted",v.who));
+    const ul=el("ul","checks");v.inc.forEach(x=>ul.appendChild(el("li",null,x)));a.appendChild(ul);
+    const ex=el("ul","minus");v.exc.forEach(x=>ex.appendChild(el("li",null,x)));a.appendChild(ex);L.appendChild(a)});
+  $("excl").textContent=Dd.excl.slice(0,6).join(", ").toLowerCase();
+  /* pros, layers */
+  const P=$("pros");P.innerHTML="";PROS_IX.forEach((ix,j)=>{const r=Dd.pros[ix];const t=el("div","ptile");const h=el("h3");h.innerHTML=ISO.icon(["fire","board","drop","thick"][j]);h.appendChild(document.createTextNode(r[0]));t.appendChild(h);t.appendChild(el("p",null,r[1]));P.appendChild(t)});
+  const Ly=$("layers");Ly.innerHTML="";Dd.layersT.forEach((r,i)=>{const li=el("li");li.appendChild(el("span","legend__n",String(i+1)));li.appendChild(el("span",null,r[0]+(r[1]?" · "+r[1]:"")));Ly.appendChild(li)});
+  /* U values */
+  const UR=$("urows");UR.innerHTML="";Dd.uRows.forEach(r=>{const li=el("li");li.appendChild(el("span","rows__name",S.u_lbl+" "+r[0]));li.appendChild(el("span","rows__value",r[1]+" W/m²K"));UR.appendChild(li)});
+  /* docs, rules, faq */
+  {const tb=$("docs");tb.innerHTML="";const th=el("thead"),tr=el("tr");[Dd.docsHead[0],Dd.docsHead[1]].forEach(h=>tr.appendChild(el("th",null,h)));th.appendChild(tr);tb.appendChild(th);const bd=el("tbody");
+    Dd.docs.forEach(r=>{const tr=el("tr");const a1=el("td");a1.appendChild(el("span",null,r[0]));if(r[2])a1.appendChild(el("small","muted",r[2]));const [k,t]=String(r[1]).split("|");const a2=el("td");a2.appendChild(el("span","chip chip--"+k,t));tr.append(a1,a2);bd.appendChild(tr)});tb.appendChild(bd)}
+  $("wall").innerHTML=ISO.layers(lang==="lt"?["LAUKAS","VIDUS","Sienos sluoksniai"]:["UTE","INNE","Veggens lag"],{gap:0.5,k:30});
+  document.querySelectorAll("[data-scene]").forEach(f=>{const n=+f.dataset.scene;f.innerHTML=ISO.scene(n,S["st"+n+"h"])});
+  table($("rules"),Dd.rules_th,Dd.rules);
+  const F=$("faq");F.innerHTML="";FAQ_IX.forEach(i=>{const q=Dd.faq[i];if(!q)return;const it=el("div","faq__item");it.appendChild(el("h3",null,q[0]));it.appendChild(el("p",null,q[1]));F.appendChild(it)});
+  /* project lists, journey */
+  [["hus_l",S.hus_l],["b2b_l",S.b2b_l]].forEach(([id,l])=>{const u=$(id);u.innerHTML="";l.forEach(x=>u.appendChild(el("li",null,x)))});
+  const J=$("journey");J.innerHTML="";Dd.steps.forEach((st,i)=>{const li=el("li");const jn=el("span","journey__n");jn.innerHTML=ISO.icon(["plot","pencil","stamp","factory","found","truck","raise","plug"][i]||"house");jn.appendChild(document.createTextNode(String(i+1).padStart(2,"0")));li.appendChild(jn);li.appendChild(el("b",null,st[1]));li.appendChild(el("span","journey__who muted",st[0]));li.appendChild(el("p",null,st[2]));J.appendChild(li)});
+  renderCatalog();renderCart();
+  try{const fr=$("kalk");fr.contentWindow&&fr.contentWindow.postMessage({hsLang:lang},"*")}catch(e){}
+}
+$("lang").addEventListener("click",()=>{lang=lang==="no"?"lt":"no";try{localStorage.setItem("hs3-lang",lang)}catch(e){}render()});
+(function(){const fr=$("kalk");addEventListener("message",e=>{if(e.source===fr.contentWindow&&e.data&&e.data.hsCalcH>200)fr.style.height=(e.data.hsCalcH+4)+"px"});fr.addEventListener("load",()=>{try{fr.contentWindow.postMessage({hsLang:lang},"*")}catch(e){}})})();
+
+/* enquiries */
+const MAILTO="nordicwoolsip@pm.me";
+let db=null,uid=null,inbox=[];
+(async()=>{let user=null;
+  try{db=window.claude?await claude.use("db"):null}catch(e){db=null}
+  try{user=window.claude?await claude.use("user"):null}catch(e){user=null}
+  if(user){try{uid=await user.id()}catch(e){}}
+  let admin=false;try{admin=user?await user.canEdit():false}catch(e){}
+  if(db&&admin){try{db.collection("interesse").onSnapshot(sn=>{inbox=[];sn.docs.forEach(x=>{const v=x.data()||{};(v.entries||[v]).forEach(e=>inbox.push(e))});inbox.sort((a,b)=>String(b.ts||"").localeCompare(String(a.ts||"")));$("inbox").hidden=!inbox.length;renderInbox()},()=>{})}catch(e){}}
+})();
+function renderInbox(){const tb=$("ib-body");tb.innerHTML="";
+  inbox.forEach(r=>{const tr=el("tr");const items=Array.isArray(r.cart)?r.cart.map(c=>"• "+[c.name||c.code,c.spec,(c.qty!=null?c.qty:"")+" "+(c.unit||"")].filter(Boolean).join(" · ")).join("\n"):"";
+    [String(r.ts||"").slice(0,16).replace("T"," "),[r.name,r.firm,r.email,r.phone,r.place].filter(Boolean).join("\n"),[r.message||"",items].filter(Boolean).join("\n\n")].forEach(c=>{const td=el("td",null,c);td.style.whiteSpace="pre-line";tr.appendChild(td)});tb.appendChild(tr)})}
+$("form").addEventListener("submit",async ev=>{ev.preventDefault();const S=s(),out=$("f-out");out.className="form__status";
+  const name=$("f-name").value.trim(),email=$("f-mail").value.trim();
+  if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!$("f-ok").checked){out.textContent=S.err_req;out.classList.add("is-err");return}
+  if(!db||!uid){const L=[name,$("f-firm").value.trim(),email,$("f-tel").value.trim(),$("f-place").value.trim()].filter(Boolean).join("\n");
+    const it=cart.slice(0,40).map(c=>"- "+[itemName(c),c.spec,(c.qty!=null?c.qty:"")+" "+itemUnit(c)].filter(Boolean).join(" · ")).join("\n");
+    const body=[L,$("f-msg").value.trim(),it].filter(Boolean).join("\n\n");
+    location.href="mailto:"+MAILTO+"?subject="+encodeURIComponent(S.mail_subj)+"&body="+encodeURIComponent(body.slice(0,1800));
+    out.textContent=S.sent_mail;out.classList.add("is-ok");return}
+  $("f-send").disabled=true;
+  try{const ref=db.doc("interesse/"+uid);let entries=[];try{const snap=await ref.get();const v=snap.exists?snap.data():null;if(v&&Array.isArray(v.entries))entries=v.entries.slice(-19)}catch(e){}
+    entries.push({name:name.slice(0,120),firm:$("f-firm").value.trim().slice(0,120),email:email.slice(0,160),phone:$("f-tel").value.trim().slice(0,40),place:$("f-place").value.trim().slice(0,160),message:$("f-msg").value.trim().slice(0,2000),
+      cart:cart.slice(0,40).map(c=>({kind:c.kind,code:c.code,name:itemName(c),spec:c.spec||"",qty:c.qty,unit:itemUnit(c)})),lang,ts:new Date().toISOString(),v:2});
+    await ref.set({entries});out.textContent=S.sent;out.classList.add("is-ok");cart=[];saveCart();$("form").reset()}
+  catch(e){out.textContent=S.err_fail;out.classList.add("is-err")}
+  finally{$("f-send").disabled=false}});
+
+render();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
