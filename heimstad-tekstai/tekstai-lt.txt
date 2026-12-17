@@ -175,7 +175,7 @@ ft_hjelp = Pagalba
 ft_regler = Prašymai ir taisyklės
 ft_kont = Kontaktai
 foot = Heimstad yra Nordic Wool SIP AS (steigiama) prekės ženklas
-photo_note2 = Nuotraukos: Heimstad, Sørburøy (Frøya). Brėžiniai: Heimstad.
+photo_note2 = Nuotraukos: Heimstad ir Pexels (nemokama licencija). Brėžiniai: Heimstad.
 unit_pcs = vnt.
 
 pv_h = Privatumas
@@ -482,3 +482,6 @@ u_p = Kuo storesnė siena, tuo mažesnė U vertė. Mažesnė U vertė reiškia g
 D.faq.13.1 = SIP plokštėje su putų šerdimi, pavyzdžiui, polistirenu, plokštės priklijuojamos prie šerdies, ir šerdis padeda perduoti jėgas tarp plokščių. Akmens vata minkšta ir šio darbo neatlieka. Todėl pas mus sieną laiko I-sijos ir plokštės abiejose pusėse, o akmens vata šiltina ir užpildo. Konkretaus namo laikomąją galią skaičiuoja inžinierius. Paties elemento laikomosios galios nenurodome, kol ji nedokumentuota.
 band_h = Laikas statyti jūsų namą
 band_p = Atsiųskite matmenis ir vietą, o kainą ir pristatymo laiką gausite el. paštu.
+
+eks_h = Kaip gali atrodyti baigtas namas
+eks_p = Po fasadu elementų nematyti. Apdailą, spalvą ir stogą pasirenkate patys.
