@@ -518,6 +518,9 @@ main > :is(section,.section):not(.hero),footer.closing{padding-block:clamp(40px,
 .docs-wrap{margin-top:var(--s-7)}
 .det{max-width:1040px}
 .det{grid-template-rows:auto auto auto}.det .det__big{grid-row:1 / span 3}
+.det .det__big{align-self:center}
+.det{max-width:none;grid-template-columns:1fr 1fr;grid-template-rows:auto}.det .det__big{grid-row:auto;align-self:stretch}.det figure.draw svg{max-height:330px}
+@media (max-width:1023px){.det{grid-template-columns:1fr}}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -1010,7 +1013,7 @@ function frame2(label){const k=30,P=mk(k),W=7.2,D=6,H=2.6,F=0.35;let s="";
   const all=[[-0.5,-0.5,0],[W+1.1,D+1.1,0],[W+1.1,-0.5,0],[-0.5,D+1.1,0],[0,0,z0+H+0.3]];
   /* labels */
   s+=txt(P(W-TH,D*0.25,z0+H),90,-26,label[0]);s+=txt(P(W,D*0.8,H+F/2),90,46,label[1]);s+=txt(P(0.9,D,H*0.35),-80,34,label[2]);
-  return fixfs(wrap(P,s,all.concat(ext(k,400,450)),label[3],14),520)}
+  return fixfs(wrap(P,s,all.concat(ext(k,370,390)),label[3],14),560)}
 
 function ibz(P,x0,x1,y,z0,h){const f=0.2,w=0.07,t=0.06;return box(P,x0,y-f/2,z0,x1,y+f/2,z0+t,{top:"d-wooltop",x:"d-side",y:"d-wall"})+box(P,x0,y-w/2,z0+t,x1,y+w/2,z0+h-t,{top:"d-top",x:"d-side",y:"d-wall"})+box(P,x0,y-f/2,z0+h-t,x1,y+f/2,z0+h,{top:"d-wooltop",x:"d-side",y:"d-wall"})}
 /* joint between wall and floor: lower wall, I-joists, board, upper wall lifted */
@@ -1030,7 +1033,7 @@ function jointFloor(label){const k=40,P=mk(k);let s="";const Hh=1.8,J=0.34,y1=1.
   s+=txt(P(TH/2,0.3,Hh*0.5),-70,-10,label[0],"end");
   s+=txt(P(1.6,1.5,Hh+J*0.6),70,10,label[1]);
   s+=txt(P(TH/2,0.9,zu+Hh*0.6),80,-26,label[3]);
-  return fixfs(wrap(P,s,all.concat(ext(k,320,380)),label[4],14),410)}
+  return fixfs(wrap(P,s,all.concat(ext(k,320,380)),label[4],14),560)}
 /* corner and base: slab, sill plate, corner elements lifted with guides, batten strip */
 function cornerBase(label){const k=40,P=mk(k);let s="";const S=2.6,Hh=1.5,L=0.7;
   s+=box(P,-0.3,-0.3,-0.3,S+0.3,S+0.3,0,{top:"d-slab",x:"d-side",y:"d-deckf"});
@@ -1049,7 +1052,7 @@ function cornerBase(label){const k=40,P=mk(k);let s="";const S=2.6,Hh=1.5,L=0.7;
   s+=txt(P(S,0.35,z+Hh*0.5),70,-40,label[1]);
   s+=txt(P(0.6,S-TH,0.1),-60,40,label[2],"end");
   s+=txt(P(S*0.8,S,-0.15),50,50,label[3]);
-  return fixfs(wrap(P,s,all.concat(ext(k,270,270),[[S,S,-1.6]]),label[4],14),410)}
+  return fixfs(wrap(P,s,all.concat(ext(k,270,270),[[S,S,-1.6]]),label[4],14),560)}
 
 /* corner on strip foundation or piles: floor from elements */
 function cornerFloor(label){const k=40,P=mk(k);let s="";const S=2.6,Hh=1.5,L=0.7,G=0.55,J=0.34;
@@ -1067,7 +1070,7 @@ function cornerFloor(label){const k=40,P=mk(k);let s="";const S=2.6,Hh=1.5,L=0.7
   s+=txt(P(S,S-0.4,z+Hh*0.8),-110,-50,label[0],"end");
   s+=txt(P(S,0.35,G+J*0.5),70,-30,label[1]);
   s+=txt(P(S-0.15,S,G*0.5),60,50,label[2]);
-  return fixfs(wrap(P,s,all.concat(ext(k,270,270),[[S,S,-1.6]]),label[3],14),410)}
+  return fixfs(wrap(P,s,all.concat(ext(k,270,270),[[S,S,-1.6]]),label[3],14),560)}
 
 return {building,scene,icon,layers,frame2,jointFloor,cornerBase,cornerFloor};
 })();
