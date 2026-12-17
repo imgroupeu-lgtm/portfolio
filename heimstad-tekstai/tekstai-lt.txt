@@ -485,3 +485,5 @@ band_p = Atsiųskite matmenis ir vietą, o kainą ir pristatymo laiką gausite e
 
 eks_h = Kaip gali atrodyti baigtas namas
 eks_p = Po fasadu elementų nematyti. Apdailą, spalvą ir stogą pasirenkate patys.
+film_h = Pažiūrėkite, kaip statomas toks pastatas
+film_note = Demonstracinis filmas. Tiekiame ir su polistirolu, ir su akmens vata.
