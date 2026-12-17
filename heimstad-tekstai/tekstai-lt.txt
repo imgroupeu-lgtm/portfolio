@@ -463,7 +463,7 @@ D.ap_note = Tai bendra informacija, ne projektas. Konkrečius sprendimus jūsų 
 
 u_h = Kaip gerai siena šiltina
 u_p = Kuo storesnė siena, tuo mažesnė U vertė. Mažesnė U vertė reiškia geresnę šilumos izoliaciją.
-D.faq.13.0 = Kodėl I-sijos, o ne laikantis sienos elementas su putų šerdimi?
+D.faq.5.0 = Kodėl I-sijos, o ne laikantis sienos elementas su putų šerdimi?
 D.faq.5.1 = Sienos elemente su putų šerdimi, pavyzdžiui, polistirolu, plokštės priklijuojamos prie šerdies, ir šerdis padeda perduoti jėgas tarp plokščių. Akmens vata minkšta ir šio darbo neatlieka. Todėl pas mus sieną laiko I-sijos ir plokštės abiejose pusėse, o akmens vata šiltina ir užpildo. Konkretaus namo laikomąją galią skaičiuoja inžinierius. Paties elemento laikomosios galios nenurodome, kol ji nedokumentuota.
 band_h = Laikas statyti jūsų namą
 band_p = Atsiųskite matmenis ir vietą, o kainą ir pristatymo laiką gausite el. paštu.
