@@ -478,4 +478,5 @@ D.photo_note = Namelių, sandėliukų ir montavimo nuotraukos yra iliustracinės
 D.ap_note = Tai bendra informacija, ne projektas. Konkrečius sprendimus jūsų namui nurodome brėžiniuose ir pasiūlyme.
 
 u_h = Kaip gerai siena šiltina
-u_p = Kuo storesnė siena, tuo mažesnė U vertė. Mažesnė U vertė reiškia geresnę šilumos izoliaciją.
+u_p = Kuo storesnė siena, tuo mažesnė U vertė. Mažesnė U vertė reiškia geresnę šilumos izoliaciją.D.faq.13.0 = Kodėl I-sijos, o ne laikanti SIP plokštė?
+D.faq.13.1 = SIP plokštėje su putų šerdimi, pavyzdžiui, polistirenu, plokštės priklijuojamos prie šerdies, ir šerdis padeda perduoti jėgas tarp plokščių. Akmens vata minkšta ir šio darbo neatlieka. Todėl pas mus sieną laiko I-sijos ir plokštės abiejose pusėse, o akmens vata šiltina ir užpildo. Konkretaus namo laikomąją galią skaičiuoja inžinierius. Paties elemento laikomosios galios nenurodome, kol ji nedokumentuota.
