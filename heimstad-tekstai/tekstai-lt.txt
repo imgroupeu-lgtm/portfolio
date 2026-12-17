@@ -381,26 +381,10 @@ D.faq.1.0 = Kiek tai kainuoja?
 D.faq.1.1 = Kainos dar neparuoštos. Atsiųskite užklausą su matmenimis – pasiūlymą gausite, kai bus pasirašytos tiekėjų sutartys.
 D.faq.2.0 = Ar galiu pastatyti pats?
 D.faq.2.1 = Taip. Mažus pastatus du žmonės gali pastatyti be krano, naudodami įprastus įrankius.
-D.faq.3.0 = Kas įrengia pamatus?
-D.faq.3.1 = Jūs arba jūsų dailidė. Mes nubraižome pamatus ir nurodome, kokią apkrovą jie turi atlaikyti.
-D.faq.4.0 = Ar stogas atlaikys sniegą čia?
-D.faq.4.1 = Stogas skaičiuojamas sniego apkrovai ten, kur stovės pastatas. Prieš gamybą patvirtiname tikslią vertę jūsų sklypui.
-D.faq.5.0 = Ar galima statyti žiemą?
-D.faq.5.1 = Sienas ir stogą galima montuoti ir šaltuoju metų laiku, nes elementuose nėra šlapių procesų. Betoniniams pamatams šaltu oru reikia papildomų priemonių.
-D.faq.6.0 = Kiek laiko užtrunka statyba?
-D.faq.6.1 = Priklauso nuo namo dydžio ir pasirinkto lygio. Tikslų grafiką pateiksime pasiūlyme.
-D.faq.7.0 = Ar padedate su dokumentais leidimui?
-D.faq.7.1 = Paruošiame pastato brėžinius ir skaičiavimus, kurių reikia prašymui. Gyvenamajam namui prašymą teikia atsakinga įmonė arba jūs pats kaip statantis sau (SAK10 §6-8).
-D.faq.8.0 = Ką pagalvoti prieš planuojant namą?
-D.faq.8.1 = Kiek reikia miegamųjų, kur bus svetainė (šviesai – į pietus ar vakarus), vienas ar du aukštai, ar reikia garažo. Dviejų aukštų namui reikia mažiau pamatų ir stogo vienam kvadratiniam metrui. Kaminui ar židiniui reikalingi papildomi gaisrinės saugos sprendimai.
-D.faq.9.0 = Ar sistema turi SINTEF patvirtinimą?
-D.faq.9.1 = Dar ne – paraiškos dar neteikėme. Medžiagos tiekiamos su gamintojų dokumentais, ir pasakysime, kokie dokumentai yra jūsų pastatui.
-D.faq.10.0 = Ar akmens vata šiltesnė už polistireną?
-D.faq.10.1 = Ne. Esant tam pačiam storiui akmens vata šiltina panašiai kaip minkšta mineralinė vata ir šiek tiek silpniau nei geriausias polistirenas. Reikiamą U vertę pasiekiame storesne siena. Akmens vatą renkamės dėl gaisrinės saugos ir ilgaamžiškumo.
-D.faq.11.0 = Ar sunkesnis elementas nei sienos elementas su polistirenu?
-D.faq.11.1 = Taip. Akmens vata tankesnė už polistireną, todėl elementai sunkesni. Mažus elementus nešioja du žmonės, didesniems namams naudojamas kranas ar keltuvas.
-D.faq.12.0 = Ar namui reikia mechaninio vėdinimo?
-D.faq.12.1 = Taip. Sandariam gyvenamajam namui reikia mechaninio vėdinimo su šilumos atgavimu; to reikalauja ir TEK17 energijos reikalavimai gyvenamiesiems namams.
+D.faq.3.0 = Ar sistema turi SINTEF patvirtinimą?
+D.faq.3.1 = Dar ne – paraiškos dar neteikėme. Medžiagos tiekiamos su gamintojų dokumentais, ir pasakysime, kokie dokumentai yra jūsų pastatui.
+D.faq.4.0 = Ar akmens vata šiltesnė už polistireną?
+D.faq.4.1 = Ne. Esant tam pačiam storiui akmens vata šiltina panašiai kaip minkšta mineralinė vata ir šiek tiek silpniau nei geriausias polistirenas. Reikiamą U vertę pasiekiame storesne siena. Akmens vatą renkamės dėl gaisrinės saugos ir ilgaamžiškumo.
 D.rules_th.0 = Pastatas
 D.rules_th.1 = Ribos
 D.rules_th.2 = Tvarka
@@ -479,7 +463,7 @@ D.ap_note = Tai bendra informacija, ne projektas. Konkrečius sprendimus jūsų 
 
 u_h = Kaip gerai siena šiltina
 u_p = Kuo storesnė siena, tuo mažesnė U vertė. Mažesnė U vertė reiškia geresnę šilumos izoliaciją.D.faq.13.0 = Kodėl I-sijos, o ne laikantis sienos elementas su putų šerdimi?
-D.faq.13.1 = Sienos elemente su putų šerdimi, pavyzdžiui, polistirenu, plokštės priklijuojamos prie šerdies, ir šerdis padeda perduoti jėgas tarp plokščių. Akmens vata minkšta ir šio darbo neatlieka. Todėl pas mus sieną laiko I-sijos ir plokštės abiejose pusėse, o akmens vata šiltina ir užpildo. Konkretaus namo laikomąją galią skaičiuoja inžinierius. Paties elemento laikomosios galios nenurodome, kol ji nedokumentuota.
+D.faq.5.1 = Sienos elemente su putų šerdimi, pavyzdžiui, polistirenu, plokštės priklijuojamos prie šerdies, ir šerdis padeda perduoti jėgas tarp plokščių. Akmens vata minkšta ir šio darbo neatlieka. Todėl pas mus sieną laiko I-sijos ir plokštės abiejose pusėse, o akmens vata šiltina ir užpildo. Konkretaus namo laikomąją galią skaičiuoja inžinierius. Paties elemento laikomosios galios nenurodome, kol ji nedokumentuota.
 band_h = Laikas statyti jūsų namą
 band_p = Atsiųskite matmenis ir vietą, o kainą ir pristatymo laiką gausite el. paštu.
 
@@ -488,3 +472,12 @@ eks_p = Po fasadu elementų nematyti. Apdailą, spalvą ir stogą pasirenkate pa
 film_h = Pažiūrėkite, kaip statomas toks pastatas
 film_note = Demonstracinis filmas. Tiekiame ir su polistirolu, ir su akmens vata.
 c_tel = Telefonas:
+
+# Kas už to stovi
+hv_h = Kas už to stovi.
+hv_hm = Nordic Wool SIP AS yra steigiama.
+hv_p = Brėžinius, skaičiavimus ir paraiškos medžiagą rengia mūsų architektas ir projektuotojas. Žemiau matote, kas šiandien dokumentuota ir ko dar trūksta.
+hv_l.0 = Savas architektas ir projektuotojas
+hv_l.1 = Brėžiniai ir skaičiavimai kiekvienam užsakymui
+hv_l.2 = Kartu gaunami gamintojų dokumentai
+n_om = Apie mus
