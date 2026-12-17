@@ -397,7 +397,7 @@ D.faq.9.0 = Ar sistema turi SINTEF patvirtinimą?
 D.faq.9.1 = Dar ne – paraiškos dar neteikėme. Medžiagos tiekiamos su gamintojų dokumentais, ir pasakysime, kokie dokumentai yra jūsų pastatui.
 D.faq.10.0 = Ar akmens vata šiltesnė už polistireną?
 D.faq.10.1 = Ne. Esant tam pačiam storiui akmens vata šiltina panašiai kaip minkšta mineralinė vata ir šiek tiek silpniau nei geriausias polistirenas. Reikiamą U vertę pasiekiame storesne siena. Akmens vatą renkamės dėl gaisrinės saugos ir ilgaamžiškumo.
-D.faq.11.0 = Ar sunkesnis elementas nei sendvičinis elementas su polistirenu?
+D.faq.11.0 = Ar sunkesnis elementas nei elementas su polistireno šerdimi?
 D.faq.11.1 = Taip. Akmens vata tankesnė už polistireną, todėl elementai sunkesni. Mažus elementus nešioja du žmonės, didesniems namams naudojamas kranas ar keltuvas.
 D.faq.12.0 = Ar namui reikia mechaninio vėdinimo?
 D.faq.12.1 = Taip. Sandariam gyvenamajam namui reikia mechaninio vėdinimo su šilumos atgavimu; to reikalauja ir TEK17 energijos reikalavimai gyvenamiesiems namams.
@@ -478,8 +478,8 @@ D.photo_note = Namelių, sandėliukų ir montavimo nuotraukos yra iliustracinės
 D.ap_note = Tai bendra informacija, ne projektas. Konkrečius sprendimus jūsų namui nurodome brėžiniuose ir pasiūlyme.
 
 u_h = Kaip gerai siena šiltina
-u_p = Kuo storesnė siena, tuo mažesnė U vertė. Mažesnė U vertė reiškia geresnę šilumos izoliaciją.D.faq.13.0 = Kodėl I-sijos, o ne laikanti sendvičinė plokštė?
-D.faq.13.1 = Sendvičinėje plokštėje su putų šerdimi, pavyzdžiui, polistirenu, plokštės priklijuojamos prie šerdies, ir šerdis padeda perduoti jėgas tarp plokščių. Akmens vata minkšta ir šio darbo neatlieka. Todėl pas mus sieną laiko I-sijos ir plokštės abiejose pusėse, o akmens vata šiltina ir užpildo. Konkretaus namo laikomąją galią skaičiuoja inžinierius. Paties elemento laikomosios galios nenurodome, kol ji nedokumentuota.
+u_p = Kuo storesnė siena, tuo mažesnė U vertė. Mažesnė U vertė reiškia geresnę šilumos izoliaciją.D.faq.13.0 = Kodėl I-sijos, o ne laikanti plokštė su putų šerdimi?
+D.faq.13.1 = Elemente su putų šerdimi, pavyzdžiui, polistirenu, plokštės priklijuojamos prie šerdies, ir šerdis padeda perduoti jėgas tarp plokščių. Akmens vata minkšta ir šio darbo neatlieka. Todėl pas mus sieną laiko I-sijos ir plokštės abiejose pusėse, o akmens vata šiltina ir užpildo. Konkretaus namo laikomąją galią skaičiuoja inžinierius. Paties elemento laikomosios galios nenurodome, kol ji nedokumentuota.
 band_h = Laikas statyti jūsų namą
 band_p = Atsiųskite matmenis ir vietą, o kainą ir pristatymo laiką gausite el. paštu.
 
