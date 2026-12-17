@@ -1,4 +1,4 @@
-HEIMSTAD – LIETUVIŠKI SVETAINĖS TEKSTAI
+YLHEIM – LIETUVIŠKI SVETAINĖS TEKSTAI
 =====================================
 Kaip redaguoti: kiekviena eilutė yra "raktas = tekstas". Keiskite TIK tai, kas po lygybės ženklo.
 Rakto (kairės pusės) nekeiskite ir nešalinkite eilučių. Eilutės, prasidedančios #, yra tik antraštės.
@@ -148,7 +148,7 @@ sent = Ačiū! Užklausa išsiųsta. Atsakysime el. paštu.
 err_req = Įrašykite vardą, teisingą el. paštą ir pažymėkite sutikimą.
 err_nodb = Šiame vaizde forma neveikia. Parašykite mums el. laišką.
 sent_mail = Atsidarys jūsų el. pašto programa su užpildyta užklausa. Paspauskite ten „Siųsti“.
-mail_subj = Užklausa iš Heimstad svetainės
+mail_subj = Užklausa iš Ylheim svetainės
 err_fail = Nepavyko išsiųsti. Bandykite dar kartą.
 ib_h = Gautos užklausos
 th_d = Data
@@ -174,14 +174,14 @@ ft_dok = Dokumentai
 ft_hjelp = Pagalba
 ft_regler = Prašymai ir taisyklės
 ft_kont = Kontaktai
-foot = Heimstad yra Nordic Wool SIP AS (steigiama) prekės ženklas
-photo_note2 = Nuotraukos: Heimstad, Pexels ir Piotr Musiol (Unsplash), nemokama licencija. Brėžiniai: Heimstad.
+foot = Ylheim yra Nordic Wool SIP AS (steigiama) prekės ženklas
+photo_note2 = Nuotraukos: Ylheim, Pexels ir Piotr Musiol (Unsplash), nemokama licencija. Brėžiniai: Ylheim.
 unit_pcs = vnt.
 
 pv_h = Privatumas
 pv_lede = Čia aprašome, kaip tvarkome jūsų atsiųstus duomenis.
 pv_who_h = Kas atsakingas
-pv_who = Heimstad yra prekės ženklas, priklausantis Nordic Wool SIP AS (steigiama). Klausimais dėl asmens duomenų rašykite nordicwoolsip@pm.me.
+pv_who = Ylheim yra prekės ženklas, priklausantis Nordic Wool SIP AS (steigiama). Klausimais dėl asmens duomenų rašykite nordicwoolsip@pm.me.
 pv_what_h = Kokius duomenis renkame
 pv_what = Vardą, el. paštą ir žinutę, kuriuos įrašote į formą. Pasirinktinai: įmonę, telefoną ir statybos vietą. Taip pat daiktus iš užklausos sąrašo.
 pv_how_h = Kaip siunčiama forma
@@ -196,7 +196,7 @@ pv_rights_h = Jūsų teisės
 pv_rights = Galite prašyti peržiūrėti, ištaisyti ar ištrinti savo duomenis, apriboti jų tvarkymą arba nesutikti su juo. Rašykite nordicwoolsip@pm.me. Skundą galite pateikti Norvegijos duomenų apsaugos institucijai (Datatilsynet, datatilsynet.no).
 pv_date = Atnaujinta 2026-12-07.
 c_mail = Arba rašykite tiesiai
-l_ok = Perskaičiau privatumo pranešimą ir sutinku, kad Heimstad naudotų mano duomenis atsakyti į užklausą.
+l_ok = Perskaičiau privatumo pranešimą ir sutinku, kad Ylheim naudotų mano duomenis atsakyti į užklausą.
 ft_pers = Privatumas
 pv_link = privatumo pranešimą
 
