@@ -508,7 +508,7 @@ html{scroll-padding-top:84px}
 #teknikk .wall2 .iso .d-tag{fill:#24453d}#teknikk .wall2 .iso .d-tagt{fill:#f1c660}#teknikk .wall2 .iso .d-tagl{stroke:#24453d}#teknikk .wall2 .iso .d-side-t{fill:#24453d}
 .calc-soon{display:inline-flex;align-items:center;padding:0 4px;font-size:.95rem}
 /* calm pass: spacing, popup, video, buttons, B2B tone */
-main > :is(section,.section):not(.hero),footer.closing{padding-block:clamp(24px,3vw,44px)!important}
+main > :is(section,.section):not(.hero),footer.closing{padding-block:clamp(16px,1.7vw,24px)!important}
 .pvn{max-width:280px;padding:12px 14px;border-radius:10px}.pvn h2{font-size:14px;margin:0 0 4px}.pvn p{font-size:13px;line-height:1.45;margin:0 0 8px}.pvn__row button{padding:8px 14px;font-size:13px}.pvn__row a{font-size:13px}
 .film{max-width:none;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:10px 40px;align-items:start}
 .film video{grid-column:1;grid-row:1 / span 3}.film h3{grid-column:2;grid-row:1;margin:0}.film p{grid-column:2;grid-row:2;margin:0}
@@ -526,6 +526,13 @@ main > :is(section,.section):not(.hero),footer.closing{padding-block:clamp(24px,
 .level.is-main p.muted,.level.is-main .muted{color:#2a241c!important}
 main .section-head{margin-bottom:clamp(16px,2vw,28px)!important}
 #teknikk .section-head{margin-bottom:clamp(16px,2vw,28px)!important}
+#regler .group{margin-bottom:clamp(20px,2.5vw,36px)!important;padding-bottom:0!important}
+#regler .group+.grid{margin-top:0!important}
+main > section > .wrap{grid-template-rows:none!important;row-gap:16px!important;grid-auto-rows:auto!important;align-content:start!important}
+#regler .group{margin-bottom:20px!important}
+#regler .group+.grid{display:grid!important;grid-template-rows:auto!important;grid-auto-rows:min-content!important;height:auto!important;align-content:start!important;contain:none!important}
+main > :is(section,.section).g2 > .wrap > *,main > :is(section,.section).g2 > .wrap > .group > .grid:last-child{align-self:start!important;margin-block:0!important;flex:none!important}
+main > :is(section,.section).g2:not(.g2m) > :is(.wrap,.container) > :last-child{margin-block:0!important}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
