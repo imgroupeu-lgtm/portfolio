@@ -481,3 +481,17 @@ hv_l.0 = Savas architektas ir projektuotojas
 hv_l.1 = Brėžiniai ir skaičiavimai kiekvienam užsakymui
 hv_l.2 = Kartu gaunami gamintojų dokumentai
 n_om = Apie mus
+
+# Šilta, saugu, sausa
+fl_h = Šilta, saugu ir sausa.
+fl_hm = Taip turi justis namas, kai keičiasi oras.
+fl1h = Šilta
+fl1p = Visa siena užpildyta akmens vata nuo sijos iki sijos, be oro tarpų. Namas išlaiko šilumą, kai pučia vėjas.
+fl2h = Saugu
+fl2p = Izoliacija nedega. Akmens vata priklauso A1 gaisro klasei ir atlaiko daugiau kaip 1000 °C. DiBK rekomenduoja nedegią izoliaciją.
+fl3h = Sausa
+fl3p = Elementai užpildomi gamykloje, ne lyjant lietui. Akmens vata nesugeria vandens ir nemaitina pelėsio.
+fl_more = Pažiūrėti, kaip sudaryta siena
+fl1_alt = Oranžinė trobelė snieguotame fiorde vakare
+fl2_alt = Balta trobelė su velėniniu stogu po kalnais
+fl3_alt = Pakrantės peizažas po sunkiais debesimis
