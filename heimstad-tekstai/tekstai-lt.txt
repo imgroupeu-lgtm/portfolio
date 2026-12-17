@@ -175,7 +175,7 @@ ft_hjelp = Pagalba
 ft_regler = Prašymai ir taisyklės
 ft_kont = Kontaktai
 foot = Heimstad yra Nordic Wool SIP AS (steigiama) prekės ženklas
-photo_note2 = Nuotraukos: Heimstad ir Pexels (nemokama licencija). Brėžiniai: Heimstad.
+photo_note2 = Nuotraukos: Heimstad, Pexels ir Piotr Musiol (Unsplash), nemokama licencija. Brėžiniai: Heimstad.
 unit_pcs = vnt.
 
 pv_h = Privatumas
