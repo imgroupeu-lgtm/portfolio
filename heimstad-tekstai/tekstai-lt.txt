@@ -174,14 +174,14 @@ ft_dok = Dokumentai
 ft_hjelp = Pagalba
 ft_regler = Paraiškos ir taisyklės
 ft_kont = Kontaktai
-foot = Ylheim yra Nordic Wool SIP AS (steigiama) prekės ženklas
+foot = Ylheim yra Nordic Wool SIP AS prekės ženklas
 photo_note2 = Nuotraukos: Ylheim, Pexels ir Piotr Musiol (Unsplash), nemokama licencija. Brėžiniai: Ylheim.
 unit_pcs = vnt.
 
 pv_h = Privatumas
 pv_lede = Čia aprašome, kaip tvarkome jūsų atsiųstus duomenis.
 pv_who_h = Kas atsakingas
-pv_who = Ylheim yra prekės ženklas, priklausantis Nordic Wool SIP AS (steigiama). Klausimais dėl asmens duomenų rašykite nordicwoolsip@pm.me.
+pv_who = Ylheim yra prekės ženklas, priklausantis Nordic Wool SIP AS. Klausimais dėl asmens duomenų rašykite nordicwoolsip@pm.me.
 pv_what_h = Kokius duomenis renkame
 pv_what = Vardą, el. paštą ir žinutę, kuriuos įrašote į formą. Pasirinktinai: įmonę, telefoną ir statybos vietą. Taip pat prekes iš užklausos sąrašo.
 pv_how_h = Kaip siunčiama forma
@@ -476,7 +476,7 @@ c_tel = Telefonas:
 
 # Kas už to stovi
 hv_h = Kas už to stovi.
-hv_hm = Nordic Wool SIP AS yra steigiama.
+hv_hm = Nordic Wool SIP AS.
 hv_p = Brėžinius, skaičiavimus ir paraiškos medžiagą rengia mūsų architektas ir projektuotojas. Žemiau matote, kas šiandien dokumentuota ir ko dar trūksta.
 hv_l.0 = Savas architektas ir projektuotojas
 hv_l.1 = Brėžiniai ir skaičiavimai kiekvienam užsakymui
