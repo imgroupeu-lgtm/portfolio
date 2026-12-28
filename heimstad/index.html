@@ -554,9 +554,12 @@ main > section#kontakt a{color:#fff!important}
 main > section#kontakt .field input,main > section#kontakt .field textarea{background:rgba(255,255,255,.94)!important;color:#2a241c!important;border-color:rgba(255,255,255,.6)!important}
 main > section#kontakt .field--full{grid-column:1/-1}
 #hus .section-head--split{display:block!important}#hus .hs-sub{margin:.6rem 0 0;font-size:clamp(14px,1.1vw,16px);line-height:1.4}
-main > section#personvern:not(.open){display:none!important}
-main > section#personvern.open{position:fixed!important;inset:0;z-index:300;overflow:auto;background:#f4eedb!important;padding-block:clamp(72px,9vw,120px)!important}
-#personvern .pv-close{position:fixed;top:16px;right:20px;font-size:28px;line-height:1;padding:6px 16px}
+main > section.ovl:not(.open){display:none!important}
+main > section.ovl.open{position:fixed!important;inset:0;z-index:300;overflow:auto;padding-block:clamp(72px,9vw,120px)!important}
+main > section#personvern.open{background:#f4eedb!important}
+.ovl .pv-close{position:fixed;top:16px;right:20px!important;left:auto!important;margin:0;font-size:28px;line-height:1;padding:6px 16px;z-index:2}
+main > section#kontakt .consent{display:block}
+main > section.ovl .pv-close{position:fixed!important;top:16px!important;right:20px!important;left:auto!important;z-index:5}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -757,7 +760,8 @@ main > section#personvern.open{position:fixed!important;inset:0;z-index:300;over
     </div>
   </section>
 
-  <section class="section" id="prosjekt" aria-labelledby="pro-h">
+  <section class="section ovl" id="prosjekt" aria-labelledby="pro-h">
+    <button type="button" class="pv-close btn" id="pr-close" aria-label="Close">&times;</button>
     <div class="wrap grid grid--top">
       <div class="span-5 stack-4">
         <div class="section-head"><h2 id="pro-h" data-t="b2b_h">For bedrifter og byggefirmaer</h2><p data-t="b2b_p">Vi leverer bygg til byggefirmaer og bedrifter: boligmoduler, tekniske rom, lager og andre bygg til teknisk bruk, av de samme elementene.</p><p data-t="b2b_mat">Materialene kan også kjøpes separat, uten ferdig bygg. Send oss listen eller tegningen, så får du pris og leveringstid på e-post.</p></div>
@@ -768,7 +772,7 @@ main > section#personvern.open{position:fixed!important;inset:0;z-index:300;over
     </div>
   </section>
 
-  <section class="section" id="personvern" aria-labelledby="pv-h">
+  <section class="section ovl" id="personvern" aria-labelledby="pv-h">
     <div class="wrap stack-4">
       <button type="button" class="pv-close btn" id="pv-close" aria-label="Close">&times;</button>
       <div class="section-head"><h2 id="pv-h" data-t="pv_h">Personvern</h2></div>
@@ -791,9 +795,9 @@ main > section#personvern.open{position:fixed!important;inset:0;z-index:300;over
 </a>
           <p class="footer__lede" data-t="foot_l">Byggesett med steinull. Norge.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3 data-t="n_bygg">Bygg</h3><ul><li><a href="#bygg" data-t="ft_bygg">Byggesett</a></li><li><a href="#prosjekt" data-t="m_hus">Bolig og hytte</a></li><li><a href="#prosjekt" data-t="m_b2b">Bedrifter</a></li></ul></div>
-        <div class="span-2 footer__col"><h3 data-t="n_tek">Teknikk</h3><ul><li><a href="#teknikk" data-t="ft_vegg">Veggen</a></li><li></li></ul></div>
+        <div class="span-3 start-7 footer__col"><h3 data-t="n_bygg">Bygg</h3><ul><li><a href="#hus" data-t="n_hus">Bolig</a></li><li><a href="#bygg" data-t="n_mindre">Mindre bygg</a></li><li><a href="#teknikk" data-t="n_tek">Teknikk</a></li><li><a href="#prosjekt" data-t="n_mat">Bedrifter</a></li></ul></div>
         <div class="span-2 footer__col"><h3 data-t="ft_hjelp">Hjelp</h3><ul><li><a href="#kontakt" data-t="ft_kont">Kontakt</a></li><li><a href="#personvern" data-t="ft_pers"></a></li></ul></div>
+      </div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 <span data-t="foot">Ylheim er et varemerke for Nordic Wool SIP AS</span></span>
@@ -1327,6 +1331,8 @@ render();
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script>(function(){var sec=document.getElementById("personvern");if(!sec)return;function open(){sec.classList.add("open");document.documentElement.style.overflow="hidden";sec.scrollTop=0}function close(){sec.classList.remove("open");document.documentElement.style.overflow="";if(location.hash==="#personvern")history.replaceState(null,"",location.pathname+location.search)}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#personvern"]');if(a){e.preventDefault();e.stopPropagation();open()}},true);document.getElementById("pv-close").addEventListener("click",close);document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});if(location.hash==="#personvern")open()})();</script>
+<script>(function(){var ids=["personvern","prosjekt"],cur=null;function close(){if(!cur)return;cur.classList.remove("open");document.documentElement.style.overflow="";if(ids.indexOf(location.hash.slice(1))>-1)history.replaceState(null,"",location.pathname+location.search);cur=null}function open(sec){close();cur=sec;sec.classList.add("open");document.documentElement.style.overflow="hidden";sec.scrollTop=0}
+ids.forEach(function(id){var sec=document.getElementById(id);if(!sec)return;var c=sec.querySelector(".pv-close");if(c)c.addEventListener("click",close);sec.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-req]"))close()},true);if(location.hash==="#"+id)open(sec)});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(h&&h.charAt(0)==="#"&&ids.indexOf(h.slice(1))>-1){e.preventDefault();e.stopPropagation();open(document.getElementById(h.slice(1)))}else if(cur&&h&&h.charAt(0)==="#")close()},true);document.addEventListener("keydown",function(e){if(e.key==="Escape")close()})})();</script>
 </body>
 </html>
