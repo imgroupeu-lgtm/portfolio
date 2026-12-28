@@ -454,7 +454,7 @@ html{scroll-padding-top:84px}
 @media (max-width: 520px) { .pvn { left: 10px; right: 10px; max-width: none; } }
 
 /* design pass: full-bleed hero, accent band, accordion */
-.hero--product{position:relative;min-height:min(86vh,760px);display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(24,28,26,.82) 0%,rgba(24,28,26,.5) 48%,rgba(24,28,26,.12) 100%),url(img/hero-svart.webp) 100% 60%/cover no-repeat!important}
+.hero--product{position:relative;min-height:min(86vh,760px);display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(24,28,26,.82) 0%,rgba(24,28,26,.5) 48%,rgba(24,28,26,.12) 100%),url(img/hero-svart-800.webp) 100% 60%/cover no-repeat!important}@media (min-width:821px){.hero--product{background:linear-gradient(90deg,rgba(24,28,26,.82) 0%,rgba(24,28,26,.5) 48%,rgba(24,28,26,.12) 100%),url(img/hero-svart-1200.webp) 100% 60%/cover no-repeat!important}}@media (min-width:1300px){.hero--product{background:linear-gradient(90deg,rgba(24,28,26,.82) 0%,rgba(24,28,26,.5) 48%,rgba(24,28,26,.12) 100%),url(img/hero-svart.webp) 100% 60%/cover no-repeat!important}}
 .hero--product .hero-text{display:block!important;max-width:620px;margin:0!important}
 .hero--product .hero__stage{display:none!important}
 .hero--product h1,.hero--product .hero__lead{color:#fff!important}
@@ -540,6 +540,7 @@ main > :is(section,.section).g2:not(.g2m) > :is(.wrap,.container) > :last-child{
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
 <link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<link rel="preload" as="image" href="img/hero-svart.webp" imagesrcset="img/hero-svart-800.webp 800w, img/hero-svart-1200.webp 1200w, img/hero-svart.webp 1600w" imagesizes="100vw" fetchpriority="high">
 </head>
 <body>
 <!-- type: product (site-kind other) · kind: product
@@ -587,7 +588,7 @@ main > :is(section,.section).g2:not(.g2m) > :is(.wrap,.container) > :last-child{
         <div class="btn-row"><a class="btn btn--primary" href="#kontakt"><span data-t="cta">Be om tilbud</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#hus" data-t="cta1">Se husene</a></div>
       </div>
       <div class="hero__stage">
-        <img src="img/hero-svart.webp" width="1600" height="1067" alt="Svart trehus i fjellandskap" data-ta="hero_alt" style="--ly-pos: 50% 28%" fetchpriority="high" data-source="client">
+        <img src="img/hero-svart.webp" srcset="img/hero-svart-800.webp 800w, img/hero-svart-1200.webp 1200w, img/hero-svart.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Svart trehus i fjellandskap" data-ta="hero_alt" style="--ly-pos: 50% 28%" fetchpriority="high" data-source="client">
       </div>
     </div></div>
   </section>
