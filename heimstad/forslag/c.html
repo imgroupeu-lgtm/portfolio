@@ -1,0 +1,53 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ylheim, forslag C</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Archivo;src:url(../fonts/Archivo-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Archivo;src:url(../fonts/Archivo-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(../fonts/IBMPlexSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(../fonts/IBMPlexSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--bg:#f1f0ec;--surf:#e7e4dd;--ink:#1a1f1d;--mut:#5c635f;--dk:#1e2d29;--dk2:#26372f;--ac:#93c2b3;--act:#d9a441;--w:1200px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 17px/1.55 "IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:Archivo,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+header.top{position:fixed;inset:0 0 auto 0;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;color:#fff;background:linear-gradient(#0008,#0000)}
+header.top b{font:600 15px Archivo;letter-spacing:.2em}
+header.top nav{display:flex;gap:22px;font-size:15px}header.top nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--act);color:#1a1f1d;padding:13px 22px;font-weight:500;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:none;border:1.5px solid currentColor;color:inherit}
+#lang{background:none;border:1px solid #fff9;color:#fff;padding:6px 10px;cursor:pointer;font-size:14px}
+section{padding:96px 0}
+.hero{height:92vh;min-height:560px;position:relative;color:#fff;display:flex;align-items:flex-end;text-align:left}
+.hero>img{position:absolute;inset:0}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#0003,#000a)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:72px;width:100%}.hero h1{font-size:clamp(56px,9vw,120px)}
+.hero p{font-size:21px;max-width:540px;margin:16px 0 28px}
+h2{font-size:clamp(36px,5vw,60px);margin-bottom:24px}p.mut{font-size:19px}
+.card a.l,.row2 a.l{display:inline-block;border:1.5px solid var(--ink);padding:9px 16px;text-decoration:none;font-weight:500}
+.mut{color:var(--mut)}.dark{background:var(--dk);color:#eef2ef}.dark .mut{color:#a9b7b1}
+footer{background:#0e1513;color:#a9b7b1;padding:40px 0;font-size:15px}
+@media(max-width:760px){header.top nav{display:none}section{padding:64px 0}}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:40px 0 28px}.chips button{border:1.5px solid var(--ink);background:none;padding:8px 16px;font:500 15px "IBM Plex Sans";cursor:pointer}
+.chips button.on{background:var(--ink);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.card{background:#fff;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/3}.card .tx{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}.card h3{font-size:24px}
+.card .row2{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
+.card a.l{font-weight:500}.strip{background:var(--dk);color:#eef2ef;padding:64px 0}.strip .three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.strip h3{font-size:26px;margin-bottom:6px}.strip p{color:#a9b7b1}
+.ct{padding:96px 0}.ct h2{margin-bottom:12px}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:600px){.cards,.strip .three{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><b>YLHEIM</b><nav><a href="#system" data-no="Teknikk" data-lt="Technologija"></a><a href="#bygg" data-no="Bygg" data-lt="Pastatai"></a><a href="#bedrift" data-no="Bedrifter" data-lt="Verslui"></a><a href="#kontakt" data-no="Kontakt" data-lt="Kontaktai"></a></nav><span><button id="lang">LT</button></span></header>
+<div class="hero"><img src="../img/hero-svart.webp" alt=""><div class="wrap"><h1><span  data-no="Varme hus." data-lt="Šilti namai."></span></h1><p><span  data-no="Velg bygg, få pris. Alt leveres som ferdige elementer." data-lt="Pasirinkite pastatą ir gaukite kainą. Viskas atvežama elementais."></span></p><a class="btn" href="mailto:nordicwoolsip@pm.me" data-no="Be om tilbud" data-lt="Gauti pasiūlymą"></a></div></div>
+<section id="bygg" style="padding:48px 0 72px"><div class="wrap"><div class="chips"><button class="on" data-f="all"><span  data-no="Alle" data-lt="Visi"></span></button><button data-f="house"><span  data-no="Bolig" data-lt="Namai"></span></button><button data-f="small"><span  data-no="Mindre bygg" data-lt="Mažesni pastatai"></span></button><button data-f="biz"><span  data-no="Bedrifter" data-lt="Verslui"></span></button></div><div class="cards"><div class="card" data-k="house"><div class="ph"><img src="../img/hus-ferdig-hvit.webp" alt="" loading="lazy"></div><div class="tx"><h3><span  data-no="Bolig" data-lt="Namai"></span></h3><p class="mut"><span  data-no="Elementer etter tegning" data-lt="Elementai pagal brėžinį"></span></p><div class="row2"><a class="l" href=mailto:nordicwoolsip@pm.me data-no="Be om tilbud" data-lt="Gauti pasiūlymą"></a></div></div></div><div class="card" data-k="small"><div class="ph"><img src="../img/eks-rod.webp" alt="" loading="lazy"></div><div class="tx"><h3><span  data-no="Garasje" data-lt="Garažas"></span></h3><p class="mut"><span  data-no="Én eller to plasser" data-lt="Viena ar dvi vietos"></span></p><div class="row2"><a class="l" href=mailto:nordicwoolsip@pm.me data-no="Be om tilbud" data-lt="Gauti pasiūlymą"></a></div></div></div><div class="card" data-k="small"><div class="ph"><img src="../img/eks-tre.webp" alt="" loading="lazy"></div><div class="tx"><h3><span  data-no="Bod og uthus" data-lt="Sandėliukas"></span></h3><p class="mut"><span  data-no="Lager, verksted, ved" data-lt="Sandėlis, dirbtuvės, malkinė"></span></p><div class="row2"><a class="l" href=mailto:nordicwoolsip@pm.me data-no="Be om tilbud" data-lt="Gauti pasiūlymą"></a></div></div></div><div class="card" data-k="small"><div class="ph"><img src="../img/eks-lofoten.webp" alt="" loading="lazy"></div><div class="tx"><h3><span  data-no="Hytte" data-lt="Vasaros namas"></span></h3><p class="mut"><span  data-no="Fra 200 mm vegg" data-lt="Nuo 200 mm sienos"></span></p><div class="row2"><a class="l" href=mailto:nordicwoolsip@pm.me data-no="Be om tilbud" data-lt="Gauti pasiūlymą"></a></div></div></div><div class="card" data-k="small"><div class="ph"><img src="../img/eks-svart.webp" alt="" loading="lazy"></div><div class="tx"><h3><span  data-no="Anneks" data-lt="Mini namas"></span></h3><p class="mut"><span  data-no="Opptil 30 m²" data-lt="Iki 30 m²"></span></p><div class="row2"><a class="l" href=mailto:nordicwoolsip@pm.me data-no="Be om tilbud" data-lt="Gauti pasiūlymą"></a></div></div></div><div class="card" data-k="biz"><div class="ph"><img src="../img/levering-elementer.webp" alt="" loading="lazy"></div><div class="tx"><h3><span  data-no="Materialer" data-lt="Medžiagos"></span></h3><p class="mut"><span  data-no="Elementer, I-bjelker, plater" data-lt="Elementai, dvitėjės sijos, plokštės"></span></p><div class="row2"><a class="l" href=mailto:nordicwoolsip@pm.me data-no="Be om tilbud" data-lt="Gauti pasiūlymą"></a></div></div></div><div class="card" data-k="biz"><div class="ph"><img src="../img/montering-vegger.webp" alt="" loading="lazy"></div><div class="tx"><h3><span  data-no="Rigg for byggeplass" data-lt="Statybvietės būstas"></span></h3><p class="mut"><span  data-no="Bolig og kontor i ett eller to plan" data-lt="Būstas ir biurai vienu ar dviem aukštais"></span></p><div class="row2"><a class="l" href=mailto:nordicwoolsip@pm.me data-no="Be om tilbud" data-lt="Gauti pasiūlymą"></a></div></div></div></div></div></section>
+<div class="strip" id="system"><div class="wrap three"><div><h3><span  data-no="Steinull" data-lt="Akmens vata"></span></h3><p><span  data-no="Fylt i veggene fra fabrikk." data-lt="Užpildyta sienose gamykloje."></span></p></div><div><h3><span  data-no="Ferdig kuttet" data-lt="Supjaustyta"></span></h3><p><span  data-no="Hvert element er nummerert." data-lt="Kiekvienas elementas sunumeruotas."></span></p></div><div><h3><span  data-no="Enkel montering" data-lt="Paprastas montavimas"></span></h3><p><span  data-no="Se animasjonen under." data-lt="Žiūrėkite animaciją žemiau."></span></p></div></div></div>
+<section id="bedrift" style="padding:64px 0"><div class="wrap"><video controls preload="none" poster="../img/montering-poster.webp" style="width:100%;max-height:560px;background:#000"><source src="../img/montering.mp4" type="video/mp4"><track kind="subtitles" src="../img/montering-no.vtt" srclang="nb" label="Norsk" default></video></div></section>
+<section id="kontakt" class="ct"><div class="wrap"><h2><span  data-no="Kontakt." data-lt="Kontaktai."></span></h2><p style="font-size:22px">nordicwoolsip@pm.me<br>+47 484 28 872</p></div></section>
+<script>document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('.card').forEach(c=>c.style.display=(b.dataset.f=='all'||c.dataset.k==b.dataset.f)?'':'none')})</script>
+<footer><div class="wrap"><span data-no="Nordic Wool SIP AS (under etablering) · nordicwoolsip@pm.me · +47 484 28 872" data-lt="Nordic Wool SIP AS (steigiama) · nordicwoolsip@pm.me · +47 484 28 872"></span></div></footer>
+<script>
+const L={no:'LT',lt:'NO'};let cur='no';
+function set(l){cur=l;document.documentElement.lang=l=='no'?'nb':'lt';document.querySelectorAll('[data-no]').forEach(e=>e.textContent=e.dataset[l]);document.getElementById('lang').textContent=L[l]}
+document.getElementById('lang').onclick=()=>set(cur=='no'?'lt':'no');set('no');
+</script></body></html>
