@@ -473,7 +473,7 @@ film_note = Demonstracinis filmas. Tiekiame ir su polistirolu, ir su akmens vata
 c_tel = Telefonas:
 
 # Kas už to stovi
-hv_h = Ką dar galime pasiūlyti.
+hv_h = Papildomos paslaugos.
 hv_p = Turime savo architektą ir projektuotoją. Namą nubraižome pagal jūsų poreikius, su pritaikytu vidaus išplanavimu, arba dirbame pagal jūsų turimą projektą.
 hv_l.0 = Savas architektas ir projektuotojas
 hv_l.1 = Projektas ir vidaus išplanavimas pritaikomi jums
