@@ -500,3 +500,5 @@ fl_more = Pažiūrėti, kaip sudaryta siena
 fl1_alt = Oranžinė trobelė snieguotame fiorde vakare
 fl2_alt = Balta trobelė su velėniniu stogu po kalnais
 fl3_alt = Pakrantės peizažas po sunkiais debesimis
+
+# B2B medžiagų sąrašas papildytas: Cementinės drožlių plokštės (po OSB plokščių); modulių kortelės MODS (verslui)
