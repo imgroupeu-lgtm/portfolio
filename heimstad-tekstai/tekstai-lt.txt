@@ -476,13 +476,11 @@ c_tel = Telefonas:
 hv_h = Papildomos paslaugos.
 hv_p = Turime savo architektą ir projektuotoją. Namą nubraižome pagal jūsų poreikius, su pritaikytu vidaus išplanavimu, arba dirbame pagal jūsų turimą projektą.
 hv_l.0 = Turime savo architektą ir projektuotoją, todėl namą suprojektuosime pagal jūsų poreikius
-hv_l.1 = Projektas ir vidaus išplanavimas pritaikomi jums
-hv_l.2 = Pasiūlysime langus ir stogo dangą
-hv_l.3 = Namą galite surinkti ir patys: elementai sunumeruoti ir pristatomi su brėžiniu
-hv_l.4 = Galime sumontuoti namą, arba jį montuoja jūsų pasirinkti statybininkai
-hv_l.5 = Elektra išvedžiojama grindjuostėje, o jungikliai veikia radijo bangomis
-hv_l.6 = Namuose iš karto projektuojamas rekuperatorius
-hv_l.7 = Pagal pageidavimą sukomplektuojame šilumos siurblį oras-oras arba oras-vanduo
+hv_l.1 = Pasiūlysime langus ir stogo dangą
+hv_l.2 = Namą galime sumontuoti mes, arba jį sumontuos jūsų pasirinkti statybininkai
+hv_l.3 = Elektra išvedžiojama grindjuostėje, o jungikliai veikia radijo bangomis
+hv_l.4 = Namuose iš karto projektuojamas rekuperatorius, nes sandariame name reikia kontroliuojamo oro keitimosi
+hv_l.5 = Pagal pageidavimą sukomplektuojame šilumos siurblį oras-oras arba oras-vanduo
 n_om = Apie mus
 
 # Šilta, saugu, sausa
