@@ -63,6 +63,7 @@ ib_alt = Medinių I-sijų rietuvės gamykloje
 mem_alt = Vėjo izoliacija su lietaus lašais ant medinio karkaso
 b_h = Mažesni pastatai iš tų pačių elementų.
 hs_h = Namai iš elementų.
+hs_sub = Namą visada galite surinkti patys.
 hus_calc = Skaičiuoklė: ruošiama
 house_alt = Dviaukščio namo iš elementų brėžinys
 kit_quote = Gauti pasiūlymą

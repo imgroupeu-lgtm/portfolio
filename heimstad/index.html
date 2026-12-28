@@ -548,6 +548,7 @@ main > .hero.hero--product > .wrap{width:100%;max-width:1440px;margin-inline:aut
 main > .band#bygg-na{min-height:min(78svh,720px)!important;display:grid!important;align-items:end;padding-block:clamp(56px,8vw,120px)!important;background:linear-gradient(180deg,rgba(20,34,28,.05) 0%,rgba(20,34,28,.2) 45%,rgba(20,34,28,.68) 100%),url(img/band-sau.webp) 50% 55%/cover}
 main > .band#bygg-na h2{font-size:clamp(36px,6vw,80px);line-height:1.05}
 main > .band#bygg-na p{font-size:clamp(17px,1.6vw,21px)}
+#hus .section-head--split{display:block!important}#hus .hs-sub{margin:.6rem 0 0;font-size:clamp(14px,1.1vw,16px);line-height:1.4}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -612,6 +613,7 @@ main > .band#bygg-na p{font-size:clamp(17px,1.6vw,21px)}
       <div class="group">
         <div class="section-head section-head--split">
           <h2 id="hus-h"><span data-t="hs_h">Hus av elementer.</span></h2>
+          <p class="hs-sub muted" data-t="hs_sub">Du kan alltid sette sammen huset selv.</p>
         </div>
         <div class="grid grid--top">
           <div class="span-7 house__draw draw" id="housedraw"></div>
@@ -1055,7 +1057,7 @@ cart_btn:"Forespørsel",cta:"Be om tilbud",cta1:"Se husene",lang_btn:"LT",lang_l
 h1:"Varme hus.",
 lead:"Bolig etter dine eller våre tegninger. Vegger, etasjeskille og tak leveres ferdig kuttet, fylt med steinull og nummerert, så de er enkle å sette sammen.",
 hero_alt:"Svart trehus i fjellandskap",tett_alt:"Tett bygg med vegger og takbjelker",dt_h:"Slik settes elementene sammen.",dt_hm:"Vegger og etasjeskille er elementer.",ax_alt:"Aksonometri av et toetasjes hus satt sammen av veggelementer",m1_alt:"Detalj: skjøt mellom vegg og etasjeskille med isolerte bjelker",m2_alt:"Detalj: hjørne og bunnsvill med isolerte bjelker og lekter",pj_h:"Hus bygget med elementene.",pj_hm:"Fra råbygg til ferdig fasade.",g1_alt:"Toetasjes hus i elementer under bygging",g2_alt:"Ferdig hus med sort kledning og balkong",g3_alt:"Hus med stående trekledning",g4_alt:"Toetasjes hus med sort kledning",g5_alt:"Ferdig hus med puss og utvendig trapp i Vilnius",lev_alt:"Elementer losset på byggeplassen",mon_alt:"Veggelementer reises på grunnmuren",snow_alt:"Skjærgården ved kysten",skj_alt:"Skjærgården sett fra lufta",kyst_alt:"Kysten under tunge skyer",ph_loc:"Kommune og sted",ib_alt:"Stabler av I-bjelker i tre på fabrikken",lev_alt:"Elementer pakket på paller ved en trailer",mon_alt:"Tre arbeidere reiser en vegg av treelementer",mem_alt:"Vindsperre med regndråper over en treramme",
-b_h:"Mindre bygg av de samme elementene.",b_hm:"Ved hvert bygg står det om du trenger søknad.",hs_h:"Hus av elementer.",hs_hm:"Etter dine tegninger.",hus_calc:"Kalkulator: under arbeid",house_alt:"Tegning av et toetasjes elementhus",kit_quote:"Be om tilbud",
+b_h:"Mindre bygg av de samme elementene.",b_hm:"Ved hvert bygg står det om du trenger søknad.",hs_h:"Hus av elementer.",hs_sub:"Du kan alltid sette sammen huset selv.",hs_hm:"Etter dine tegninger.",hus_calc:"Kalkulator: under arbeid",house_alt:"Tegning av et toetasjes elementhus",kit_quote:"Be om tilbud",
 rg_warn2:"Bygg uten søknad kan ikke brukes til varig opphold eller overnatting. Kommuneplan, reguleringsplan, 100-metersbeltet langs sjøen og flere små bygg på samme eiendom kan endre reglene.",
 sl_h2:"Fire steg fra trailer til tett bygg",
 st1h:"Kappet og fylt på fabrikk",st1:"I-bjelkene kappes etter tegningen, og steinulla presses inn mellom dem. Hvert element får et nummer.",
@@ -1092,7 +1094,7 @@ cart_btn:"Užklausa",cta:"Prašyti pasiūlymo",cta1:"Žiūrėti namus",lang_btn:
 h1:"Šilti namai.",
 lead:"Namas pagal jūsų arba mūsų brėžinius. Sienos, perdanga ir stogas atvežami supjaustyti, užpildyti akmens vata ir sunumeruoti, 200–400 mm storio.",
 hero_alt:"Juodas medinis namas kalnų kraštovaizdyje",tett_alt:"Sandarus pastatas su sienomis ir stogo sijomis",dt_h:"Kaip sujungiami elementai.",dt_hm:"Sienos ir perdanga yra elementai.",ax_alt:"Dviaukščio namo iš sienų elementų aksonometrija",m1_alt:"Mazgas: sienos ir perdangos sandūra su apšiltintomis sijomis",m2_alt:"Mazgas: kampas ir apatinis rėmas su apšiltintomis sijomis ir tašeliais",pj_h:"Namai, pastatyti iš elementų.",pj_hm:"Nuo karkaso iki baigto fasado.",g1_alt:"Dviaukštis namas iš elementų statybos metu",g2_alt:"Baigtas namas su juoda apkala ir balkonu",g3_alt:"Namas su vertikalia medine apkala",g4_alt:"Dviaukštis namas su juoda apkala",g5_alt:"Baigtas tinkuotas namas su lauko laiptais Vilniuje",lev_alt:"Elementai iškrauti statybvietėje",mon_alt:"Sienų elementai statomi ant pamato",snow_alt:"Pakrantės salynas",skj_alt:"Salynas iš paukščio skrydžio",kyst_alt:"Pakrantė po sunkiais debesimis",ph_loc:"Kommune og sted",ib_alt:"Medinių I-sijų rietuvės gamykloje",lev_alt:"Ant padėklų supakuoti elementai prie vilkiko",mon_alt:"Trys darbininkai stato sieną iš medinių elementų",mem_alt:"Vėjo izoliacija su lietaus lašais ant medinio karkaso",
-b_h:"Mažesni pastatai iš tų pačių elementų.",b_hm:"Prie kiekvieno nurodyta, ar reikia prašymo.",hs_h:"Namai iš elementų.",hs_hm:"Pagal jūsų brėžinius.",hus_calc:"Skaičiuoklė: ruošiama",house_alt:"Dviaukščio elementinio namo brėžinys",kit_quote:"Prašyti pasiūlymo",
+b_h:"Mažesni pastatai iš tų pačių elementų.",b_hm:"Prie kiekvieno nurodyta, ar reikia prašymo.",hs_h:"Namai iš elementų.",hs_sub:"Namą visada galite surinkti patys.",hs_hm:"Pagal jūsų brėžinius.",hus_calc:"Skaičiuoklė: ruošiama",house_alt:"Dviaukščio elementinio namo brėžinys",kit_quote:"Prašyti pasiūlymo",
 rg_warn2:"Pastatų be prašymo negalima naudoti gyventi ar nakvoti. Savivaldybės planas, detalusis planas, pakrantės zona (100 m) ir keli maži pastatai viename sklype gali pakeisti taisykles.",
 sl_h2:"Keturi žingsniai nuo vilkiko iki sandaraus pastato",
 st1h:"Supjaustyta ir užpildyta gamykloje",st1:"I-sijos supjaustomos pagal brėžinį, o tarp jų įspaudžiama akmens vata. Kiekvienas elementas gauna numerį.",
