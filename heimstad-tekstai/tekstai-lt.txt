@@ -483,7 +483,7 @@ hv_l.1 = Pasiūlysime medinius langus su aliuminio apdaila, aliuminio langus A++
 hv_l.2 = Namą galime sumontuoti mes, arba jį sumontuos jūsų pasirinkti statybininkai
 hv_l.3 = Elektra išvedžiojama grindjuostėje, o jungikliai veikia radijo bangomis
 hv_l.4 = Namuose iš karto projektuojamas rekuperatorius, nes sandariame name reikia kontroliuojamo oro keitimosi
-hv_l.5 = Visada galime pasiūlyti šilumos siurblius oras-oras ir oras-vanduo
+hv_l.5 = Visada galime pasiūlyti šilumos siurblius oras-oras ir oras-vanduo. Su oras-vanduo siurbliu įrengiama sausa grindų šildymo sistema
 hv_l.6 = Taip pat sukomplektuojame ir pasiūlome kaminų sistemas, židinių kapsules ir krosneles
 n_om = Apie mus
 
