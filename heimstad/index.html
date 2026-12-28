@@ -875,8 +875,8 @@ function wool(P,face,a0,a1,z0,z1,fixed){/* zigzag on a face: face 'y' at y=fixed
     s+=`<polyline class="d-woolz" points="${pts(P,seg)}"/>`}return s}
 
 /* building: W along x, D along y, H wall, roof gable (ridge along y) or mono (high at x=0) */
-function building(o){const k=o.k||26,P=mk(k);const W=o.W,D=o.D,H=o.H,R=o.R||0,ov=o.ov??0.3,mono=o.roof==="mono";
-  const zTop=x=>mono?H+R*(1-x/W):H+R*(1-Math.abs(x-W/2)/(W/2));
+function building(o){const k=o.k||26,P=mk(k);const W=o.W,D=o.D,H=o.H,R=o.R||0,ov=o.ov??0.3,mY=o.roof==="monoY",mono=o.roof==="mono"||mY;
+  const zTop=x=>mY?H+R:mono?H+R*(1-x/W):H+R*(1-Math.abs(x-W/2)/(W/2));
   let s="",all=[[0,0,0],[W,0,0],[W,D,0],[0,D,0],[0,D,H+R],[W/2,0,H+R],[W+ov,-ov,H],[W+ov,D+ov,H]];
   /* shadow */
   const sh=0.9;s+=poly(P,[[W,-0.2,0],[W+sh,0.4,0],[W+sh,D+sh*0.6,0],[0.6,D+sh*0.6,0],[0,D,0],[W,D,0]],"d-shadow");
@@ -884,10 +884,10 @@ function building(o){const k=o.k||26,P=mk(k);const W=o.W,D=o.D,H=o.H,R=o.R||0,ov
     s+=`<g class="d-ghost">`+poly(P,[[gx1,gy0,0],[gx1,0,0],[gx1,0,g.H],[gx1,gy0,g.H]],"")+poly(P,[[gx0,0,0],[gx1,0,0],[gx1,0,g.H],[mid,0,g.H+g.R],[gx0,0,g.H]],"")+poly(P,[[mid,gy0,g.H+g.R],[mid,0,g.H+g.R],[gx1,0,g.H],[gx1,gy0,g.H]],"")+poly(P,[[mid,gy0,g.H+g.R],[mid,0,g.H+g.R],[gx0,0,g.H],[gx0,gy0,g.H]],"")+`</g>`}
   if(o.deck){const d=o.deck;s+=box(P,W*0.0,D,0,W,D+d,0.18,{top:"d-deck",x:"d-side",y:"d-deckf"});for(let x=0.15;x<W;x+=0.15)s+=line(P,[x,D,0.18],[x,D+d,0.18],"d-seam");all.push([0,D+d,0],[W,D+d,0])}
   /* side wall x=W */
-  s+=poly(P,[[W,0,0],[W,D,0],[W,D,H],[W,0,H]],"d-side");
+  s+=poly(P,mY?[[W,0,0],[W,D,0],[W,D,H+R],[W,0,H]]:[[W,0,0],[W,D,0],[W,D,H],[W,0,H]],"d-side");
   for(let y=0.6;y<D-0.01;y+=0.6)s+=line(P,[W,y,0],[W,y,H],"d-seam");
   /* gable wall y=D */
-  const gp=mono?[[0,D,0],[W,D,0],[W,D,H],[0,D,H+R]]:[[0,D,0],[W,D,0],[W,D,H],[W/2,D,H+R],[0,D,H]];
+  const gp=mY?[[0,D,0],[W,D,0],[W,D,H+R],[0,D,H+R]]:mono?[[0,D,0],[W,D,0],[W,D,H],[0,D,H+R]]:[[0,D,0],[W,D,0],[W,D,H],[W/2,D,H+R],[0,D,H]];
   s+=poly(P,gp,"d-wall");
   for(let x=0.6;x<W-0.01;x+=0.6)s+=line(P,[x,D,0],[x,D,zTop(x)-0.02],"d-seam");
   /* openings */
@@ -897,7 +897,11 @@ function building(o){const k=o.k||26,P=mk(k);const W=o.W,D=o.D,H=o.H,R=o.R||0,ov
   (o.side||[]).forEach(q=>{s+=poly(P,[[W,q.y,q.z],[W,q.y+q.w,q.z],[W,q.y+q.w,q.z+q.h],[W,q.y,q.z+q.h]],q.t==="glass"?"d-glass":q.t==="open"?"d-open":"d-glass");
     if(q.t!=="open")s+=line(P,[W,q.y+q.w/2,q.z],[W,q.y+q.w/2,q.z+q.h],"d-mull")});
   /* roof */
-  if(mono){s+=poly(P,[[-ov,-ov,H+R+ov*R/W],[-ov,D+ov,H+R+ov*R/W],[W+ov,D+ov,H-ov*R/W],[W+ov,-ov,H-ov*R/W]],"d-roof");
+  if(mY){const e=ov*R/D;
+    s+=poly(P,[[-ov,-ov,H-e],[W+ov,-ov,H-e],[W+ov,D+ov,H+R+e],[-ov,D+ov,H+R+e]],"d-roof");
+    s+=poly(P,[[-ov,D+ov,H+R+e],[W+ov,D+ov,H+R+e],[W+ov,D+ov,H+R+e-0.16],[-ov,D+ov,H+R+e-0.16]],"d-fascia");
+    s+=poly(P,[[W+ov,-ov,H-e],[W+ov,D+ov,H+R+e],[W+ov,D+ov,H+R+e-0.16],[W+ov,-ov,H-e-0.16]],"d-fascia")}
+  else if(mono){s+=poly(P,[[-ov,-ov,H+R+ov*R/W],[-ov,D+ov,H+R+ov*R/W],[W+ov,D+ov,H-ov*R/W],[W+ov,-ov,H-ov*R/W]],"d-roof");
     s+=poly(P,[[-ov,D+ov,H+R+ov*R/W],[W+ov,D+ov,H-ov*R/W],[W+ov,D+ov,H-ov*R/W-0.16],[-ov,D+ov,H+R+ov*R/W-0.16]],"d-fascia")}
   else{const dz=ov*R/(W/2);
     s+=poly(P,[[W/2,-ov,H+R],[W/2,D+ov,H+R],[-ov,D+ov,H-dz],[-ov,-ov,H-dz]],"d-roofl");
@@ -1188,12 +1192,12 @@ const ITEMS=[
 ];
 const KITS=["hytte","bod","grill","anneks","tilbygg","garasje","garasjeleil"];
 const MODS=[
-{id:"wc",no:["Sanitærmodul","Toaletter, dusjer og servanter for mannskapet."],lt:["Sanitarinis modulis","Tualetai, dušai ir praustuvai darbuotojams."],d:{W:4.8,D:3.6,H:2.5,R:0.9,roof:"mono",gable:[{t:"open",x:0.8,w:0.9,z:0,h:2.1}],side:[{t:"glass",y:0.8,w:0.5,z:1.4,h:0.5},{t:"glass",y:1.6,w:0.5,z:1.4,h:0.5}]}},
-{id:"bu",no:["Garderobe og oppholdsrom","Omkledning, spiserom og pauserom for byggeplassen."],lt:["Persirengimo ir poilsio modulis","Rūbinė, valgomoji ir poilsio zona statybų aikštelei."],d:{W:4.8,D:3.6,H:2.5,R:0.9,roof:"mono",gable:[{t:"open",x:0.8,w:0.9,z:0,h:2.1}],side:[{t:"glass",y:0.6,w:1.2,z:0.9,h:1},{t:"glass",y:1.8,w:0.6,z:0.9,h:1}]}},
-{id:"ko",no:["Kontor og møterom","Arbeidsplasser, møterom og plass til byggeleder."],lt:["Biuras ir susitikimų kambarys","Darbo vietos, susitikimų kambarys ir vieta statybos vadovui."],d:{W:6,D:4.2,H:2.6,R:1.0,roof:"mono",gable:[{t:"open",x:1,w:1,z:0,h:2.1},{t:"glass",x:2.4,w:1.2,z:0.9,h:1}],side:[{t:"glass",y:0.5,w:1.4,z:0.9,h:1.1},{t:"glass",y:2.2,w:1.4,z:0.9,h:1.1}]}},
-{id:"bo",no:["Boligmodul for ansatte","Rom med minikjøkken og bad. Kan kobles sammen til flere enheter."],lt:["Gyvenamasis modulis darbuotojams","Kambarys su virtuvėle ir vonios kambariu. Galima jungti kelis vienetus."],d:{W:4.8,D:4.2,H:2.6,R:0.9,roof:"mono",gable:[{t:"open",x:0.8,w:0.9,z:0,h:2.1},{t:"glass",x:1.8,w:1,z:0.9,h:1}],side:[{t:"glass",y:1.2,w:1.4,z:0.9,h:1.1}]}},
-{id:"te",no:["Teknisk rom og verksted","Arbeidsrom og lager for verktøy og materialer."],lt:["Techninė patalpa ir dirbtuvės","Darbo patalpa ir įrankių bei medžiagų sandėlis."],d:{W:6,D:5,H:2.8,R:1.1,roof:"mono",gable:[{t:"port",x:0.6,w:2.2,z:0,h:2.4}],side:[{t:"open",y:2.2,w:0.9,z:0,h:2.1},{t:"glass",y:0.6,w:1.0,z:1.3,h:0.8}]}},
-{id:"sa",no:["Sammensatt bygg","Flere moduler i ett bygg: kontor, spiserom, toalett og boenheter, også i to etasjer."],lt:["Sudėtinis pastatas","Keli moduliai viename pastate: biuras, valgomoji, WC ir gyvenamosios zonos, taip pat dviem aukštais."],d:{W:7.2,D:5,H:5,R:1.2,roof:"mono",ey:3.6,gable:[{t:"open",x:0.8,w:0.9,z:0,h:2.1},{t:"glass",x:2.4,w:1.2,z:0.9,h:1},{t:"glass",x:1,w:1.2,z:3.4,h:1},{t:"glass",x:3,w:1.2,z:3.4,h:1}],side:[{t:"glass",y:1,w:1.4,z:0.9,h:1.1},{t:"glass",y:3,w:1.4,z:3.4,h:1.1}]}}];
+{id:"wc",no:["Sanitærmodul","Toaletter, dusjer og servanter for mannskapet."],lt:["Sanitarinis modulis","Tualetai, dušai ir praustuvai darbuotojams."],d:{W:4.8,D:3.6,H:2.5,R:0.7,roof:"monoY",gable:[{t:"open",x:0.8,w:0.9,z:0,h:2.1}],side:[{t:"glass",y:0.8,w:0.5,z:1.4,h:0.5},{t:"glass",y:1.6,w:0.5,z:1.4,h:0.5}]}},
+{id:"bu",no:["Garderobe og oppholdsrom","Omkledning, spiserom og pauserom for byggeplassen."],lt:["Persirengimo ir poilsio modulis","Rūbinė, valgomoji ir poilsio zona statybų aikštelei."],d:{W:4.8,D:3.6,H:2.5,R:0.7,roof:"monoY",gable:[{t:"open",x:0.8,w:0.9,z:0,h:2.1}],side:[{t:"glass",y:0.6,w:1.2,z:0.9,h:1},{t:"glass",y:1.8,w:0.6,z:0.9,h:1}]}},
+{id:"ko",no:["Kontor og møterom","Arbeidsplasser, møterom og plass til byggeleder."],lt:["Biuras ir susitikimų kambarys","Darbo vietos, susitikimų kambarys ir vieta statybos vadovui."],d:{W:6,D:4.2,H:2.6,R:0.7,roof:"monoY",gable:[{t:"open",x:1,w:1,z:0,h:2.1},{t:"glass",x:2.4,w:1.2,z:0.9,h:1}],side:[{t:"glass",y:0.5,w:1.4,z:0.9,h:1.1},{t:"glass",y:2.2,w:1.4,z:0.9,h:1.1}]}},
+{id:"bo",no:["Boligmodul for ansatte","Rom med minikjøkken og bad. Kan kobles sammen til flere enheter."],lt:["Gyvenamasis modulis darbuotojams","Kambarys su virtuvėle ir vonios kambariu. Galima jungti kelis vienetus."],d:{W:4.8,D:4.2,H:2.6,R:0.7,roof:"monoY",gable:[{t:"open",x:0.8,w:0.9,z:0,h:2.1},{t:"glass",x:1.8,w:1,z:0.9,h:1}],side:[{t:"glass",y:1.2,w:1.4,z:0.9,h:1.1}]}},
+{id:"te",no:["Teknisk rom og verksted","Arbeidsrom og lager for verktøy og materialer."],lt:["Techninė patalpa ir dirbtuvės","Darbo patalpa ir įrankių bei medžiagų sandėlis."],d:{W:6,D:5,H:2.8,R:0.7,roof:"monoY",gable:[{t:"port",x:0.6,w:2.2,z:0,h:2.4}],side:[{t:"open",y:2.2,w:0.9,z:0,h:2.1},{t:"glass",y:0.6,w:1.0,z:1.3,h:0.8}]}},
+{id:"sa",no:["Sammensatt bygg","Flere moduler i ett bygg: kontor, spiserom, toalett og boenheter, også i to etasjer."],lt:["Sudėtinis pastatas","Keli moduliai viename pastate: biuras, valgomoji, WC ir gyvenamosios zonos, taip pat dviem aukštais."],d:{W:7.2,D:5,H:5,R:0.7,roof:"monoY",ey:3.6,gable:[{t:"open",x:0.8,w:0.9,z:0,h:2.1},{t:"glass",x:2.4,w:1.2,z:0.9,h:1},{t:"glass",x:1,w:1.2,z:3.4,h:1},{t:"glass",x:3,w:1.2,z:3.4,h:1}],side:[{t:"glass",y:1,w:1.4,z:0.9,h:1.1},{t:"glass",y:3,w:1.4,z:3.4,h:1.1}]}}];
 const KIMG={garasje:"garasje",garasjeleil:"garasje",bod:"bod",grill:"grill",anneks:"anneks",tilbygg:"tilbygg",hytte:"hytte"};
 const FAQ_IX=[0,1,2,3,4,5];
 const PROS_IX=[0,2,3,7];
