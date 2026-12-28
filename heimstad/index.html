@@ -554,6 +554,9 @@ main > section#kontakt a{color:#fff!important}
 main > section#kontakt .field input,main > section#kontakt .field textarea{background:rgba(255,255,255,.94)!important;color:#2a241c!important;border-color:rgba(255,255,255,.6)!important}
 main > section#kontakt .field--full{grid-column:1/-1}
 #hus .section-head--split{display:block!important}#hus .hs-sub{margin:.6rem 0 0;font-size:clamp(14px,1.1vw,16px);line-height:1.4}
+main > section#personvern:not(.open){display:none!important}
+main > section#personvern.open{position:fixed!important;inset:0;z-index:300;overflow:auto;background:#f4eedb!important;padding-block:clamp(72px,9vw,120px)!important}
+#personvern .pv-close{position:fixed;top:16px;right:20px;font-size:28px;line-height:1;padding:6px 16px}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -767,6 +770,7 @@ main > section#kontakt .field--full{grid-column:1/-1}
 
   <section class="section" id="personvern" aria-labelledby="pv-h">
     <div class="wrap stack-4">
+      <button type="button" class="pv-close btn" id="pv-close" aria-label="Close">&times;</button>
       <div class="section-head"><h2 id="pv-h" data-t="pv_h">Personvern</h2></div>
       <div class="stack-2"><h3 data-t="pv_who_h">Hvem er ansvarlig?</h3><p data-t="pv_who">Nordic Wool SIP AS (varemerket Ylheim). Spørsmål om personopplysninger: nordicwoolsip@pm.me.</p></div>
       <div class="stack-2"><h3 data-t="pv_what_h">Hva vi samler inn og hvordan</h3><p data-t="pv_what">Navn, e-postadresse og melding du fyller inn i skjemaet eller i katalogfeltet, og valgfritt firma, telefon og byggeplass. Når du klikker på knappen, åpnes e-postprogrammet ditt med en ferdig e-post til oss. Nettstedet lagrer ikke dataene selv. Det er du som sender e-posten.</p></div>
@@ -1323,5 +1327,6 @@ render();
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>(function(){var sec=document.getElementById("personvern");if(!sec)return;function open(){sec.classList.add("open");document.documentElement.style.overflow="hidden";sec.scrollTop=0}function close(){sec.classList.remove("open");document.documentElement.style.overflow="";if(location.hash==="#personvern")history.replaceState(null,"",location.pathname+location.search)}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#personvern"]');if(a){e.preventDefault();e.stopPropagation();open()}},true);document.getElementById("pv-close").addEventListener("click",close);document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});if(location.hash==="#personvern")open()})();</script>
 </body>
 </html>
