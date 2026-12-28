@@ -475,7 +475,7 @@ c_tel = Telefonas:
 # Kas už to stovi
 hv_h = Papildomos paslaugos.
 hv_p = Turime savo architektą ir projektuotoją. Namą nubraižome pagal jūsų poreikius, su pritaikytu vidaus išplanavimu, arba dirbame pagal jūsų turimą projektą.
-hv_l.0 = Turime savo architektą ir projektuotoją, todėl galime suprojektuoti jūsų namą pagal jūsų poreikius
+hv_l.0 = Turime savo architektą ir projektuotoją, todėl namą suprojektuosime pagal jūsų poreikius
 hv_l.1 = Projektas ir vidaus išplanavimas pritaikomi jums
 hv_l.2 = Galime pasiūlyti langus ir stogo dangą
 hv_l.3 = Namą galite surinkti ir patys: elementai sunumeruoti ir pristatomi su brėžiniu
