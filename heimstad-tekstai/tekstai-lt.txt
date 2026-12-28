@@ -476,8 +476,7 @@ film_note = Demonstracinis filmas. Tiekiame ir su polistirolu, ir su akmens vata
 c_tel = Telefonas:
 
 # Kas už to stovi
-hv_h = Kas už to stovi.
-hv_hm = Nordic Wool SIP AS.
+hv_h = Nordic Wool SIP AS.
 hv_p = Brėžinius, skaičiavimus ir paraiškos medžiagą rengia mūsų architektas ir projektuotojas. Žemiau matote, kas šiandien dokumentuota ir ko dar trūksta.
 hv_l.0 = Savas architektas ir projektuotojas
 hv_l.1 = Brėžiniai ir skaičiavimai kiekvienam užsakymui
