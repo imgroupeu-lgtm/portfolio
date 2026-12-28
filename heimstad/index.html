@@ -545,9 +545,14 @@ main > .hero.hero--product > .wrap{width:100%;max-width:1440px;margin-inline:aut
 
 .catform{margin-top:20px;max-width:520px}.catform label{display:block;font-weight:600;margin:0 0 8px}.catform__row{display:flex;gap:10px;flex-wrap:wrap}.catform input{flex:1 1 220px;min-width:0;padding:12px 14px;font:inherit;border:1px solid rgba(20,34,28,.35);background:#fff;color:inherit;border-radius:0}.catform input:focus-visible{outline:2px solid #14221c;outline-offset:2px}
 
-main > .band#bygg-na{min-height:min(78svh,720px)!important;display:grid!important;align-items:end;padding-block:clamp(56px,8vw,120px)!important;background:linear-gradient(180deg,rgba(20,34,28,.05) 0%,rgba(20,34,28,.2) 45%,rgba(20,34,28,.68) 100%),url(img/band-sau.webp) 50% 55%/cover}
-main > .band#bygg-na h2{font-size:clamp(36px,6vw,80px);line-height:1.05}
-main > .band#bygg-na p{font-size:clamp(17px,1.6vw,21px)}
+main > section#kontakt{min-height:100svh!important;padding-block:clamp(56px,7vw,110px)!important;background:linear-gradient(180deg,rgba(20,34,28,.35) 0%,rgba(20,34,28,.55) 40%,rgba(20,34,28,.82) 100%),url(img/band-sau.webp) 50% 55%/cover!important;color:#fff!important}
+main > section#kontakt .kon-head{margin-bottom:clamp(24px,5vw,72px)}
+main > section#kontakt h2{font-size:clamp(36px,6vw,80px);line-height:1.05;color:#fff!important}
+main > section#kontakt .band__k{display:block;margin-bottom:12px;color:#fff}
+main > section#kontakt p,main > section#kontakt .muted,main > section#kontakt label,main > section#kontakt .consent span,main > section#kontakt .contact-mail,main > section#kontakt .form__status{color:#fff!important}
+main > section#kontakt a{color:#fff!important}
+main > section#kontakt .field input,main > section#kontakt .field textarea{background:rgba(255,255,255,.94)!important;color:#2a241c!important;border-color:rgba(255,255,255,.6)!important}
+main > section#kontakt .field--full{grid-column:1/-1}
 #hus .section-head--split{display:block!important}#hus .hs-sub{margin:.6rem 0 0;font-size:clamp(14px,1.1vw,16px);line-height:1.4}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -719,19 +724,11 @@ main > .band#bygg-na p{font-size:clamp(17px,1.6vw,21px)}
     </div>
   </section>
 
-  <section class="band" id="bygg-na" aria-labelledby="band-h"><div class="wrap">
-    <span class="band__k" data-t="band_k">Ylheim</span>
-    <h2 id="band-h" data-t="band_h">Tid for å bygge huset ditt</h2>
-    <p data-t="band_p">Send mål og sted, så får du pris og leveringstid på e-post.</p>
-    <a class="btn btn--primary" href="#kontakt" data-t="cta">Be om tilbud</a>
-  </div>
-  </section>
-
-  <section class="section" id="kontakt" aria-labelledby="kon-h">
+  <section class="section" id="kontakt" aria-labelledby="band-h">
     <div class="wrap grid grid--top">
+      <div class="span-12 kon-head"><span class="band__k" data-t="band_k">Ylheim</span><h2 id="band-h" data-t="band_h">Tid for å bygge huset ditt</h2></div>
       <div class="span-5 stack-4">
         <div class="section-head">
-          <h2 id="kon-h" data-t="c_h2">Fortell oss om bygget</h2>
           <p data-t="c_p">Type, omtrentlige mål og hvor det skal stå. Varene i forespørselen sendes med automatisk.</p>
         </div>
         <div class="cartsum" id="cartsum" hidden></div>
