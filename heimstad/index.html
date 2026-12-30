@@ -678,7 +678,11 @@ footer.closing .ft-page a[href="langai.html"]{border:2px solid #d9a441;color:#d9
 .cartbar{position:sticky;bottom:0;z-index:6;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px);background:#1e2d29;color:#f4efd8}
 .cartbar[hidden]{display:none}
 .mods .kit .btn{margin-top:12px}
-@media(min-width:1121px){header.nav .nav__logo svg{height:46px;width:auto}}
+@media(min-width:900px){header.nav{height:96px}header.nav .nav__bar{height:96px;align-items:center}}
+@media(max-width:899px){header.nav{height:68px}header.nav .nav__bar{height:68px}}
+@media(min-width:1121px){header.nav .nav__logo svg{height:52px;width:auto}}
+@media(min-width:1400px){header.nav .nav__logo svg{height:66px;width:auto}header.nav{--nav-h:88px}}
+@media(max-width:560px){header.nav .nav__logo svg{height:44px}}
 @media(max-width:560px){header.nav .nav__logo svg{height:38px}.nav__actions .btn{padding-inline:10px!important;font-size:12.5px;white-space:nowrap}.nav__actions{gap:6px!important}}
 @media(min-width:900px){
 header.nav .nav__links{flex-wrap:nowrap;min-width:0}
@@ -1322,11 +1326,10 @@ cl_h:"Prašykite pasiūlymo savo pastatui",cl_p:"Atsiųskite matmenis ir vietą.
 ft_bygg:"Rinkiniai",ft_vegg:"Siena",ft_sno:"Sniego apkrova",ft_dok:"Dokumentai",ft_hjelp:"Pagalba",ft_regler:"Prašymai ir taisyklės",ft_kont:"Kontaktai",
 foot:"Ylheim yra Nordic Wool SIP AS prekės ženklas",photo_note2:"Nuotraukos: Ylheim, Pexels ir Piotr Musiol (Unsplash), nemokama licencija. Brėžiniai: Ylheim.",unit_pcs:"vnt."}
 };
-const CATS=[["ele",{no:"Elementer",lt:"Elementai"}],["kon",{no:"Konstruksjon",lt:"Konstrukcija"}],["tak",{no:"Tak",lt:"Stogas"}],["fas",{no:"Utvendig kledning",lt:"Lauko apkala"}],["tet",{no:"Tetting",lt:"Sandarinimas"}],["fes",{no:"Festemidler",lt:"Tvirtinimas"}],["vin",{no:"Vinduer og dører",lt:"Langai ir durys"}]];
+const CATS=[["ele",{no:"Elementer",lt:"Elementai"}],["kon",{no:"Konstruksjon",lt:"Konstrukcija"}],["tak",{no:"Tak",lt:"Stogas"}],["fas",{no:"Utvendig kledning",lt:"Lauko apkala"}],["tet",{no:"Tetting",lt:"Sandarinimas"}],["fes",{no:"Festemidler",lt:"Tvirtinimas"}]];
 const ITEMS=[
 ["E-01","ele",{no:"m²",lt:"m²"},{no:"Vegg- og takelementer i steinull",lt:"Sienų ir stogo elementai su akmens vata"},{no:"I-bjelkeramme fylt med steinull, kuttet etter tegning. Tykkelse 200–400 mm.",lt:"I-sijų karkasas su akmens vata, supjaustytas pagal brėžinį. Storis 200–400 mm."},["200 mm","240 mm","300 mm","360 mm","400 mm"]],
 ["K-01","kon",{no:"lm",lt:"m"},{no:"I-bjelker",lt:"I-sijos"},{no:"Lette I-bjelker i tre til vegger, bjelkelag og takkonstruksjoner.",lt:"Lengvos medinės I-sijos sienoms, perdangoms ir stogo konstrukcijoms."},["200 mm","240 mm","300 mm","360 mm","400 mm"]],
-["K-02","kon",{no:"plater",lt:"plokštės"},{no:"OSB-plater",lt:"OSB plokštės"},{no:"Konstruksjonsplater til vegg, tak og gulv.",lt:"Konstrukcinės plokštės sienoms, stogui ir grindims."},null],
 ["T-01","tak",{no:"m²",lt:"m²"},{no:"Takplater i stål",lt:"Plieninė stogo danga"},{no:"Profilerte stålplater til saltak og pulttak.",lt:"Profiliuoti plieno lakštai dvišlaičiams ir vienšlaičiams stogams."},null],
 ["T-02","tak",{no:"m²",lt:"m²"},{no:"Takshingel",lt:"Bituminės čerpelės"},{no:"Asfalt-takshingel for tak med underlag.",lt:"Bituminės čerpelės stogams su pakloju."},null],
 ["T-03","tak",{no:"m²",lt:"m²"},{no:"Undertak",lt:"Paklotas po danga"},{no:"Undertaksduk og underlag for tekking.",lt:"Pakloto plėvelė ir pagrindas po stogo danga."},null],
@@ -1341,8 +1344,6 @@ const ITEMS=[
 ["D-02","tet",{no:"m²",lt:"m²"},{no:"Dampsperre",lt:"Garo izoliacija"},{no:"Folie på varm side, med tape og mansjetter.",lt:"Plėvelė šiltojoje pusėje, su juostomis ir manžetėmis."},null],
 ["S-01","fes",{no:"pakker",lt:"pakuotės"},{no:"Skruer til elementer",lt:"Varžtai elementams"},{no:"Skruer for montering av elementer. Mengden følger av tegningen.",lt:"Varžtai elementų montavimui. Kiekis nustatomas pagal brėžinį."},null],
 ["S-02","fes",{no:"pakker",lt:"pakuotės"},{no:"Skruer og festemidler",lt:"Varžtai ir tvirtinimo detalės"},{no:"Skruer til kledning, tak og plater, beslag og vinkler.",lt:"Varžtai apkalai, stogui ir plokštėms, kampuočiai ir jungtys."},null],
-["V-01","vin",{no:"stk",lt:"vnt."},{no:"Vinduer",lt:"Langai"},{no:"Til bolig U ≤ 0,80 W/m²K etter TEK17 § 14-2. Oppgi mål.",lt:"Namui U ≤ 0,80 W/m²K pagal TEK17 § 14-2. Nurodykite matmenis."},["PVC","Tre / Medis","Termo-aluminium","Tre-aluminium / Medis-aliuminis"]],
-["V-02","vin",{no:"stk",lt:"vnt."},{no:"Ytterdører og porter",lt:"Lauko durys ir vartai"},{no:"Ytterdører og leddporter til garasje og verksted.",lt:"Lauko durys ir pakeliami vartai garažui ir dirbtuvėms."},null]
 ];
 const KITS=["hytte","bod","grill","anneks","tilbygg","garasje","garasjeleil"];
 const MODS=[
