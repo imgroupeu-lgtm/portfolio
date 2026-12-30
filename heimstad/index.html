@@ -859,6 +859,10 @@ body.pdp-open{overflow:hidden}
 #prosjekt .shopban__bg.b2{opacity:0}
 #prosjekt .shopban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,22,.05) 20%,rgba(20,24,22,.7) 100%)}
 #prosjekt .shopban h2{position:relative;z-index:1}
+#prosjekt .catalog .item--face .face__img{position:relative}
+#prosjekt .catalog .item--face .face__img.is-cyc img{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+#prosjekt .catalog .item--face .face__img.is-cyc img.on{opacity:1}
+#prosjekt .catalog .item--face .face__img.is-cyc img.dr{object-fit:contain;padding:10px;background:#fff}
 </style>
 </head>
 <body>
@@ -1703,7 +1707,7 @@ function renderCatalog(){
   const openPdp=i=>{const P=$("pdp"),Bx=$("pdp-b");if(!P)return;Bx.innerHTML="";const ul=el("ul","catalog pdp__list");const li=buildItem(i);const dsc=el("p","pdp__desc",i[4][lang]);const tt=li.querySelector(".item__t");if(tt&&KEYSP[i[0]])tt.appendChild(dsc);ul.appendChild(li);Bx.appendChild(ul);const bt=li.querySelector(".item__foot .btn");if(bt)bt.addEventListener("click",()=>setTimeout(closePdp,350));P.hidden=false;document.body.classList.add("pdp-open");P.scrollTop=0;const x=P.querySelector(".pdp__x");if(x)x.focus()};
   if(!$("pdp")._b){const P=$("pdp");P._b=1;P.querySelector(".pdp__x").addEventListener("click",closePdp);P.addEventListener("click",e=>{if(e.target===P)closePdp()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!P.hidden){e.stopPropagation();closePdp()}},true)}
   list.forEach(i=>{const li=el("li","item item--face");li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-label",i[3][lang]);
-    const im0=Array.isArray(i[6])?i[6][0]:i[6];const ph=el("div","face__img");if(im0){const im=el("img");im.src=ylImg(im0);im.alt="";im.loading="lazy";if(/brezinys/.test(im0))ph.classList.add("is-draw");ph.appendChild(im)}else ph.appendChild(el("span",null,i[0]));
+    const ims=(Array.isArray(i[6])?i[6]:(i[6]?[i[6]]:[])).filter(Boolean);const im0=ims[0];const ph=el("div","face__img");if(im0){ims.forEach((u,k)=>{const im=el("img");im.src=ylImg(u);im.alt="";im.loading="lazy";if(/brezinys/.test(u))im.classList.add("dr");if(k===0)im.classList.add("on");ph.appendChild(im)});if(/brezinys/.test(im0))ph.classList.add("is-draw");if(ims.length>1){ph.classList.add("is-cyc");ph.dataset.ph=String(Math.floor(Math.random()*1500))}}else ph.appendChild(el("span",null,i[0]));
     li.append(ph,el("span","item__code",i[0]),el("b","face__n",i[3][lang]));
     li.addEventListener("click",()=>openPdp(i));li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPdp(i)}});U.appendChild(li)});
   updBar();
@@ -1867,5 +1871,6 @@ srcs.slice(1).forEach(function(u){var i=new Image();i.src=u});
 var k=0;setInterval(function(){var n=(k+1)%els.length;els[n].classList.remove("on");void els[n].offsetWidth;els[n].classList.add("on");els[k].style.zIndex=0;els[n].style.zIndex=1;setTimeout(function(){},0);var o=els[k];setTimeout(function(){o.classList.remove("on")},2500);k=n},7000);
 })();</script>
 <script>(function(){var P=["hus-sort-kube","eks-tre","hus-trekledning","eks-svart","eks-rod","hus-sort-balkong","eks-lofoten","eks-hvit"],n=0,box=document.querySelector("#prosjekt .shopban");if(!box)return;var a=box.querySelector(".shopban__bg"),b=a.cloneNode(!0);b.classList.add("b2");box.insertBefore(b,a.nextSibling);function set(el,k){el.style.backgroundImage="url(img/"+P[k]+".webp)"}set(a,0);set(b,1);var top=a,bot=b;P.forEach(function(x){var i=new Image();i.src="img/"+x+".webp"});if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;setInterval(function(){var ov=document.getElementById("prosjekt");if(!ov||!ov.classList.contains("open"))return;n=(n+1)%P.length;set(bot,n);bot.style.opacity=1;top.style.opacity=0;var t=top;top=bot;bot=t;bot.style.opacity=0},4000)})();</script>
+<script>(function(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;function tick(){var o=document.getElementById("prosjekt");if(!o||!o.classList.contains("open"))return;document.querySelectorAll("#catalog .face__img.is-cyc").forEach(function(c){var d=+c.dataset.ph||0;setTimeout(function(){var im=c.querySelectorAll("img");if(im.length<2)return;var k=0;im.forEach(function(x,j){if(x.classList.contains("on"))k=j});im[k].classList.remove("on");var n=im[(k+1)%im.length];n.loading="eager";n.classList.add("on")},d)})}setInterval(tick,3200)})();</script>
 </body>
 </html>
