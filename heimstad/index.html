@@ -880,6 +880,15 @@ section#fasadas.ovl{background:#f3f2ee!important}
 .ovl .ovl-footer :is(h1,h2,h3,h4,h5,p,strong,span,small,div,li,b,em,.footer__lede):not(a):not(.btn){color:#f4efe2!important}
 .ovl .ovl-footer .footer__lede,.ovl .ovl-footer .footer__lede *{color:#f4efe2!important}
 #prosjekt .ovl-footer p,#prosjekt .ovl-footer .muted,#prosjekt .ovl-footer .footer__lede{color:#f4efe2!important}
+.pdp .item__opts summary{display:none!important}
+.pdp .fseg,.pdp .mini--fin>span{display:none!important}
+.pdp .mini--fin{display:none!important}
+.pdp .finlist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+.pdp .finlist__l{grid-column:1/-1;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6b6b63;margin:0}
+.pdp .finlist__c{cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;min-height:84px;padding:12px;border:2px solid #dcd9d0;border-radius:6px;background:#fff;font:600 15px/1.25 inherit;color:#1e2d29;transition:border-color .15s,background .15s}
+.pdp .finlist__c:hover{border-color:#9aa59f}
+.pdp .finlist__c[aria-pressed="true"]{border-color:#d9a441;background:#faf3e3}
+@media(max-width:600px){.pdp .finlist{grid-template-columns:1fr}.pdp .finlist__c{min-height:56px}}
 </style>
 </head>
 <body>
@@ -1715,7 +1724,8 @@ function renderCatalog(){
     else{li.appendChild(row)}
     li.appendChild(foot);return li};
   const closePdp=()=>{const P=$("pdp");if(P)P.hidden=true;document.body.classList.remove("pdp-open")};
-  const openPdp=i=>{const P=$("pdp"),Bx=$("pdp-b");if(!P)return;Bx.innerHTML="";const ul=el("ul","catalog pdp__list");const li=buildItem(i);const dsc=el("p","pdp__desc",i[4][lang]);const tt=li.querySelector(".item__t");if(tt&&KEYSP[i[0]])tt.appendChild(dsc);ul.appendChild(li);Bx.appendChild(ul);const bt=li.querySelector(".item__foot .btn");if(bt)bt.addEventListener("click",()=>setTimeout(closePdp,350));P.hidden=false;document.body.classList.add("pdp-open");P.scrollTop=0;const x=P.querySelector(".pdp__x");if(x)x.focus()};
+  const openPdp=i=>{const P=$("pdp"),Bx=$("pdp-b");if(!P)return;Bx.innerHTML="";const ul=el("ul","catalog pdp__list");const li=buildItem(i);const dsc=el("p","pdp__desc",i[4][lang]);const tt=li.querySelector(".item__t");if(tt&&KEYSP[i[0]])tt.appendChild(dsc);ul.appendChild(li);Bx.appendChild(ul);const fsel=li.querySelector(".mini--fin select");if(fsel){const dtl=li.querySelector(".item__opts");if(dtl)dtl.open=true;const chips=[...li.querySelectorAll(".finlist__c")];const lab=li.querySelector(".finlist__l");const mark=()=>chips.forEach((c,j)=>{c.setAttribute("aria-pressed",String(j===fsel.selectedIndex))});chips.forEach((c,j)=>{c.setAttribute("role","button");c.tabIndex=0;const go=()=>{fsel.selectedIndex=j;fsel.dispatchEvent(new Event("change"));mark()};c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});mark();fsel.addEventListener("change",mark)}
+    const bt=li.querySelector(".item__foot .btn");if(bt)bt.addEventListener("click",()=>setTimeout(closePdp,350));P.hidden=false;document.body.classList.add("pdp-open");P.scrollTop=0;const x=P.querySelector(".pdp__x");if(x)x.focus()};
   if(!$("pdp")._b){const P=$("pdp");P._b=1;P.querySelector(".pdp__x").addEventListener("click",closePdp);P.addEventListener("click",e=>{if(e.target===P)closePdp()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!P.hidden){e.stopPropagation();closePdp()}},true)}
   list.forEach(i=>{const li=el("li","item item--face");li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-label",i[3][lang]);
     const ims=(Array.isArray(i[6])?i[6]:(i[6]?[i[6]]:[])).filter(Boolean);const im0=ims[0];const ph=el("div","face__img");if(im0){ims.forEach((u,k)=>{const im=el("img");im.src=ylImg(u);im.alt="";im.loading="lazy";if(/brezinys/.test(u))im.classList.add("dr");if(k===0)im.classList.add("on");ph.appendChild(im)});if(/brezinys/.test(im0))ph.classList.add("is-draw");if(ims.length>1){ph.classList.add("is-cyc");ph.dataset.ph=String(Math.floor(Math.random()*1500))}}else ph.appendChild(el("span",null,i[0]));
