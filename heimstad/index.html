@@ -945,6 +945,7 @@ main > section.ovl.open{padding-bottom:0!important}
 @media (max-width:1100px){#moduler .mods{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (max-width:820px){#moduler .mods{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:520px){#moduler .mods{grid-template-columns:1fr!important}}
+header.nav .nav__links:not(.shopnav) .nav__item:not(.nav__item--page):not(.nav__item--shop) .nav__link.is-on{box-shadow:inset 0 -2px 0 #d9a441}
 </style>
 </head>
 <body>
@@ -1951,5 +1952,11 @@ var k=0;setInterval(function(){var n=(k+1)%els.length;els[n].classList.remove("o
 <script>(function(){var P=["hus-trekledning","eks-tre","hus-sort-kube","eks-rod","eks-svart","hus-sort-balkong","eks-lofoten","eks-hvit"],n=0,box=document.querySelector("#fasadas .shopban");if(!box)return;var a=box.querySelector(".shopban__bg"),b=a.cloneNode(!0);b.classList.add("b2");box.insertBefore(b,a.nextSibling);function set(el,k){el.style.backgroundImage="url(img/"+P[k]+".webp)"}set(a,0);set(b,1);var top=a,bot=b;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;setInterval(function(){var ov=document.getElementById("fasadas");if(!ov||!ov.classList.contains("open"))return;n=(n+1)%P.length;set(bot,n);bot.style.opacity=1;top.style.opacity=0;var t=top;top=bot;bot=t;bot.style.opacity=0},4000)})();</script>
 <script>(function(){function close(){var z=document.querySelector(".zoomov");if(z)z.remove()}document.addEventListener("click",function(e){var im=e.target.closest&&e.target.closest("#fasadas .fasb__p img,.pdp .gal__tr img.is-draw");if(!im)return;var z=document.createElement("div");z.className="zoomov";var c=document.createElement("img");c.src=im.currentSrc||im.src;c.alt=im.alt||"";z.appendChild(c);z.addEventListener("click",close);document.body.appendChild(z)});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()},true)})();</script>
 <script>(function(){function top(){var o=document.querySelectorAll(".ovl");[0,60,200].forEach(function(d){setTimeout(function(){o.forEach(function(x){x.scrollTop=0});window.scrollTo(0,0)},d)})}document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".shopside button,.fasb__cats a,#fasadas .fasb__tabs button");if(t)top()})})();Object.assign(T.no,{cart_go:"Send bestilling",cart_note:"",ord_subj:"Bestilling fra ylheim-nettsiden",ord_intro:"Hei! Jeg ønsker å bestille:",ord_end:"Navn:\nTelefon:\nLeveringsadresse:"});Object.assign(T.lt,{cart_go:"Pateikti užsakymą",cart_note:"",ord_subj:"Užsakymas iš Ylheim svetainės",ord_intro:"Sveiki! Noriu užsakyti:",ord_end:"Vardas:\nTelefonas:\nPristatymo adresas:"});Object.assign(T.lt,{added:"Pridėta į krepšelį"});Object.assign(T.no,{added:"Lagt i handlekurven"});try{render()}catch(e){}document.querySelectorAll("a[href^='kaip-statyti.html']").forEach(function(a){a.addEventListener("click",function(){a.setAttribute("href","kaip-statyti.html?lang="+(typeof lang==="string"?lang:"lt"))})});</script>
+<script>
+(function(){var ids=["dugnad","hus","bygg","teknikk","moduler"],L={};ids.forEach(function(i){L[i]=document.querySelector('header.nav .nav__links a[href="#'+i+'"]')});
+function spy(){var cur=null;ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.getBoundingClientRect().top<=140&&e.getBoundingClientRect().bottom>140&&!e.classList.contains("ovl"))cur=i});
+var mo=document.getElementById("moduler");if(mo&&mo.classList.contains("open"))cur="moduler";ids.forEach(function(i){if(L[i])L[i].classList.toggle("is-on",i===cur)})}
+window.addEventListener("scroll",spy,{passive:true});window.addEventListener("resize",spy);document.addEventListener("click",function(){setTimeout(spy,300)});spy()})();
+</script>
 </body>
 </html>
