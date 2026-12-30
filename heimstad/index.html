@@ -678,6 +678,24 @@ footer.closing .ft-page a[href="langai.html"]{border:2px solid #d9a441;color:#d9
 .cartbar{position:sticky;bottom:0;z-index:6;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px);background:#1e2d29;color:#f4efd8}
 .cartbar[hidden]{display:none}
 .mods .kit .btn{margin-top:12px}
+main > .hero.hero--product{overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hero-bg i{position:absolute;inset:-3%;background-size:cover;background-position:center 40%;opacity:0;transform:scale(1);transition:opacity 2.4s ease-in-out}
+.hero-bg i.on{opacity:1;animation:hkb 14s ease-out forwards}
+@keyframes hkb{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(-1.2%,-.8%,0)}}
+.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,24,22,.8) 0%,rgba(18,24,22,.3) 50%,rgba(18,24,22,.05) 100%),linear-gradient(90deg,rgba(18,24,22,.62) 0%,rgba(18,24,22,.25) 50%,rgba(18,24,22,0) 80%)}
+.hero--product h1,.hero--product .hero__lead{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+@media(prefers-reduced-motion:reduce){.hero-bg i.on{animation:none}.hero-bg i{transition:none}}
+
+
+body:has(.ovl.open) header.nav{z-index:400}
+@media(min-width:900px){main > section.ovl.open{inset:96px 0 0 0!important;padding-block:40px 110px!important}.ovl .pv-close,main > section.ovl .pv-close{top:108px!important}}
+@media(max-width:899px){main > section.ovl.open{inset:68px 0 0 0!important;padding-block:24px 100px!important}.ovl .pv-close,main > section.ovl .pv-close{top:76px!important;right:12px!important}}
+.cartbar{position:fixed!important;left:0;right:0;bottom:0;z-index:450}
+.catb{background:transparent;border:1px solid var(--ink);border-radius:2px;padding:10px 16px;font-weight:600}
+.catb[aria-pressed="true"]{background:#d9a441;color:#1a1f1d;border-color:#d9a441}
+.catb small{opacity:.7}
+
 @media(min-width:900px){header.nav{height:96px}header.nav .nav__bar{height:96px;align-items:center}}
 @media(max-width:899px){header.nav{height:68px}header.nav .nav__bar{height:68px}}
 @media(min-width:1121px){header.nav .nav__logo svg{height:52px;width:auto}}
@@ -1589,5 +1607,27 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 </script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-cat]");if(a){try{cat=a.getAttribute("data-cat");renderCatalog()}catch(x){}setTimeout(function(){var m=document.getElementById("materialer");if(m)m.scrollIntoView({block:"start"})},250);}},true);</script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-goto]");if(a){setTimeout(function(){var m=document.getElementById(a.getAttribute("data-goto"));if(m)m.scrollIntoView({block:"start"})},250)}},true);</script>
+<script>document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#cart-open")){var o=document.querySelector(".ovl.open .pv-close");if(o)o.click()}},true);</script>
+<script>(function(){var skip=false;
+function openOvl(){return document.querySelector(".ovl.open")}
+// push a history entry whenever an overlay is opened by a hash link
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;var id=a.getAttribute("href").slice(1);var sec=document.getElementById(id);if(sec&&sec.classList.contains("ovl")){setTimeout(function(){if(sec.classList.contains("open")&&!(history.state&&history.state.ovl)){history.pushState({ovl:id},"","#"+id)}},0)}},true);
+// UI close buttons go back in history so Back stays in sync
+document.addEventListener("click",function(e){if(skip)return;var b=e.target.closest&&e.target.closest(".ovl .pv-close, .ovl .ovl-back");if(b&&history.state&&history.state.ovl){e.preventDefault();e.stopImmediatePropagation();history.back()}},true);
+// browser Back closes the overlay
+window.addEventListener("popstate",function(){var o=openOvl();if(o&&!(history.state&&history.state.ovl)){skip=true;var c=o.querySelector(".pv-close");if(c)c.click();skip=false}});
+// logo = back to start
+document.addEventListener("click",function(e){var l=e.target.closest&&e.target.closest(".nav__logo");if(!l)return;var o=openOvl();if(o){e.preventDefault();e.stopPropagation();if(history.state&&history.state.ovl){history.back()}else{skip=true;var c=o.querySelector(".pv-close");if(c)c.click();skip=false}}window.scrollTo(0,0)},true);
+})();</script>
+<script>(function(){
+var h=document.querySelector("main > .hero.hero--product");if(!h)return;
+var srcs=["img/hero-svart.webp","img/eks-lofoten.webp","img/hus-sort-balkong.webp"];
+var box=document.createElement("div");box.className="hero-bg";box.setAttribute("aria-hidden","true");
+var els=srcs.map(function(u){var i=document.createElement("i");i.style.backgroundImage="url("+u+")";box.appendChild(i);return i});
+h.insertBefore(box,h.firstChild);els[0].classList.add("on");
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+srcs.slice(1).forEach(function(u){var i=new Image();i.src=u});
+var k=0;setInterval(function(){var n=(k+1)%els.length;els[n].classList.remove("on");void els[n].offsetWidth;els[n].classList.add("on");els[k].style.zIndex=0;els[n].style.zIndex=1;setTimeout(function(){},0);var o=els[k];setTimeout(function(){o.classList.remove("on")},2500);k=n},7000);
+})();</script>
 </body>
 </html>
