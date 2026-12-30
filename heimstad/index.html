@@ -1879,8 +1879,8 @@ render();
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script>(function(){var ids=["personvern","prosjekt","moduler","fasadas"],cur=null;function close(){if(!cur)return;cur.classList.remove("open");document.documentElement.style.overflow="";if(ids.indexOf(location.hash.slice(1))>-1)history.replaceState(null,"",location.pathname+location.search);cur=null}function open(sec){close();cur=sec;sec.classList.add("open");document.documentElement.style.overflow="hidden";sec.scrollTop=0}
-ids.forEach(function(id){var sec=document.getElementById(id);if(!sec)return;var c=sec.querySelector(".pv-close");if(c)c.addEventListener("click",close);sec.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-req]"))close()},true);if(location.hash==="#"+id)open(sec)});
+<script>(function(){var ids=["personvern","prosjekt","moduler","fasadas"],cur=null;function close(np){if(!cur)return;cur.classList.remove("open");document.documentElement.style.overflow="";if(np!==true&&ids.indexOf(location.hash.slice(1))>-1)history.replaceState(null,"",location.pathname+location.search);cur=null}function open(sec,np){close(true);cur=sec;sec.classList.add("open");document.documentElement.style.overflow="hidden";sec.scrollTop=0}window.__ovlOpen=open;
+ids.forEach(function(id){var sec=document.getElementById(id);if(!sec)return;var c=sec.querySelector(".pv-close");if(c)c.addEventListener("click",function(){close()});sec.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-req]"))close()},true);if(location.hash==="#"+id)open(sec,true)});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(h&&h.charAt(0)==="#"&&ids.indexOf(h.slice(1))>-1){e.preventDefault();e.stopPropagation();open(document.getElementById(h.slice(1)))}else if(cur&&h&&h.charAt(0)==="#")close()},true);document.addEventListener("keydown",function(e){if(e.key==="Escape")close()})})();document.querySelectorAll(".ovl-back").forEach(function(b){b.addEventListener("click",function(){var c=b.closest(".ovl").querySelector(".pv-close");if(c)c.click()})});
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";if(/^[a-z-]+\.html(\?|$)/.test(h)){a.setAttribute("href",h.split("?")[0]+"?lang="+lang)}},true);
 </script>
@@ -1890,11 +1890,11 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 <script>(function(){var skip=false;
 function openOvl(){return document.querySelector(".ovl.open")}
 // push a history entry whenever an overlay is opened by a hash link
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;var id=a.getAttribute("href").slice(1);var sec=document.getElementById(id);if(sec&&sec.classList.contains("ovl")){setTimeout(function(){if(sec.classList.contains("open")&&!(history.state&&history.state.ovl)){history.pushState({ovl:id},"","#"+id)}},0)}},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;var id=a.getAttribute("href").slice(1);var sec=document.getElementById(id);if(sec&&sec.classList.contains("ovl")){setTimeout(function(){if(sec.classList.contains("open")&&!(history.state&&history.state.ovl===id)){history.pushState({ovl:id},"","#"+id)}},0)}},true);
 // UI close buttons go back in history so Back stays in sync
 document.addEventListener("click",function(e){if(skip)return;var b=e.target.closest&&e.target.closest(".ovl .pv-close, .ovl .ovl-back");if(b&&history.state&&history.state.ovl){e.preventDefault();e.stopImmediatePropagation();history.back()}},true);
 // browser Back closes the overlay
-window.addEventListener("popstate",function(){var o=openOvl();if(o&&!(history.state&&history.state.ovl)){skip=true;var c=o.querySelector(".pv-close");if(c)c.click();skip=false}});
+window.addEventListener("popstate",function(){var o=openOvl(),st=history.state&&history.state.ovl;if(st){var t=document.getElementById(st);if(t&&(!o||o!==t)&&window.__ovlOpen)window.__ovlOpen(t,true);return}if(o){skip=true;var c=o.querySelector(".pv-close");if(c)c.click();skip=false}});
 // logo = back to start
 document.addEventListener("click",function(e){var l=e.target.closest&&e.target.closest(".nav__logo");if(!l)return;var o=openOvl();if(o){e.preventDefault();e.stopPropagation();if(history.state&&history.state.ovl){history.back()}else{skip=true;var c=o.querySelector(".pv-close");if(c)c.click();skip=false}}window.scrollTo(0,0)},true);
 })();</script>
