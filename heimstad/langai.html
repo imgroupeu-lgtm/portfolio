@@ -621,6 +621,60 @@ main > section#bygg{padding-block:clamp(20px,3.5vh,44px)!important}
 @media(max-width:900px){.dg__txt,.dg__img{grid-column:1/-1}.dg4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.dg4{grid-template-columns:1fr}}
 header.nav .nav__link[aria-current="page"]{box-shadow:inset 0 -2px 0 #d9a441}
+body{min-height:100vh;display:flex;flex-direction:column}main{flex:1 0 auto}footer.closing{margin-top:auto}
+/* ---- suvienodinta su pagrindiniu puslapiu ---- */
+.footer .credits{ color: var(--muted); }
+.nav__logo svg{ height: 46px; width: auto; display: block; }
+.footer .nav__logo svg{ height: 40px; }
+header.nav, header.nav .nav__bar{ background: #1e2d29; color: #eef2ef; }
+header.nav{ border-bottom: 0; }
+header.nav .nav__menu{ color: var(--ink); }
+header.nav .nav__menu .nav__link{ color: var(--ink); }
+header.nav, header.nav .nav__bar{ background: #23302a; }
+@media (min-width:1024px) and (max-width:1279px){header.nav .nav__link{padding-inline:8px}header.nav .nav__links{gap:0}}
+@media (min-width:1024px) and (max-width:1149px){header.nav .nav__link{padding-inline:6px;font-size:14px}header.nav .nav__logo svg{width:150px;height:auto}}
+header.nav .nav__link[aria-current="page"]{color:#D9A441}
+main > :is(section,.section):not(.hero),footer.closing{height:auto!important;min-height:0!important;padding-block:clamp(56px,7vw,104px)!important;display:block!important}
+@media (max-width: 1023px){.nav:not(.is-open) .nav__actions > #lang{ display:inline-flex !important; align-items:center; white-space:nowrap; min-width:44px; min-height:44px; justify-content:center; }}
+main > :is(section,.section):not(.hero),footer.closing{padding-block:clamp(16px,1.7vw,24px)!important}
+.footer__contact{line-height:1.8}
+.footer__contact a{color:inherit}
+footer.closing{padding-block:28px 18px!important}
+footer.closing .closing__links{padding:0!important;margin:0!important}
+footer.closing .stack-4>*+*{margin-top:10px!important}
+footer.closing .footer__lede{font-size:18px;margin:0}
+footer.closing .footer__col ul{display:grid;gap:6px;margin:8px 0 0;padding:0}
+footer.closing .footer__col li{margin:0}
+footer.closing .footer__legal{margin-top:20px!important;padding-top:12px!important;gap:4px!important}
+footer.closing .footer__contact br{display:none}
+footer.closing .footer__contact>*{margin-right:14px}
+footer.closing .footer__contact{display:block;line-height:1.5;margin:0}
+footer.closing .footer__legal{flex-wrap:wrap;justify-content:space-between;gap:4px 24px!important;font-size:13px}
+footer.closing .closing__links .grid{row-gap:0}
+footer.closing>.wrap{display:block!important;min-height:0!important;gap:0!important}
+footer.closing .closing__links{display:block!important;min-height:0!important}
+footer.closing .footer__contact a{white-space:nowrap}
+@media(min-width:900px){.nav__item--page{margin-left:28px}.nav__item--page .nav__link{border:1px solid rgba(255,255,255,.5);padding:6px 14px;border-radius:2px}.nav__item--shop{margin-left:12px}.nav__item--shop .nav__link{background:#d9a441;color:#1f2b26!important;font-weight:700;border:1px solid #d9a441;padding:6px 16px;border-radius:2px}.nav__item--shop .nav__link:hover{background:#e6b955}}
+@media(max-width:899px){.nav__item--shop .nav__link,.nav__item--page .nav__link{display:inline-block;border:1px solid currentColor;padding:6px 14px}.nav__item--shop .nav__link{background:#d9a441;color:#1f2b26!important;border-color:#d9a441;font-weight:700}}
+footer.closing .ft-page a,footer.closing .ft-shop a{display:inline-block;padding:6px 14px;border-radius:2px;margin-top:4px}
+footer.closing .ft-page a{border:1px solid rgba(255,255,255,.5)}
+footer.closing .ft-shop a{background:#d9a441;color:#1f2b26!important;font-weight:700;border:1px solid #d9a441}
+footer.closing .ft-shop a:hover{background:#e6b955}
+@media(min-width:900px){.nav__item--page2{margin-left:8px!important}}
+@media(min-width:900px){.nav__item--page2 .nav__link{border:2px solid #d9a441!important;color:#d9a441!important;font-weight:700;padding:5px 14px!important}.nav__item--page2 .nav__link:hover{background:rgba(217,164,65,.15)}}
+@media(max-width:899px){.nav__item--page2 .nav__link{border:2px solid #d9a441!important;color:#d9a441!important;font-weight:700}}
+footer.closing .ft-page a[href="langai.html"]{border:2px solid #d9a441;color:#d9a441!important;font-weight:700;padding:5px 14px}
+@media(min-width:900px){header.nav{height:96px}header.nav .nav__bar{height:96px;align-items:center}}
+@media(max-width:899px){header.nav{height:68px}header.nav .nav__bar{height:68px}}
+@media(min-width:1121px){header.nav .nav__logo svg{height:52px;width:auto}}
+@media(min-width:1400px){header.nav .nav__logo svg{height:66px;width:auto}header.nav{--nav-h:88px}}
+@media(max-width:560px){header.nav .nav__logo svg{height:44px}}
+@media(max-width:560px){header.nav .nav__logo svg{height:38px}.nav__actions .btn{padding-inline:10px!important;font-size:12.5px;white-space:nowrap}.nav__actions{gap:6px!important}}
+@media(min-width:900px){header.nav .nav__links{flex-wrap:nowrap;min-width:0}header.nav .nav__link,header.nav .btn{white-space:nowrap}.nav__actions{flex:none}}
+@media(min-width:900px){header.nav .nav__link{font-size:13px}.nav__item--page{margin-left:10px!important}.nav__item--page .nav__link,.nav__item--page2 .nav__link{padding:5px 9px!important}.nav__item--shop{margin-left:6px!important}.nav__item--shop .nav__link{padding:6px 10px!important}.nav__actions .btn{padding-inline:12px!important;font-size:13px}.nav__actions{gap:6px!important}}
+@media(min-width:900px) and (max-width:1260px){.nav__item--page:not(.nav__item--page2){display:none}}
+@media(min-width:900px) and (max-width:1120px){.nav__logo svg{width:150px;height:auto}}
+.footer .nav__logo svg,.footer .nav__logo img,footer.closing .nav__logo svg,footer.closing .nav__logo img{height:64px!important;width:auto!important}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -656,9 +710,30 @@ header.nav .nav__link[aria-current="page"]{box-shadow:inset 0 -2px 0 #d9a441}
     </div>
   </section>
 </main>
+<footer class="footer closing footer--dark ground-inverse" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html?lang=lt" aria-label="Ylheim"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 84.00" width="258" height="84" aria-hidden="true" aria-label="Ylheim"><g transform="translate(0 0) scale(1.0) translate(-8 -8)"><g transform="rotate(0 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"></path><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"></rect></g><g transform="rotate(45 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"></path><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"></rect></g><g transform="rotate(90 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"></path><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"></rect></g><g transform="rotate(135 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"></path><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"></rect></g><g transform="rotate(180 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"></path><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"></rect></g><g transform="rotate(225 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"></path><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"></rect></g><g transform="rotate(270 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"></path><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"></rect></g><g transform="rotate(315 50 50)"><path d="M44.2 39V23.6L50 16.4L55.8 23.6V39Z" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="miter"></path><rect x="48.4" y="26" width="3.2" height="3.2" fill="#D9A441"></rect></g><circle cx="50" cy="50" r="7.2" fill="none" stroke="#D9A441" stroke-width="2.6"></circle></g><path d="M110.89 45.46V36.92L102.81 24.46H107.4L112.94 33.34H113.09L118.57 24.46H122.92L114.87 36.92V45.46ZM132.43 45.46V24.46H136.41V42H146.94V45.46ZM156.75 45.46V24.46H160.73V33H170.53V24.46H174.51V45.46H170.53V36.43H160.73V45.46ZM186.03 45.46V24.46H202.41V27.86H190.01V33.03H201.07V36.43H190.01V42.06H202.6V45.46ZM213.48 45.46V24.46H217.46V45.46ZM228.99 45.46V24.46H235.27L238.57 36.15Q238.76 36.77 238.94 37.53Q239.12 38.3 239.29 39Q239.46 39.7 239.55 40.23H239.8Q239.86 39.77 239.98 39.09Q240.1 38.42 240.27 37.64Q240.44 36.86 240.65 36.12L243.96 24.46H250.17V45.46H246.19V34.84Q246.19 33.43 246.22 32.02Q246.26 30.61 246.3 29.6Q246.35 28.59 246.35 28.41H246.1Q246.04 28.68 245.8 29.6Q245.55 30.52 245.28 31.59Q245 32.66 244.79 33.43L241.33 45.46H237.65L234.19 33.46Q234.01 32.82 233.78 31.91Q233.55 31.01 233.32 30.06Q233.09 29.11 232.91 28.41H232.66Q232.69 29.24 232.72 30.38Q232.76 31.53 232.79 32.71Q232.82 33.89 232.82 34.84V45.46Z" fill="#F1F0EC"></path><path d="M102.7 58.9V53.2H106.35V54.02H103.63V55.6H106.1V56.42H103.63V58.08H106.35V58.9ZM111.28 58.9V53.2H112.2V58.08H114.52V58.9ZM119.2 58.9V53.2H122.85V54.02H120.12V55.6H122.59V56.42H120.12V58.08H122.85V58.9ZM132.13 54.54H132.09L131.64 55.46L130.39 57.74L129.14 55.46L128.69 54.54H128.65V58.9H127.77V53.2H128.86L130.39 56.1H130.44L131.97 53.2H133.01V58.9H132.13ZM138.15 58.9V53.2H141.8V54.02H139.07V55.6H141.54V56.42H139.07V58.08H141.8V58.9ZM148.26 55.75 147.63 54.54H147.6V58.9H146.72V53.2H147.75L149.61 56.35L150.24 57.56H150.26V53.2H151.15V58.9H150.12ZM158.4 54.02V58.9H157.47V54.02H155.78V53.2H160.1V54.02ZM168.23 56.42H165.65V58.9H164.72V53.2H165.65V55.6H168.23V53.2H169.15V58.9H168.23ZM175.16 53.2V56.71Q175.16 57.44 175.44 57.81Q175.71 58.17 176.38 58.17Q177.05 58.17 177.33 57.81Q177.61 57.44 177.61 56.71V53.2H178.52V56.56Q178.52 57.19 178.4 57.65Q178.29 58.11 178.03 58.41Q177.78 58.7 177.38 58.85Q176.97 59 176.38 59Q175.8 59 175.39 58.85Q174.99 58.7 174.73 58.41Q174.48 58.11 174.37 57.65Q174.25 57.19 174.25 56.56V53.2ZM185.32 59Q184.61 59 184.1 58.74Q183.6 58.48 183.24 58.03L183.88 57.44Q184.18 57.81 184.54 57.99Q184.91 58.18 185.37 58.18Q185.92 58.18 186.2 57.94Q186.48 57.69 186.48 57.27Q186.48 56.94 186.28 56.74Q186.08 56.55 185.59 56.45L185.08 56.36Q184.25 56.21 183.83 55.81Q183.41 55.42 183.41 54.74Q183.41 54.36 183.56 54.05Q183.7 53.75 183.96 53.54Q184.21 53.33 184.58 53.22Q184.95 53.1 185.41 53.1Q186.05 53.1 186.53 53.33Q187 53.55 187.33 53.98L186.69 54.55Q186.47 54.26 186.15 54.09Q185.83 53.92 185.36 53.92Q184.87 53.92 184.6 54.11Q184.33 54.31 184.33 54.69Q184.33 55.05 184.55 55.22Q184.77 55.4 185.23 55.49L185.74 55.59Q186.6 55.76 186.99 56.15Q187.39 56.54 187.39 57.23Q187.39 57.63 187.25 57.95Q187.11 58.28 186.85 58.51Q186.58 58.74 186.2 58.87Q185.81 59 185.32 59ZM198.64 57.07Q198.3 57.07 198.14 56.91Q197.99 56.75 197.99 56.52V56.32Q197.99 56.08 198.14 55.92Q198.3 55.76 198.64 55.76Q198.98 55.76 199.14 55.92Q199.29 56.08 199.29 56.32V56.52Q199.29 56.75 199.14 56.91Q198.98 57.07 198.64 57.07ZM211.72 55.75 211.09 54.54H211.07V58.9H210.19V53.2H211.21L213.08 56.35L213.71 57.56H213.73V53.2H214.61V58.9H213.58ZM221.95 59Q221.4 59 220.94 58.81Q220.49 58.61 220.17 58.24Q219.85 57.87 219.67 57.32Q219.49 56.77 219.49 56.05Q219.49 55.33 219.67 54.78Q219.85 54.23 220.17 53.86Q220.49 53.49 220.94 53.29Q221.4 53.1 221.95 53.1Q222.51 53.1 222.96 53.29Q223.41 53.49 223.74 53.86Q224.06 54.23 224.23 54.78Q224.41 55.33 224.41 56.05Q224.41 56.77 224.23 57.32Q224.06 57.87 223.74 58.24Q223.41 58.61 222.96 58.81Q222.51 59 221.95 59ZM221.95 58.17Q222.28 58.17 222.55 58.06Q222.83 57.94 223.02 57.73Q223.21 57.51 223.32 57.2Q223.42 56.89 223.42 56.5V55.6Q223.42 55.21 223.32 54.9Q223.21 54.59 223.02 54.37Q222.83 54.16 222.55 54.04Q222.28 53.93 221.95 53.93Q221.62 53.93 221.35 54.04Q221.08 54.16 220.89 54.37Q220.69 54.59 220.59 54.9Q220.48 55.21 220.48 55.6V56.5Q220.48 56.89 220.59 57.2Q220.69 57.51 220.89 57.73Q221.08 57.94 221.35 58.06Q221.62 58.17 221.95 58.17ZM230.22 58.9H229.29V53.2H231.75Q232.52 53.2 232.96 53.66Q233.4 54.12 233.4 54.91Q233.4 55.53 233.12 55.93Q232.84 56.34 232.29 56.5L233.52 58.9H232.49L231.35 56.6H230.22ZM231.68 55.82Q232.04 55.82 232.23 55.64Q232.43 55.45 232.43 55.11V54.72Q232.43 54.38 232.23 54.19Q232.04 54.01 231.68 54.01H230.22V55.82ZM242.04 58.03H242.01Q241.92 58.45 241.52 58.72Q241.12 59 240.47 59Q239.96 59 239.53 58.81Q239.1 58.61 238.78 58.24Q238.47 57.87 238.29 57.32Q238.12 56.77 238.12 56.05Q238.12 55.34 238.3 54.79Q238.48 54.24 238.8 53.86Q239.13 53.49 239.59 53.29Q240.05 53.1 240.61 53.1Q241.38 53.1 241.91 53.44Q242.44 53.78 242.73 54.38L241.98 54.83Q241.82 54.42 241.48 54.18Q241.13 53.93 240.61 53.93Q239.93 53.93 239.52 54.36Q239.11 54.79 239.11 55.58V56.52Q239.11 57.31 239.52 57.74Q239.93 58.17 240.61 58.17Q240.88 58.17 241.12 58.1Q241.37 58.03 241.55 57.9Q241.74 57.76 241.85 57.56Q241.96 57.36 241.96 57.1V56.65H240.78V55.86H242.85V58.9H242.04ZM247.86 58.9V53.2H251.51V54.02H248.78V55.6H251.26V56.42H248.78V58.08H251.51V58.9Z" fill="#A9B7B1"></path></svg>
+</a>
+          <p class="footer__lede">Pastatų rinkiniai su akmens vata. Norvegija.</p>
+          <p class="t-small footer__contact"><strong>Nordic Wool SIP AS</strong><br><a href="mailto:nordicwoolsip@pm.me">nordicwoolsip@pm.me</a><br><a href="tel:+4748428872">+47 484 28 872</a></p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Namai ir pastatai</h3><ul><li><a href="index.html?lang=lt#hus">Namai</a></li><li><a href="index.html?lang=lt#bygg">Mažesni pastatai</a></li><li><a href="index.html?lang=lt#teknikk">Technologija</a></li><li class="lt-only"><a href="kaip-statyti.html?lang=lt">Kaip statyti</a></li><li><a href="index.html?lang=lt#prosjekt">Parduotuvė</a></li><li class="lt-only"><a href="langai.html?lang=lt">Langai</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Pagalba</h3><ul><li><a href="index.html?lang=lt#kontakt">Kontaktai</a></li><li><a href="index.html?lang=lt#personvern">Privatumas</a></li></ul></div>
+      </div>
+      </div>
+      <div class="footer__legal">
+        <span>© 2026 <span>Ylheim yra Nordic Wool SIP AS prekės ženklas</span></span>
+        <span class="credits">Nuotraukos: Ylheim, Pexels ir Piotr Musiol (Unsplash), nemokama licencija. Brėžiniai: Ylheim.</span>
+      </div>
+    </div>
+  
+</footer>
 <script>(function(){var L="no";try{var q=new URLSearchParams(location.search).get("lang");if(q==="no"||q==="lt")L=q}catch(e){}
-var M={"← Atgal į pradžią": "← Tilbake til forsiden", "Gauti pasiūlymą": "Be om tilbud", "Langai": "Vinduer", "Langus galite pirkti ir atskirai, be namo. Siūlome tris rūšis: plastikinius, medinius su aliuminio apdaila iš lauko ir pilnai aliuminius.": "Du kan kjøpe vinduer også uten hus. Vi tilbyr tre typer: plastvinduer, trevinduer med aluminiumsbekledning utvendig og helaluminiumsvinduer.", "Trys langų rūšys": "Tre typer vinduer", "Ruošiama. Čia bus plastikinių, medinių langų su aliuminio apdaila ir aliuminių langų palyginimas.": "Under utarbeidelse. Her kommer en sammenligning av plastvinduer, trevinduer med aluminiumsbekledning og aluminiumsvinduer.", "Užklausa": "Forespørsel", "Ruošiama. Langų užklausos forma bus pridėta kartu su palyginimu.": "Under utarbeidelse. Forespørselsskjema for vinduer legges til sammen med sammenligningen."};var TT="Ylheim: Vinduer";
+var M={"Pastatų rinkiniai su akmens vata. Norvegija.": "Byggesett med steinull. Norge.", "Namai ir pastatai": "Hus og bygg", "Namai": "Bolig", "Mažesni pastatai": "Mindre bygg", "Technologija": "Teknikk", "Kaip statyti": "Slik bygger du", "Parduotuvė": "Nettbutikk", "Langai": "Vinduer", "Pagalba": "Hjelp", "Kontaktai": "Kontakt", "Privatumas": "Personvern", "Ylheim yra Nordic Wool SIP AS prekės ženklas": "Ylheim er et varemerke for Nordic Wool SIP AS", "Nuotraukos: Ylheim, Pexels ir Piotr Musiol (Unsplash), nemokama licencija. Brėžiniai: Ylheim.": "Foto: Ylheim, Pexels og Piotr Musiol (Unsplash), fri lisens. Tegninger: Ylheim.", "← Atgal į pradžią": "← Tilbake til forsiden", "Gauti pasiūlymą": "Be om tilbud", "Langai": "Vinduer", "Langus galite pirkti ir atskirai, be namo. Siūlome tris rūšis: plastikinius, medinius su aliuminio apdaila iš lauko ir pilnai aliuminius.": "Du kan kjøpe vinduer også uten hus. Vi tilbyr tre typer: plastvinduer, trevinduer med aluminiumsbekledning utvendig og helaluminiumsvinduer.", "Trys langų rūšys": "Tre typer vinduer", "Ruošiama. Čia bus plastikinių, medinių langų su aliuminio apdaila ir aliuminių langų palyginimas.": "Under utarbeidelse. Her kommer en sammenligning av plastvinduer, trevinduer med aluminiumsbekledning og aluminiumsvinduer.", "Užklausa": "Forespørsel", "Ruošiama. Langų užklausos forma bus pridėta kartu su palyginimu.": "Under utarbeidelse. Forespørselsskjema for vinduer legges til sammen med sammenligningen."};var TT="Ylheim: Vinduer";
 document.querySelectorAll("a[href^='index.html']").forEach(function(a){var h=a.getAttribute("href"),p=h.split("#");a.setAttribute("href",p[0]+"?lang="+L+(p[1]?"#"+p[1]:""))});
-if(L==="no"){document.documentElement.lang="nb";document.title=TT;document.querySelectorAll("a,h1,h2,p,span").forEach(function(e){if(e.children.length)return;var t=e.textContent.trim();if(M[t])e.textContent=M[t]})}})();</script>
+if(L==="no"){document.documentElement.lang="nb";document.title=TT;document.querySelectorAll("a,h1,h2,h3,p,span").forEach(function(e){if(e.children.length)return;var t=e.textContent.trim();if(M[t])e.textContent=M[t]})}})();</script>
 </body>
 </html>
