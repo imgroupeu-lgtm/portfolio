@@ -836,7 +836,7 @@ section#prosjekt.ovl{background:#f3f2ee!important}
 #prosjekt .catalog .item--face .face__img{aspect-ratio:4/3;background:#f3f2ee;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px 6px 0 0}
 #prosjekt .catalog .item--face .face__img img{width:100%;height:100%;object-fit:cover}
 #prosjekt .catalog .item--face .face__img.is-draw{background:#fff}
-#prosjekt .catalog .item--face .face__img.is-draw img{object-fit:contain;padding:10px}
+#prosjekt .catalog .item--face .face__img.is-draw img{object-fit:contain;padding:4px}
 #prosjekt .catalog .item--face .face__img span{font:600 22px/1 monospace;color:#8a8a82}
 #prosjekt .catalog .item--face>.item__code,#prosjekt .catalog .item--face>.face__n{padding:0 14px!important;margin:0!important}
 #prosjekt .catalog .item--face .face__n{font-size:16px;line-height:1.3;color:#1a1f1d}
@@ -862,7 +862,7 @@ body.pdp-open{overflow:hidden}
 #prosjekt .catalog .item--face .face__img{position:relative}
 #prosjekt .catalog .item--face .face__img.is-cyc img{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
 #prosjekt .catalog .item--face .face__img.is-cyc img.on{opacity:1}
-#prosjekt .catalog .item--face .face__img.is-cyc img.dr{object-fit:contain;padding:10px;background:#fff}
+#prosjekt .catalog .item--face .face__img.is-cyc img.dr{object-fit:contain;padding:4px;background:#fff}
 #fasadas .fasb{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
 #fasadas .fasb__tabs{display:block;grid-column:1;grid-row:1/span 20;position:sticky;top:12px;margin:18px 0 0;background:#fff;border:1px solid #dcd9d0;border-radius:6px;padding:10px 0}
 #fasadas .fasb__tabs button{display:block;width:100%;text-align:left;padding:12px 18px;background:none;border:0;border-left:3px solid transparent;border-radius:0;font:500 15px/1.3 inherit;color:#1e2d29;cursor:pointer}
@@ -1709,6 +1709,7 @@ $("cart-go").addEventListener("click",()=>{closeCart();if(goK())$("f-name").focu
 document.querySelectorAll("[data-req]").forEach(b=>b.addEventListener("click",()=>{addCart({kind:"req",code:b.dataset.req,qty:1});goK()}));
 
 /* catalog */
+function cardImg(u){return ylImg(u).replace(/(f0\d)-brezinys\.png/,"$1-kortele.png")}
 function ylImg(u){return lang==="lt"?u:u.replace(/img\/sugiwood\/(f0\d)-brezinys\.png/,"img/ylheim/pr-$1-"+lang+".svg")}
 let cat="";
 function renderCatalog(){
@@ -1743,7 +1744,7 @@ function renderCatalog(){
     const pr=PRICE[i[0]];const pe=el("div","item__price",typeof pr==="number"?fmtNok(pr)+" / "+i[2][lang]:s().price_req);
     const b=el("button","btn btn--primary btn--sm",s().add);b.type="button";b.setAttribute("aria-label",s().add+": "+i[3][lang]);b.addEventListener("click",()=>addCart({kind:"mat",code:i[0],qty:Number(q.value)||1,spec:specVal()}));
     const row=el("div","item__row");if(fin){const L2=mk(s().fin_l,fin,"mini--fin");L2.appendChild(fin._seg);row.append(L2)}row.append(mk(fin?s().col_l:s().spec,sp,"mini--spec"));if(LENS[i[0]]){ln=el("select");LENS[i[0]].forEach(o=>{const op=el("option",null,o[lang]);op.value=o[lang];ln.appendChild(op)});row.append(mk(lang==="lt"?"Ilgis":"Lengde",ln,"mini--len"))}row.append(mk(s().qty+", "+i[2][lang],q,"mini--qty"));
-    if(i[6]){const L=Array.isArray(i[6])?i[6]:[i[6]];const g=el("div","gal"),tr=el("div","gal__tr");L.forEach((u,k)=>{const im=el("img","item__img"+(k===0&&/brezinys/.test(u)?" is-draw":""));im.src=ylImg(u);im.alt=i[3][lang]+" "+(k+1)+"/"+L.length;im.loading="lazy";im.width=360;im.height=240;tr.appendChild(im)});g.appendChild(tr);
+    if(i[6]){const L=Array.isArray(i[6])?i[6]:[i[6]];const g=el("div","gal"),tr=el("div","gal__tr");L.forEach((u,k)=>{const im=el("img","item__img"+(k===0&&/brezinys/.test(u)?" is-draw":""));im.src=cardImg(u);im.alt=i[3][lang]+" "+(k+1)+"/"+L.length;im.loading="lazy";im.width=360;im.height=240;tr.appendChild(im)});g.appendChild(tr);
       if(L.length>1){const go=d=>tr.scrollBy({left:d*tr.clientWidth,behavior:"smooth"});const pv=el("button","gal__b gal__b--p","‹"),nx=el("button","gal__b gal__b--n","›");pv.type=nx.type="button";pv.setAttribute("aria-label","<");nx.setAttribute("aria-label",">");pv.onclick=()=>go(-1);nx.onclick=()=>go(1);const dots=el("div","gal__d");L.forEach(()=>dots.appendChild(el("span")));const upd=()=>{const k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));[...dots.children].forEach((d,j)=>d.classList.toggle("on",j===k))};tr.addEventListener("scroll",upd);upd();g.append(pv,nx,dots)}
       li.appendChild(g)}
     const qm=row.querySelector(".mini--qty");const foot=el("div","item__foot");foot.append(qm,b);
@@ -1756,7 +1757,7 @@ function renderCatalog(){
     const bt=li.querySelector(".item__foot .btn");if(bt)bt.addEventListener("click",()=>setTimeout(closePdp,350));P.hidden=false;document.body.classList.add("pdp-open");P.scrollTop=0;const x=P.querySelector(".pdp__x");if(x)x.focus()};
   if(!$("pdp")._b){const P=$("pdp");P._b=1;P.querySelector(".pdp__x").addEventListener("click",closePdp);P.addEventListener("click",e=>{if(e.target===P)closePdp()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!P.hidden){e.stopPropagation();closePdp()}},true)}
   list.forEach(i=>{const li=el("li","item item--face");li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-label",i[3][lang]);
-    const ims=(Array.isArray(i[6])?i[6]:(i[6]?[i[6]]:[])).filter(Boolean);const im0=ims[0];const ph=el("div","face__img");if(im0){ims.forEach((u,k)=>{const im=el("img");im.src=ylImg(u);im.alt="";im.loading="lazy";if(/brezinys/.test(u))im.classList.add("dr");if(k===0)im.classList.add("on");ph.appendChild(im)});if(/brezinys/.test(im0))ph.classList.add("is-draw");if(ims.length>1){ph.classList.add("is-cyc");ph.dataset.ph=String(Math.floor(Math.random()*1500))}}else ph.appendChild(el("span",null,i[0]));
+    const ims=(Array.isArray(i[6])?i[6]:(i[6]?[i[6]]:[])).filter(Boolean);const im0=ims[0];const ph=el("div","face__img");if(im0){ims.forEach((u,k)=>{const im=el("img");im.src=cardImg(u);im.alt="";im.loading="lazy";if(/brezinys/.test(u))im.classList.add("dr");if(k===0)im.classList.add("on");ph.appendChild(im)});if(/brezinys/.test(im0))ph.classList.add("is-draw");if(ims.length>1){ph.classList.add("is-cyc");ph.dataset.ph=String(Math.floor(Math.random()*1500))}}else ph.appendChild(el("span",null,i[0]));
     li.append(ph,el("span","item__code",i[0]),el("b","face__n",i[3][lang]));
     li.addEventListener("click",()=>openPdp(i));li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPdp(i)}});U.appendChild(li)});
   updBar();
