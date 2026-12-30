@@ -915,6 +915,14 @@ main > section.ovl.open{padding-bottom:0!important}
 .zoomov{position:fixed;inset:0;z-index:99999;background:rgba(15,20,18,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:12px}
 .zoomov img{max-width:98vw;max-height:96vh;width:auto;height:auto;background:#fff;object-fit:contain}
 @media(min-width:901px){.shopside,#fasadas .fasb__tabs{max-height:calc(100vh - 170px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
+.face__fin{padding:0 14px;margin-top:2px}
+.face__chips{display:flex;gap:6px;margin-bottom:8px}
+.face__chips button{flex:1;padding:8px 6px;border:2px solid #dcd9d0;background:#fff;border-radius:4px;font:600 14px/1.1 inherit;color:#1e2d29;cursor:pointer}
+.face__chips button[aria-pressed="true"]{border-color:#d9a441;background:#faf3e3}
+.face__sw{display:flex;flex-wrap:wrap;gap:5px}
+.face__sw button{width:26px;height:26px;padding:0;border:2px solid transparent;border-radius:2px;background-size:cover;cursor:pointer}
+.face__sw button[aria-pressed="true"]{border-color:#d9a441;box-shadow:0 0 0 1px #1a1f1d}
+.face__sw.off{opacity:.35}
 </style>
 </head>
 <body>
@@ -1753,13 +1761,20 @@ function renderCatalog(){
     else{li.appendChild(row)}
     li.appendChild(foot);return li};
   const closePdp=()=>{const P=$("pdp");if(P)P.hidden=true;document.body.classList.remove("pdp-open")};
-  const openPdp=i=>{const P=$("pdp"),Bx=$("pdp-b");if(!P)return;Bx.innerHTML="";const ul=el("ul","catalog pdp__list");const li=buildItem(i);const dsc=el("p","pdp__desc",i[4][lang]);const tt=li.querySelector(".item__t");if(tt&&KEYSP[i[0]])tt.appendChild(dsc);ul.appendChild(li);Bx.appendChild(ul);const fsel=li.querySelector(".mini--fin select");if(fsel){const dtl=li.querySelector(".item__opts");if(dtl)dtl.open=true;const chips=[...li.querySelectorAll(".finlist__c")];const lab=li.querySelector(".finlist__l");const mark=()=>chips.forEach((c,j)=>{c.setAttribute("aria-pressed",String(j===fsel.selectedIndex))});chips.forEach((c,j)=>{c.setAttribute("role","button");c.tabIndex=0;const go=()=>{fsel.selectedIndex=j;fsel.dispatchEvent(new Event("change"));mark()};c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});mark();fsel.addEventListener("change",mark)};{const fl=li.querySelector(".finlist"),od=li.querySelector(".item__opts");if(fl&&od)li.insertBefore(fl,od)}
+  const openPdp=(i,st0)=>{const P=$("pdp"),Bx=$("pdp-b");if(!P)return;Bx.innerHTML="";const ul=el("ul","catalog pdp__list");const li=buildItem(i);const dsc=el("p","pdp__desc",i[4][lang]);const tt=li.querySelector(".item__t");if(tt&&KEYSP[i[0]])tt.appendChild(dsc);ul.appendChild(li);Bx.appendChild(ul);const fsel=li.querySelector(".mini--fin select");if(fsel){const dtl=li.querySelector(".item__opts");if(dtl)dtl.open=true;const chips=[...li.querySelectorAll(".finlist__c")];const lab=li.querySelector(".finlist__l");const mark=()=>chips.forEach((c,j)=>{c.setAttribute("aria-pressed",String(j===fsel.selectedIndex))});chips.forEach((c,j)=>{c.setAttribute("role","button");c.tabIndex=0;const go=()=>{fsel.selectedIndex=j;fsel.dispatchEvent(new Event("change"));mark()};c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});mark();fsel.addEventListener("change",mark)};{const fl=li.querySelector(".finlist"),od=li.querySelector(".item__opts");if(fl&&od)li.insertBefore(fl,od)};if(st0&&st0.f>0){fsel.selectedIndex=1;fsel.dispatchEvent(new Event("change"));const sb=li.querySelectorAll(".swp button")[st0.c];if(sb)sb.click()}
     const bt=li.querySelector(".item__foot .btn");if(bt)bt.addEventListener("click",()=>{if(!bt._bad)setTimeout(closePdp,350)});P.hidden=false;document.body.classList.add("pdp-open");P.scrollTop=0;const x=P.querySelector(".pdp__x");if(x)x.focus()};
   if(!$("pdp")._b){const P=$("pdp");P._b=1;P.querySelector(".pdp__x").addEventListener("click",closePdp);P.addEventListener("click",e=>{if(e.target===P)closePdp()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!P.hidden){e.stopPropagation();closePdp()}},true)}
   list.forEach(i=>{const li=el("li","item item--face");li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-label",i[3][lang]);
-    const ims=(Array.isArray(i[6])?i[6]:(i[6]?[i[6]]:[])).filter(Boolean);const im0=ims[0];const ph=el("div","face__img");if(im0){ims.forEach((u,k)=>{const im=el("img");im.src=cardImg(u);im.alt="";im.loading="lazy";if(/brezinys/.test(u))im.classList.add("dr");if(k===0)im.classList.add("on");ph.appendChild(im)});if(/brezinys/.test(im0))ph.classList.add("is-draw");if(ims.length>1){ph.classList.add("is-cyc");ph.dataset.ph=String(Math.floor(Math.random()*1500))}}else ph.appendChild(el("span",null,i[0]));
+    const ims0=(Array.isArray(i[6])?i[6]:(i[6]?[i[6]]:[])).filter(Boolean);const ims=ims0.some(u=>!/brezinys/.test(u))?ims0.filter(u=>!/brezinys/.test(u)):ims0;const im0=ims[0];const ph=el("div","face__img");if(im0){ims.forEach((u,k)=>{const im=el("img");im.src=cardImg(u);im.alt="";im.loading="lazy";if(/brezinys/.test(u))im.classList.add("dr");if(k===0)im.classList.add("on");ph.appendChild(im)});if(/brezinys/.test(im0))ph.classList.add("is-draw");if(ims.length>1){ph.classList.add("is-cyc");ph.dataset.ph=String(Math.floor(Math.random()*1500))}}else ph.appendChild(el("span",null,i[0]));
     li.append(ph,el("span","item__code",i[0]),el("b","face__n",i[3][lang]));
-    li.addEventListener("click",()=>openPdp(i));li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPdp(i)}});U.appendChild(li)});
+    const st={f:0,c:0};
+    if(FINISH.includes(i[0])&&i[5]){const fx=el("div","face__fin");const ch=el("div","face__chips");const sw=el("div","face__sw");
+      const names=lang==="lt"?["Deginta","Dažyta"]:["Brent","Malt"];
+      const upd=()=>{[...ch.children].forEach((c,j)=>c.setAttribute("aria-pressed",String(j===(st.f>0?1:0))));sw.classList.toggle("off",st.f===0);[...sw.children].forEach((c,j)=>c.setAttribute("aria-pressed",String(st.f>0&&j===st.c)))};
+      names.forEach((n,j)=>{const c=el("button",null,n);c.type="button";c.addEventListener("click",e=>{e.stopPropagation();st.f=j;upd()});ch.appendChild(c)});
+      i[5].forEach((n,k)=>{if(k>=16)return;const b2=el("button");b2.type="button";b2.title=n;b2.setAttribute("aria-label",n);b2.style.backgroundImage="url(img/sugiwood/sw-"+String(k+1).padStart(2,"0")+".jpg)";b2.addEventListener("click",e=>{e.stopPropagation();st.f=1;st.c=k;upd()});sw.appendChild(b2)});
+      fx.append(ch,sw);fx.addEventListener("keydown",e=>e.stopPropagation());li.appendChild(fx);upd()}
+    li.addEventListener("click",()=>openPdp(i,st));li.addEventListener("keydown",e=>{if(e.target!==li)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();openPdp(i,st)}});U.appendChild(li)});
   updBar();
 }
 let shopQ="",shopSort="",barOn=false;
