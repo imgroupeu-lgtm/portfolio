@@ -914,7 +914,14 @@ main > section.ovl.open{padding-bottom:0!important}
 #fasadas .fasb__p img,.pdp .gal__tr img.is-draw{cursor:zoom-in}
 .zoomov{position:fixed;inset:0;z-index:99999;background:rgba(15,20,18,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:12px}
 .zoomov img{max-width:98vw;max-height:96vh;width:auto;height:auto;background:#fff;object-fit:contain}
-@media(min-width:901px){.shopside,#fasadas .fasb__tabs{max-height:calc(100vh - 170px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
+@media(min-width:901px){
+#prosjekt .shopban{margin-left:278px}#fasadas .shopban{margin-left:298px}
+#prosjekt .shopside{margin-top:calc(-1*(clamp(112px,12vw,152px) + 20px))}
+#fasadas .fasb__tabs{margin-top:calc(-1*(clamp(112px,12vw,152px) + 20px))!important}
+.shopside,#fasadas .fasb__tabs{max-height:calc(100vh - 168px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9b5a8 transparent}
+.shopside::-webkit-scrollbar,#fasadas .fasb__tabs::-webkit-scrollbar{width:8px}
+.shopside::-webkit-scrollbar-thumb,#fasadas .fasb__tabs::-webkit-scrollbar-thumb{background:#b9b5a8;border-radius:4px}
+}
 .face__fin{padding:0 14px;margin-top:2px}
 .face__chips{display:flex;gap:6px;margin-bottom:8px}
 .face__chips button{flex:1;padding:8px 6px;border:2px solid #dcd9d0;background:#fff;border-radius:4px;font:600 14px/1.1 inherit;color:#1e2d29;cursor:pointer}
