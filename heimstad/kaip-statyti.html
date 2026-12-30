@@ -687,6 +687,33 @@ header.nav .nav__bar{gap:20px;margin-inline:32px!important}
 header.nav .nav__actions .btn{padding-inline:12px;font-size:14px}
 }
 @media (min-width:1024px) and (max-width:1179px){header.nav .nav__logo svg{width:105px}header.nav .nav__link{font-size:13px;padding-inline:4px}header.nav .nav__actions .btn--primary{display:none}header.nav .nav__item--page .nav__link{padding:5px 6px}header.nav .nav__item--shop .nav__link{padding:5px 8px}header.nav .nav__bar{margin-inline:16px!important;gap:12px}}
+
+/* v1531: didesnis ženklas, žemesnė apatinė juosta */
+@media(min-width:900px){header.nav .nav__logo svg{height:60px!important;width:auto!important}}
+@media(min-width:1121px){header.nav .nav__logo svg{height:68px!important;width:auto!important}}
+@media(min-width:1400px){header.nav .nav__logo svg{height:80px!important;width:auto!important}}
+@media(max-width:899px){header.nav .nav__logo svg{height:48px!important;width:auto!important}}
+@media(max-width:560px){header.nav .nav__logo svg{height:42px!important;width:auto!important}}
+@media(min-width:900px){
+footer.closing{padding-block:20px 12px!important}
+footer.closing .closing__links>.grid{display:flex!important;align-items:center;gap:20px 44px;flex-wrap:wrap}
+footer.closing .closing__links>.grid>*{grid-column:auto!important;width:auto!important;max-width:none!important}
+footer.closing .closing__links>.grid>.span-4{display:flex;align-items:center;gap:28px;flex:0 0 auto}
+footer.closing .nav__logo svg{height:96px!important;width:auto!important}
+footer.closing .footer__lede{font-size:15px;line-height:1.3;max-width:200px}
+footer.closing .footer__contact{font-size:14px}
+footer.closing .footer__contact>*{display:block;margin:0}
+footer.closing .footer__col{display:flex;align-items:center;gap:14px}
+footer.closing .footer__col h3{display:none}
+footer.closing .footer__col ul{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0}
+footer.closing .footer__col .btn,footer.closing .footer__col li a.btn,footer.closing .footer__col li a[class*="btn"]{padding:6px 12px}
+footer.closing .footer__legal{margin-top:12px!important;padding-top:8px!important}
+}
+
+/* v1532 patikslinimas */
+@media(min-width:1121px){header.nav .nav__logo svg{height:56px!important}}
+@media(min-width:1400px){header.nav .nav__logo svg{height:72px!important}}
+@media(min-width:900px){footer.closing .footer__lede{display:none}footer.closing .nav__logo svg{height:84px!important}}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
