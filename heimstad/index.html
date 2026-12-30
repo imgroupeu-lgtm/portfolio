@@ -908,6 +908,7 @@ main > section.ovl.open{padding-bottom:0!important}
 .fasb__ic img{width:150px;height:110px;object-fit:cover}
 .fasb__ic li:has(img[src$=".png"]){grid-template-columns:1fr}.fasb__ic img[src$=".png"]{width:100%;height:auto;object-fit:contain}
 .fasb__cardimg{max-width:100%!important;height:180px!important;object-fit:cover}
+.fasb__p>.fasb__sub{margin:0;padding:0}.fasb__p>.fasb__sub+.fasb__sub{margin-top:34px;padding-top:28px;border-top:1px solid #e4e1d8}
 </style>
 </head>
 <body>
@@ -1772,6 +1773,7 @@ const ph=(src,mh)=>{const f=el("figure","fasb__f fasb__wide");const i=el("img");
   x=panel(TL[5],F.prepp);x.appendChild(ph("img/sugiwood/pasiruosimas.jpg",460));x.appendChild(list(F.mon3l));
   x=panel(TL[6],F.knotp);const kf=el("figure","fasb__f fasb__wide");const kim=el("img");kim.src=lang==="lt"?"img/sugiwood/montavimo-mazgas.png":"img/ylheim/mazgas-no.svg";kim.alt=TL[6];kim.loading="lazy";kf.appendChild(kim);x.appendChild(kf);x.appendChild(icl(F.mon4l,["vedinamas-principai.png","montavimo-mazgas.png",null,null]));
   x=panel(TL[7]);x.appendChild(ph("img/sugiwood/g-juoda-siena.jpg",460));x.appendChild(list(F.carel));
+  {const GR=[[1],[2],[3,5,6],[0,4,7]],GT=lang==="lt"?["Spalvos ir pritaikymas","Profiliai ir matmenys","Montavimas","Mediena ir priežiūra"]:["Farger og bruk","Profiler og dimensjoner","Montering","Treverk og vedlikehold"];const np=GR.map(ids=>{const w=el("section","fasb__s fasb__p");w.hidden=true;ids.forEach(id=>{const pn=panels[id];pn.hidden=false;pn.classList.remove("fasb__p");pn.classList.add("fasb__sub");w.appendChild(pn)});return w});panels.length=0;np.forEach(w=>panels.push(w));TL.length=0;GT.forEach(t=>TL.push(t))}
   const btns=[];const show=k=>{panels.forEach((p,j)=>p.hidden=j!==k);btns.forEach((b,j)=>{b.setAttribute("aria-selected",String(j===k));b.classList.toggle("on",j===k)});try{sessionStorage.setItem("fastab",String(k))}catch(e){}};
   TL.forEach((t,k)=>{const b=el("button",null,t);b.type="button";b.setAttribute("role","tab");b.addEventListener("click",()=>show(k));tabs.appendChild(b);btns.push(b)});
   B.appendChild(tabs);panels.forEach(p=>B.appendChild(p));B.appendChild(el("p","t-small muted",F.src));
