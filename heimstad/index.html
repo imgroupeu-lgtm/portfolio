@@ -1773,7 +1773,7 @@ function renderCatalog(){
   if(!$("pdp")._b){const P=$("pdp");P._b=1;P.querySelector(".pdp__x").addEventListener("click",closePdp);P.addEventListener("click",e=>{if(e.target===P)closePdp()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!P.hidden){e.stopPropagation();closePdp()}},true)}
   list.forEach(i=>{const li=el("li","item item--face");li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-label",i[3][lang]);
     const ims0=(Array.isArray(i[6])?i[6]:(i[6]?[i[6]]:[])).filter(Boolean);const ims=ims0.some(u=>!/brezinys/.test(u))?ims0.filter(u=>!/brezinys/.test(u)):ims0;const im0=ims[0];const ph=el("div","face__img");if(im0){ims.forEach((u,k)=>{const im=el("img");im.src=cardImg(u);im.alt="";im.loading="lazy";if(/brezinys/.test(u))im.classList.add("dr");if(k===0)im.classList.add("on");ph.appendChild(im)});if(/brezinys/.test(im0))ph.classList.add("is-draw");if(ims.length>1){ph.classList.add("is-cyc");ph.dataset.ph=String(Math.floor(Math.random()*1500))}}else ph.appendChild(el("span",null,i[0]));
-    li.append(ph,el("span","item__code",i[0]),el("b","face__n",i[3][lang]));
+    li.append(ph,el("span","item__code",i[0]),el("b","face__n",i[3][lang].replace(/,?\s*\d+\s*[×x]\s*\d+(\s*[×x]\s*\d+)?\s*mm/g,"").replace(/\s+,/g,",").trim()));
     const st={f:0,c:0};
     if(FINISH.includes(i[0])&&i[5]){const fx=el("div","face__fin");const ch=el("div","face__chips");const sw=el("div","face__sw");
       const names=lang==="lt"?["Deginta","Dažyta"]:["Brent","Malt"];
