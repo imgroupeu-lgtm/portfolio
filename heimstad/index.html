@@ -747,7 +747,7 @@ main > .hero.hero--product{overflow:hidden;isolation:isolate}
 
 
 body:has(.ovl.open) header.nav{z-index:400}
-@media(min-width:900px){main > section.ovl.open{inset:96px 0 0 0!important;padding-block:40px 110px!important}.ovl .pv-close,main > section.ovl .pv-close{top:108px!important}}
+@media(min-width:900px){main > section.ovl.open{inset:96px 0 0 0!important;padding-block:40px 0!important}.ovl .pv-close,main > section.ovl .pv-close{top:108px!important}}
 @media(max-width:899px){main > section.ovl.open{inset:68px 0 0 0!important;padding-block:24px 100px!important}.ovl .pv-close,main > section.ovl .pv-close{top:76px!important;right:12px!important}}
 .cartbar{position:fixed!important;left:0;right:0;bottom:0;z-index:450}
 .catb{background:transparent;border:1px solid var(--ink);border-radius:2px;padding:10px 16px;font-weight:600}
@@ -889,6 +889,8 @@ section#fasadas.ovl{background:#f3f2ee!important}
 .pdp .finlist__c:hover{border-color:#9aa59f}
 .pdp .finlist__c[aria-pressed="true"]{border-color:#d9a441;background:#faf3e3}
 @media(max-width:600px){.pdp .finlist{grid-template-columns:1fr}.pdp .finlist__c{min-height:56px}}
+main > section.ovl.open{padding-bottom:0!important}
+.footer .nav__logo svg,.footer .nav__logo img,footer.closing .nav__logo svg,footer.closing .nav__logo img{height:64px!important;width:auto!important}
 </style>
 </head>
 <body>
@@ -1892,7 +1894,7 @@ srcs.slice(1).forEach(function(u){var i=new Image();i.src=u});
 var k=0;setInterval(function(){var n=(k+1)%els.length;els[n].classList.remove("on");void els[n].offsetWidth;els[n].classList.add("on");els[k].style.zIndex=0;els[n].style.zIndex=1;setTimeout(function(){},0);var o=els[k];setTimeout(function(){o.classList.remove("on")},2500);k=n},7000);
 })();</script>
 <script>(function(){var P=["hus-sort-kube","eks-tre","hus-trekledning","eks-svart","eks-rod","hus-sort-balkong","eks-lofoten","eks-hvit"],n=0,box=document.querySelector("#prosjekt .shopban");if(!box)return;var a=box.querySelector(".shopban__bg"),b=a.cloneNode(!0);b.classList.add("b2");box.insertBefore(b,a.nextSibling);function set(el,k){el.style.backgroundImage="url(img/"+P[k]+".webp)"}set(a,0);set(b,1);var top=a,bot=b;P.forEach(function(x){var i=new Image();i.src="img/"+x+".webp"});if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;setInterval(function(){var ov=document.getElementById("prosjekt");if(!ov||!ov.classList.contains("open"))return;n=(n+1)%P.length;set(bot,n);bot.style.opacity=1;top.style.opacity=0;var t=top;top=bot;bot=t;bot.style.opacity=0},4000)})();</script>
-<script>(function(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;function tick(){var o=document.getElementById("prosjekt");if(!o||!o.classList.contains("open"))return;document.querySelectorAll("#catalog .face__img.is-cyc").forEach(function(c){var d=+c.dataset.ph||0;setTimeout(function(){var im=c.querySelectorAll("img");if(im.length<2)return;var k=0;im.forEach(function(x,j){if(x.classList.contains("on"))k=j});im[k].classList.remove("on");var n=im[(k+1)%im.length];n.loading="eager";n.classList.add("on")},d)})}setInterval(tick,3200)})();</script>
+<script>(function(){var T=null;function step(c){var im=c.querySelectorAll("img");if(im.length<2)return;var k=0;im.forEach(function(x,j){if(x.classList.contains("on"))k=j});im[k].classList.remove("on");var n=im[(k+1)%im.length];n.loading="eager";n.classList.add("on")}function reset(c){var im=c.querySelectorAll("img");im.forEach(function(x,j){x.classList.toggle("on",j===0)})}document.addEventListener("mouseover",function(e){var c=e.target.closest&&e.target.closest("#catalog .item--face");if(!c||c===T)return;T=c;var f=c.querySelector(".face__img.is-cyc");if(!f)return;clearInterval(c._t);step(f);c._t=setInterval(function(){step(f)},1100)});document.addEventListener("mouseout",function(e){var c=e.target.closest&&e.target.closest("#catalog .item--face");if(!c)return;if(e.relatedTarget&&c.contains(e.relatedTarget))return;clearInterval(c._t);T=null;var f=c.querySelector(".face__img.is-cyc");if(f)reset(f)})})();</script>
 <script>(function(){var P=["hus-trekledning","eks-tre","hus-sort-kube","eks-rod","eks-svart","hus-sort-balkong","eks-lofoten","eks-hvit"],n=0,box=document.querySelector("#fasadas .shopban");if(!box)return;var a=box.querySelector(".shopban__bg"),b=a.cloneNode(!0);b.classList.add("b2");box.insertBefore(b,a.nextSibling);function set(el,k){el.style.backgroundImage="url(img/"+P[k]+".webp)"}set(a,0);set(b,1);var top=a,bot=b;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;setInterval(function(){var ov=document.getElementById("fasadas");if(!ov||!ov.classList.contains("open"))return;n=(n+1)%P.length;set(bot,n);bot.style.opacity=1;top.style.opacity=0;var t=top;top=bot;bot=t;bot.style.opacity=0},4000)})();</script>
 </body>
 </html>
