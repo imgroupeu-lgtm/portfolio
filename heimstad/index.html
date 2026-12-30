@@ -1724,7 +1724,7 @@ $("cart-go").addEventListener("click",()=>{closeCart();if(goK())$("f-name").focu
 document.querySelectorAll("[data-req]").forEach(b=>b.addEventListener("click",()=>{addCart({kind:"req",code:b.dataset.req,qty:1});goK()}));
 
 /* catalog */
-function cardImg(u){return ylImg(u).replace(/(f0\d)-brezinys\.png(\?v=3)?/,"$1-kortele.png?v=3")}
+function cardImg(u){return lang==="lt"?u.replace(/img\/sugiwood\/(f0\d)-brezinys\.png/,"img/ylheim/pr-$1-lt.svg?v=3"):ylImg(u)}
 function ylImg(u){return lang==="lt"?u.replace(/(f0\d-brezinys\.png)/,"$1?v=3"):u.replace(/img\/sugiwood\/(f0\d)-brezinys\.png/,"img/ylheim/pr-$1-"+lang+".svg")}
 let cat="";
 function renderCatalog(){
