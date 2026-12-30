@@ -852,13 +852,13 @@ section#prosjekt.ovl{background:#f3f2ee!important}
 .pdp__desc{margin:8px 0 0;font-size:15px;color:#3a3a35}
 body.pdp-open{overflow:hidden}
 
-#prosjekt .shopban h2{position:relative;z-index:1;color:#fff!important;margin:0;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+#prosjekt .shopban h2,#fasadas .shopban h2{position:relative;z-index:1;color:#fff!important;margin:0;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 #prosjekt .grid--top>.span-5{grid-column:1/-1!important}
-#prosjekt .shopban{position:relative;display:flex;align-items:flex-end;height:clamp(112px,12vw,152px);padding:0 clamp(18px,3vw,36px) clamp(12px,1.6vw,18px);margin:0 0 4px;border-radius:12px;overflow:hidden;background:#1f2a26}
-#prosjekt .shopban__bg{position:absolute;inset:0;background:center 55%/cover no-repeat;transition:opacity .9s ease;opacity:1}
-#prosjekt .shopban__bg.b2{opacity:0}
-#prosjekt .shopban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,22,.05) 20%,rgba(20,24,22,.7) 100%)}
-#prosjekt .shopban h2{position:relative;z-index:1}
+#prosjekt .shopban,#fasadas .shopban{position:relative;display:flex;align-items:flex-end;height:clamp(112px,12vw,152px);padding:0 clamp(18px,3vw,36px) clamp(12px,1.6vw,18px);margin:0 0 4px;border-radius:12px;overflow:hidden;background:#1f2a26}
+#prosjekt .shopban__bg,#fasadas .shopban__bg{position:absolute;inset:0;background:center 55%/cover no-repeat;transition:opacity .9s ease;opacity:1}
+#prosjekt .shopban__bg.b2,#fasadas .shopban__bg.b2{opacity:0}
+#prosjekt .shopban::after,#fasadas .shopban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,22,.05) 20%,rgba(20,24,22,.7) 100%)}
+#prosjekt .shopban h2,#fasadas .shopban h2{position:relative;z-index:1}
 #prosjekt .catalog .item--face .face__img{position:relative}
 #prosjekt .catalog .item--face .face__img.is-cyc img{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
 #prosjekt .catalog .item--face .face__img.is-cyc img.on{opacity:1}
@@ -871,6 +871,12 @@ body.pdp-open{overflow:hidden}
 #fasadas .fasb>:not(.fasb__tabs){grid-column:2}
 #fasadas .fasb__p{margin-top:18px}
 @media(max-width:900px){#fasadas .fasb{display:block}#fasadas .fasb__tabs{position:static;display:flex;overflow-x:auto;gap:6px;padding:8px;margin:14px 0 6px;white-space:nowrap}#fasadas .fasb__tabs button{width:auto;flex:0 0 auto;border:1px solid #dcd9d0;border-radius:999px;padding:9px 14px}#fasadas .fasb__tabs button.on{border-color:#d9a441}}
+#prosjekt .catalog .item--face .face__img.is-cyc{height:0!important;padding-top:75%;aspect-ratio:auto!important;display:block}
+#prosjekt .catalog .item--face .face__img.is-cyc{width:100%;align-self:stretch}
+section#fasadas.ovl{background:#f3f2ee!important}
+#fasadas .fasb__tabs{padding:18px 0 10px}
+#fasadas .fasb__tabs h3{font:700 12px/1 inherit!important;font-size:12px!important;letter-spacing:.08em!important;text-transform:uppercase;color:#6b6b63;margin:0 18px 10px!important}
+#fasadas .fasb__p{background:#fff;border:1px solid #dcd9d0;border-radius:6px;padding:clamp(18px,2.4vw,30px);margin-top:18px}
 </style>
 </head>
 <body>
@@ -1090,7 +1096,7 @@ Dine hender</h1>
 
   <section class="section ovl" id="fasadas" aria-labelledby="fas-h">
     <button type="button" class="pv-close btn" aria-label="Lukk">&times;</button>
-    <div class="wrap"><h2 id="fas-h" data-t="fas_h">Fasadekledning</h2><div id="fas-body" class="fasb"></div></div>
+    <div class="wrap"><div class="shopban"><div class="shopban__bg" aria-hidden="true"></div><h2 id="fas-h" data-t="fas_h">Fasadekledning</h2></div><div id="fas-body" class="fasb"></div></div>
   <footer class="footer closing ovl-footer footer--dark ground-inverse">
   <div class="wrap">
     <div class="closing__links">
@@ -1533,7 +1539,7 @@ cl_h:"Prašykite pasiūlymo savo pastatui",cl_p:"Atsiųskite matmenis ir vietą.
 ft_bygg:"Rinkiniai",ft_vegg:"Siena",ft_sno:"Sniego apkrova",ft_dok:"Dokumentai",ft_hjelp:"Pagalba",ft_regler:"Prašymai ir taisyklės",ft_kont:"Kontaktai",
 foot:"Ylheim yra Nordic Wool SIP AS prekės ženklas",photo_note2:"Nuotraukos: Ylheim, Pexels ir Piotr Musiol (Unsplash), nemokama licencija. Brėžiniai: Ylheim.",unit_pcs:"vnt."}
 };
-const CATS=[["ele",{no:"Elementer",lt:"Elementai"}],["kon",{no:"Konstruksjon",lt:"Konstrukcija"}],["tak",{no:"Varer til tak",lt:"Prekės stogui"}],["fas",{no:"Utvendig kledning",lt:"Lauko apkala"}],["kam",{no:"Pipesystemer",lt:"Kaminų sistemos"}],["kro",{no:"Ovner",lt:"Krosnelės"}],["tet",{no:"Tetting",lt:"Sandarinimas"}],["fes",{no:"Festemidler",lt:"Tvirtinimas"}]];
+const CATS=[["fas",{no:"Utvendig kledning",lt:"Lauko apkala"}],["ele",{no:"Elementer",lt:"Elementai"}],["kon",{no:"Konstruksjon",lt:"Konstrukcija"}],["tak",{no:"Varer til tak",lt:"Prekės stogui"}],["kam",{no:"Pipesystemer",lt:"Kaminų sistemos"}],["kro",{no:"Ovner",lt:"Krosnelės"}],["tet",{no:"Tetting",lt:"Sandarinimas"}],["fes",{no:"Festemidler",lt:"Tvirtinimas"}]];
 const ITEMS=[
 ["E-01","ele",{no:"m²",lt:"m²"},{no:"Vegg- og takelementer i steinull",lt:"Sienų ir stogo elementai su akmens vata"},{no:"I-bjelkeramme fylt med steinull, kuttet etter tegning. Tykkelse 200–400 mm.",lt:"I-sijų karkasas su akmens vata, supjaustytas pagal brėžinį. Storis 200–400 mm."},["200 mm","240 mm","300 mm","360 mm","400 mm"]],
 ["K-01","kon",{no:"lm",lt:"m"},{no:"I-bjelker",lt:"I-sijos"},{no:"Lette I-bjelker i tre til vegger, bjelkelag og takkonstruksjoner.",lt:"Lengvos medinės I-sijos sienoms, perdangoms ir stogo konstrukcijoms."},["200 mm","240 mm","300 mm","360 mm","400 mm"]],
@@ -1681,7 +1687,7 @@ function renderCatalog(){
   if(shopSort==="az")list.sort((a,b)=>a[3][lang].localeCompare(b[3][lang],lang));else if(shopSort==="code")list.sort((a,b)=>a[0].localeCompare(b[0]));
   $("shop-n").textContent=(cat?CATS.find(c=>c[0]===cat)[1][lang]:s().cat_all)+" · "+list.length+" "+s().res_n;
   {const N=$("shopnav");N.innerHTML="";[["",s().cat_all],["fas",CATS.find(c=>c[0]==="fas")[1][lang]],["tak",s().nav_roof],["kam",CATS.find(c=>c[0]==="kam")[1][lang]],["kro",CATS.find(c=>c[0]==="kro")[1][lang]]].forEach(([id,t])=>{const d=el("div","nav__item"),a=el("a","nav__link"+(cat===id?" is-on":""),t);a.setAttribute("role","button");a.tabIndex=0;a.style.cursor="pointer";a.addEventListener("keydown",e=>{if(e.key==="Enter")a.click()});a.addEventListener("click",e=>{cat=id;renderCatalog();const o=document.querySelector(".ovl.open");const c=$("shop-q");if(o&&c)o.scrollTo({top:c.offsetTop-10,behavior:"smooth"})});d.appendChild(a);if(id==="fas"){d.classList.add("has-sub");const sm=el("div","subm"),l1=el("a",null,s().fas_all),l2=el("a",null,s().fas_btn_s);l1.setAttribute("role","button");l1.tabIndex=0;l1.style.cursor="pointer";l1.addEventListener("click",()=>{cat="fas";renderCatalog();d.blur();const o=document.querySelector(".ovl.open"),c=$("shop-q");if(o&&c)o.scrollTo({top:c.offsetTop-10,behavior:"smooth"})});l2.href="#fasadas";sm.append(l1,l2);d.appendChild(sm)}N.appendChild(d)});[["langai.html",s().lg_btn_s,"lt-only"]].forEach(([h,t,c])=>{const d=el("div","nav__item nav__item--hl "+c),a=el("a","nav__link",t);a.href=h;d.appendChild(a);N.appendChild(d)})}
-  {const SD=$("shopside");if(SD){SD.innerHTML="";SD.appendChild(el("h3",null,s().side_h));const ul=el("ul");[["",s().cat_all],...CATS.map(c=>[c[0],c[1][lang]])].forEach(([id,t])=>{const li2=el("li"),b4=el("button",null,t);b4.type="button";b4.setAttribute("aria-pressed",String(cat===id));b4.appendChild(el("small",null,String(cnt(id))));b4.addEventListener("click",()=>{cat=id;renderCatalog()});li2.appendChild(b4);ul.appendChild(li2)});SD.appendChild(ul);SD.appendChild(el("h3",null,s().side_h2));const u2=el("ul");[["#fasadas",s().fas_btn_s],lang==="lt"?["langai.html",s().lg_btn_s]:null].forEach(x=>{if(!x)return;const li3=el("li"),a2=el("a",null,x[1]);a2.href=x[0];li3.appendChild(a2);u2.appendChild(li3)});SD.appendChild(u2)}}
+  {const SD=$("shopside");if(SD){SD.innerHTML="";SD.appendChild(el("h3",null,s().side_h));const ul=el("ul");[["",s().cat_all],...CATS.map(c=>[c[0],c[1][lang]])].forEach(([id,t])=>{const li2=el("li"),b4=el("button",null,t);b4.type="button";b4.setAttribute("aria-pressed",String(cat===id));b4.appendChild(el("small",null,String(cnt(id))));b4.addEventListener("click",()=>{cat=id;renderCatalog()});li2.appendChild(b4);ul.appendChild(li2)});SD.appendChild(ul);SD.appendChild(el("h3",null,s().side_h2));const u2=el("ul");[["#fasadas",s().fas_btn_s]].forEach(x=>{const li3=el("li"),a2=el("a",null,x[1]);a2.href=x[0];li3.appendChild(a2);u2.appendChild(li3)});SD.appendChild(u2)}}
   {const M=$("shopm");if(M){M.innerHTML="";const mk2=(t,fn,on,hl)=>{const b=el("button","catb"+(hl?" catb--hl":""),t);b.type="button";b.setAttribute("aria-pressed",String(!!on));b.addEventListener("click",fn);M.appendChild(b)};
   [["",s().cat_all],["fas",CATS.find(c=>c[0]==="fas")[1][lang]],["tak",s().nav_roof],["kam",CATS.find(c=>c[0]==="kam")[1][lang]],["kro",CATS.find(c=>c[0]==="kro")[1][lang]]].forEach(([id,t])=>mk2(t,()=>{cat=id;renderCatalog()},cat===id));
   [["#fasadas",s().fas_btn_s],lang==="lt"?["langai.html",s().lg_btn_s]:null].forEach(x=>{if(!x)return;const a=el("a","catb catb--hl",x[1]);a.href=x[0];a.style.display="inline-flex";a.style.alignItems="center";a.style.textDecoration="none";M.appendChild(a)})}}
@@ -1721,19 +1727,19 @@ const FAS_SW=["Anthracite Grey", "Olive Brown", "Chestnut", "Walnut", "Rosewood"
 function renderFas(){const B=$("fas-body");if(!B)return;const F=FASD[lang],G="img/sugiwood/";B.innerHTML="";
   const fig=(src,cap)=>{const f=el("figure","fasb__f");const im=el("img");im.src=src.endsWith("-brezinys.png")?ylImg("img/sugiwood/"+src):G+src;im.alt=cap;im.loading="lazy";f.append(im,el("figcaption",null,cap));return f};
   const list=(a)=>{const u=el("ul","fasb__l");a.forEach(t=>u.appendChild(el("li",null,t)));return u};
-  const tabs=el("div","fasb__tabs");tabs.setAttribute("role","tablist");const panels=[];
+  const TL=[lang==="lt"?"Gamyba":"Produksjon",lang==="lt"?"Kur naudoti":"Bruksområder",F.tabs[1],F.tabs[2],F.tabs[3],lang==="lt"?"Montavimo seka":"Monteringsrekkefølge",F.tabs[4],F.tabs[5],F.tabs[6],F.tabs[7]];const tabs=el("div","fasb__tabs");tabs.setAttribute("role","tablist");tabs.appendChild(el("h3",null,lang==="lt"?"Skiltys":"Seksjoner"));const panels=[];
   const panel=(h,p)=>{const x=el("section","fasb__s fasb__p");x.hidden=true;x.appendChild(el("h3",null,h));if(p)x.appendChild(el("p","muted",p));panels.push(x);return x};
-  let x=panel(F.tabs[0]);x.appendChild(el("h4",null,F.how));let g=el("div","fasb__g fasb__g--3");F.steps.forEach((t,k)=>{const f=fig(["k-deginimas.jpg","k-sveitimas.jpg","k-dazymas.jpg"][k],t[0]);f.appendChild(el("p",null,t[1]));g.appendChild(f)});x.appendChild(g);
-  x.appendChild(el("h4",null,F.use));g=el("div","fasb__g fasb__g--4");F.uses.forEach((t,k)=>g.appendChild(fig(["k-fasadai.jpg","k-pakalimai.jpg","k-terasos.jpg","k-tvoros.jpg"][k],t)));x.appendChild(g);
-  x=panel(F.tabs[1],F.colp);g=el("div","fasb__sw");FAS_SW.forEach((n,k)=>{const f=el("figure");const im=el("img");im.src=G+"sw-"+String(k+1).padStart(2,"0")+".jpg";im.alt=n;im.loading="lazy";f.append(im,el("figcaption",null,n));g.appendChild(f)});x.appendChild(g);
-  x=panel(F.tabs[2],F.profp);x.appendChild(el("p",null,F.matp));g=el("div","fasb__g fasb__g--3 fasb__dr");["f01","f03","f04","f05","f06","f07"].forEach((c,k)=>g.appendChild(fig(c+"-brezinys.png",F.profs[k])));x.appendChild(g);
-  x=panel(F.tabs[3],F.mon1p);const pf=el("figure","fasb__f fasb__wide");const pim=el("img");pim.src="img/ylheim/vedinamas-"+lang+".svg";pim.alt=F.tabs[3];pim.loading="lazy";pf.appendChild(pim);x.appendChild(pf);x.appendChild(list([F.vert,F.horiz]));x.appendChild(el("h4",null,F.mon2));x.appendChild(list(F.mon2l));
-  x=panel(F.tabs[4]);g=el("div","fasb__g fasb__g--2");F.q.forEach(t=>{const c=el("div","fasb__card");c.appendChild(el("h4",null,t[0]));c.appendChild(el("p",null,t[1]));g.appendChild(c)});x.appendChild(g);
-  x=panel(F.tabs[5],F.prepp);x.appendChild(list(F.mon3l));
-  x=panel(F.tabs[6],F.knotp);const kf=el("figure","fasb__f fasb__wide");const kim=el("img");kim.src="img/ylheim/mazgas-"+lang+".svg";kim.alt=F.tabs[6];kim.loading="lazy";kf.appendChild(kim);x.appendChild(kf);x.appendChild(list(F.mon4l));
-  x=panel(F.tabs[7]);x.appendChild(list(F.carel));
+  let x=panel(TL[0]);x.appendChild(el("h4",null,F.how));let g=el("div","fasb__g fasb__g--3");F.steps.forEach((t,k)=>{const f=fig(["k-deginimas.jpg","k-sveitimas.jpg","k-dazymas.jpg"][k],t[0]);f.appendChild(el("p",null,t[1]));g.appendChild(f)});x.appendChild(g);
+  x=panel(TL[1]);g=el("div","fasb__g fasb__g--4");F.uses.forEach((t,k)=>g.appendChild(fig(["k-fasadai.jpg","k-pakalimai.jpg","k-terasos.jpg","k-tvoros.jpg"][k],t)));x.appendChild(g);
+  x=panel(TL[2],F.colp);g=el("div","fasb__sw");FAS_SW.forEach((n,k)=>{const f=el("figure");const im=el("img");im.src=G+"sw-"+String(k+1).padStart(2,"0")+".jpg";im.alt=n;im.loading="lazy";f.append(im,el("figcaption",null,n));g.appendChild(f)});x.appendChild(g);
+  x=panel(TL[3],F.profp);x.appendChild(el("p",null,F.matp));g=el("div","fasb__g fasb__g--3 fasb__dr");["f01","f03","f04","f05","f06","f07"].forEach((c,k)=>g.appendChild(fig(c+"-brezinys.png",F.profs[k])));x.appendChild(g);
+  x=panel(TL[4],F.mon1p);const pf=el("figure","fasb__f fasb__wide");const pim=el("img");pim.src="img/ylheim/vedinamas-"+lang+".svg";pim.alt=TL[4];pim.loading="lazy";pf.appendChild(pim);x.appendChild(pf);x.appendChild(list([F.vert,F.horiz]));x=panel(TL[5]);x.appendChild(list(F.mon2l));
+  x=panel(TL[6]);g=el("div","fasb__g fasb__g--2");F.q.forEach(t=>{const c=el("div","fasb__card");c.appendChild(el("h4",null,t[0]));c.appendChild(el("p",null,t[1]));g.appendChild(c)});x.appendChild(g);
+  x=panel(TL[7],F.prepp);x.appendChild(list(F.mon3l));
+  x=panel(TL[8],F.knotp);const kf=el("figure","fasb__f fasb__wide");const kim=el("img");kim.src="img/ylheim/mazgas-"+lang+".svg";kim.alt=TL[8];kim.loading="lazy";kf.appendChild(kim);x.appendChild(kf);x.appendChild(list(F.mon4l));
+  x=panel(TL[9]);x.appendChild(list(F.carel));
   const btns=[];const show=k=>{panels.forEach((p,j)=>p.hidden=j!==k);btns.forEach((b,j)=>{b.setAttribute("aria-selected",String(j===k));b.classList.toggle("on",j===k)});try{sessionStorage.setItem("fastab",String(k))}catch(e){}};
-  F.tabs.forEach((t,k)=>{const b=el("button",null,t);b.type="button";b.setAttribute("role","tab");b.addEventListener("click",()=>show(k));tabs.appendChild(b);btns.push(b)});
+  TL.forEach((t,k)=>{const b=el("button",null,t);b.type="button";b.setAttribute("role","tab");b.addEventListener("click",()=>show(k));tabs.appendChild(b);btns.push(b)});
   B.appendChild(tabs);panels.forEach(p=>B.appendChild(p));B.appendChild(el("p","t-small muted",F.src));
   let k0=0;try{k0=Number(sessionStorage.getItem("fastab"))||0}catch(e){}show(Math.min(k0,panels.length-1));
 }
@@ -1874,5 +1880,6 @@ var k=0;setInterval(function(){var n=(k+1)%els.length;els[n].classList.remove("o
 })();</script>
 <script>(function(){var P=["hus-sort-kube","eks-tre","hus-trekledning","eks-svart","eks-rod","hus-sort-balkong","eks-lofoten","eks-hvit"],n=0,box=document.querySelector("#prosjekt .shopban");if(!box)return;var a=box.querySelector(".shopban__bg"),b=a.cloneNode(!0);b.classList.add("b2");box.insertBefore(b,a.nextSibling);function set(el,k){el.style.backgroundImage="url(img/"+P[k]+".webp)"}set(a,0);set(b,1);var top=a,bot=b;P.forEach(function(x){var i=new Image();i.src="img/"+x+".webp"});if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;setInterval(function(){var ov=document.getElementById("prosjekt");if(!ov||!ov.classList.contains("open"))return;n=(n+1)%P.length;set(bot,n);bot.style.opacity=1;top.style.opacity=0;var t=top;top=bot;bot=t;bot.style.opacity=0},4000)})();</script>
 <script>(function(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;function tick(){var o=document.getElementById("prosjekt");if(!o||!o.classList.contains("open"))return;document.querySelectorAll("#catalog .face__img.is-cyc").forEach(function(c){var d=+c.dataset.ph||0;setTimeout(function(){var im=c.querySelectorAll("img");if(im.length<2)return;var k=0;im.forEach(function(x,j){if(x.classList.contains("on"))k=j});im[k].classList.remove("on");var n=im[(k+1)%im.length];n.loading="eager";n.classList.add("on")},d)})}setInterval(tick,3200)})();</script>
+<script>(function(){var P=["hus-trekledning","eks-tre","hus-sort-kube","eks-rod","eks-svart","hus-sort-balkong","eks-lofoten","eks-hvit"],n=0,box=document.querySelector("#fasadas .shopban");if(!box)return;var a=box.querySelector(".shopban__bg"),b=a.cloneNode(!0);b.classList.add("b2");box.insertBefore(b,a.nextSibling);function set(el,k){el.style.backgroundImage="url(img/"+P[k]+".webp)"}set(a,0);set(b,1);var top=a,bot=b;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;setInterval(function(){var ov=document.getElementById("fasadas");if(!ov||!ov.classList.contains("open"))return;n=(n+1)%P.length;set(bot,n);bot.style.opacity=1;top.style.opacity=0;var t=top;top=bot;bot=t;bot.style.opacity=0},4000)})();</script>
 </body>
 </html>
