@@ -684,6 +684,9 @@ footer.closing .ft-page a[href="langai.html"]{border:2px solid #d9a441;color:#d9
 body:has(#prosjekt.open) header.nav .shopnav{display:flex!important}}
 .shopnav .nav__item:first-child{padding-right:14px;margin-right:6px;border-right:1px solid rgba(255,255,255,.3)}
 .shopnav .nav__item:first-child .nav__link{font-weight:700}
+.shopnav .nav__item--hl .nav__link{border:1px solid #d9a441;border-radius:2px;padding:8px 14px;color:#d9a441;font-weight:700}
+.shopnav .nav__item--hl .nav__link:hover{background:#d9a441;color:#1a1f1d}
+#prosjekt .grid--top{row-gap:8px}#prosjekt .section-head{margin:0}#prosjekt .section-head h2{font-size:clamp(28px,3vw,40px)}#prosjekt #materialer .shopbar{margin-top:0}
 .shopnav .nav__link.is-on{box-shadow:inset 0 -2px 0 #d9a441}
 .item--empty{padding:24px 14px;font-weight:600}
 
@@ -1011,10 +1014,10 @@ Dine hender</h1>
     <div class="wrap ovl-backrow"><button type="button" class="btn btn--secondary ovl-back" data-t="ovl_back">← Tilbake</button></div>
     <div class="wrap grid grid--top">
       <div class="span-5 stack-4">
-        <div class="section-head"><h2 id="pro-h" data-t="n_mat">For bedrifter og byggefirmaer</h2><p data-t="b2b_mat">Materialene kan også kjøpes separat, uten ferdig bygg. Send oss listen eller tegningen, så får du pris og leveringstid på e-post.</p></div>
-        <form class="catform" id="catform"><label for="cat-em" data-t="cat_l">Få katalog med materialer og priser på e-post</label><div class="catform__row"><input id="cat-em" name="email" type="email" required autocomplete="email" inputmode="email" data-ta="cat_l"><button class="btn btn--primary" type="submit" data-t="cat_btn">Send meg katalogen</button></div><p class="t-small" id="cat-st" role="status" aria-live="polite"></p></form><div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--secondary" href="#fasadas" data-t="fas_btn">Fasadekledning: farger og montering</a><a class="btn btn--secondary lt-only" href="langai.html" data-t="lg_shop">Vinduer: tre typer</a></div>
+        <div class="section-head"><h2 id="pro-h" data-t="n_mat">For bedrifter og byggefirmaer</h2></div>
+        
       </div>
-      <div class="span-12" id="materialer"><h3 data-t="mat_h">Materialer</h3><p class="t-small muted" data-t="mat_p">Legg til mengde og send forespørsel. Pris og leveringstid sendes på e-post.</p><div class="shopbar"><input id="shop-q" type="search" autocomplete="off"><select id="shop-s" aria-label="Sort"></select><span class="shopbar__n" id="shop-n" aria-live="polite"></span></div><div class="cats" id="cats"></div><ul class="catalog" id="catalog"></ul></div>
+      <div class="span-12" id="materialer"><div class="shopbar"><input id="shop-q" type="search" autocomplete="off"><select id="shop-s" aria-label="Sort"></select><span class="shopbar__n" id="shop-n" aria-live="polite"></span></div><ul class="catalog" id="catalog"></ul></div>
     </div>
   <div class="cartbar" id="cartbar" hidden><span id="cartbar-t"></span><button class="btn btn--primary" type="button" id="cartbar-b"></button><button id="cartbar-x" type="button" aria-label="×" style="background:transparent;border:0;color:#fff;font-size:28px;line-height:1;padding:0 4px;cursor:pointer">&times;</button></div>
   <div class="wrap ovl-backrow ovl-backrow--end"><button type="button" class="btn btn--secondary ovl-back" data-t="ovl_back">← Tilbake</button></div>
@@ -1461,7 +1464,7 @@ Object.assign(T.no,{"h1": "Ditt hus\nDine hender", "lead": "Familie, venner og n
 T.no["hus_l"][2]="Bygger du selv, kan du ta ansvar for arbeidet selv (SAK10 § 6-8), og kommunen vurderer det";
 D.no.layersT=[["Utvendig kledning med luftet spalte", ""], ["Den utvendige platen er dampåpen og stopper vinden. Derfor trengs ingen egen vindsperre.", ""], ["Veggkjerne: I-bjelker med steinull, limt til plater på begge sider", "250 mm"], ["Innvendig plate OSB 3, skjøtene tettes med tape", "22 mm"], ["Dampsperrefolie", ""], ["Innvendig overflate rett på platen, uten ekstra luftspalte", ""], ["Alle plater er uten tilsatt formaldehyd", ""]];D.no.pros=[["Ubrennbar isolasjon", "Steinull, brannklasse A1 (EN 13501-1)."], ["I-bjelkene leveres ferdig isolert", "Platen midt i bjelken er tynnere enn flensene, så vi fyller de tomme områdene med steinull."], ["Brannkrav innvendig", "Kravet avklares for hvert prosjekt."], ["Tett utfylling uten hulrom", "Steinullen limes inn mellom to plater på fabrikken."], ["Steinull tåler fukt", "Steinullen suger ikke opp vann og gir ikke næring til mugg."], ["Spesiell plate utvendig", "Dampåpen og vindtett, så egen vindsperre trengs ikke."], ["Færre kuldebroer", "Det tynne steget i I-bjelken leder mindre varme, og vi limer steinull på det også."], ["Elementene lages på fabrikk", "Alle elementer kuttes og limes sammen på fabrikken, i et tørt lokale, så steinullen og limet ikke utsettes for regn."], ["Tørr byggeprosess", "Vegger og tak kan monteres også om vinteren."], ["Veggtykkelse", "250 mm steinull i veggen, pluss en plate på hver side. Mulig veggkjernetykkelse er fra 200 til 400 mm."]];
 Object.assign(T.no,{"ovl_back":"← Tilbake"});Object.assign(T.lt,{"ovl_back":"← Atgal į pradžią"});
-Object.assign(T.lt,{"lg_btn":"Langai"});Object.assign(T.no,{"lg_btn":"Vinduer"});
+Object.assign(T.lt,{"lg_btn":"Langai","fas_btn_s":"Fasado apdaila","lg_btn_s":"Langai"});Object.assign(T.no,{"fas_btn_s":"Fasadekledning","lg_btn_s":"Vinduer"});Object.assign(T.no,{"lg_btn":"Vinduer"});
 Object.assign(T.lt,{"lg_shop":"Langai: trys rūšys"});Object.assign(T.no,{"lg_shop":"Vinduer"});
 Object.assign(T.no,{"ks_btn":"Slik bygger du","lg_btn":"Vinduer","lg_shop":"Vinduer: tre typer"});
 let lang=(()=>{try{const s=new URLSearchParams(location.search).get("lang");if(s==="no"||s==="lt")return s}catch(e){}return "no"})();
@@ -1534,7 +1537,7 @@ document.querySelectorAll("[data-req]").forEach(b=>b.addEventListener("click",()
 /* catalog */
 let cat="";
 function renderCatalog(){
-  const C=$("cats");C.innerHTML="";
+  const C=$("cats")||document.createElement("div");C.innerHTML="";
   const qi=$("shop-q");qi.placeholder=s().srch_ph;if(!qi._b){qi._b=1;qi.addEventListener("input",()=>{shopQ=qi.value;renderCatalog();qi.focus()})}
   const hit=i=>!shopQ||(i[0]+" "+i[3][lang]+" "+i[4][lang]).toLowerCase().includes(shopQ.toLowerCase());
   const cnt=id=>ITEMS.filter(i=>(!id||i[1]===id)&&hit(i)).length;
@@ -1545,7 +1548,7 @@ function renderCatalog(){
   const list=ITEMS.filter(i=>(!cat||i[1]===cat)&&hit(i));
   if(shopSort==="az")list.sort((a,b)=>a[3][lang].localeCompare(b[3][lang],lang));else if(shopSort==="code")list.sort((a,b)=>a[0].localeCompare(b[0]));
   $("shop-n").textContent=list.length+" "+s().res_n;
-  {const N=$("shopnav");N.innerHTML="";[["",s().cat_all],["fas",CATS.find(c=>c[0]==="fas")[1][lang]],["tak",s().nav_roof],["kam",CATS.find(c=>c[0]==="kam")[1][lang]],["kro",CATS.find(c=>c[0]==="kro")[1][lang]]].forEach(([id,t])=>{const d=el("div","nav__item"),a=el("a","nav__link"+(cat===id?" is-on":""),t);a.setAttribute("role","button");a.tabIndex=0;a.style.cursor="pointer";a.addEventListener("keydown",e=>{if(e.key==="Enter")a.click()});a.addEventListener("click",e=>{cat=id;renderCatalog();const o=document.querySelector(".ovl.open");const c=$("cats");if(o&&c)o.scrollTo({top:c.offsetTop-10,behavior:"smooth"})});d.appendChild(a);N.appendChild(d)})}
+  {const N=$("shopnav");N.innerHTML="";[["",s().cat_all],["fas",CATS.find(c=>c[0]==="fas")[1][lang]],["tak",s().nav_roof],["kam",CATS.find(c=>c[0]==="kam")[1][lang]],["kro",CATS.find(c=>c[0]==="kro")[1][lang]]].forEach(([id,t])=>{const d=el("div","nav__item"),a=el("a","nav__link"+(cat===id?" is-on":""),t);a.setAttribute("role","button");a.tabIndex=0;a.style.cursor="pointer";a.addEventListener("keydown",e=>{if(e.key==="Enter")a.click()});a.addEventListener("click",e=>{cat=id;renderCatalog();const o=document.querySelector(".ovl.open");const c=$("shop-q");if(o&&c)o.scrollTo({top:c.offsetTop-10,behavior:"smooth"})});d.appendChild(a);N.appendChild(d)});[["#fasadas",s().fas_btn_s,""],["langai.html",s().lg_btn_s,"lt-only"]].forEach(([h,t,c])=>{const d=el("div","nav__item nav__item--hl "+c),a=el("a","nav__link",t);a.href=h;d.appendChild(a);N.appendChild(d)})}
   if(!list.length&&cat&&!shopQ){const li=el("li","item item--empty",s().cat_empty);U.appendChild(li)}
   list.forEach(i=>{const li=el("li","item");
     const t=el("div","item__t");t.appendChild(el("span","item__code",i[0]));const nm=el("b",null,i[3][lang]);nm.title=i[4][lang];t.appendChild(nm);if(KEYSP[i[0]]){const ul=el("ul","keysp");KEYSP[i[0]][lang].forEach(x=>ul.appendChild(el("li",null,x)));t.appendChild(ul);if(FINISH.includes(i[0]))t.appendChild(el("p","variants",s().var_n))}else t.appendChild(el("p","muted",i[4][lang]));
@@ -1657,7 +1660,7 @@ function renderInbox(){const tb=$("ib-body");tb.innerHTML="";
     [String(r.ts||"").slice(0,16).replace("T"," "),[r.name,r.firm,r.email,r.phone,r.place].filter(Boolean).join("\n"),[r.message||"",items].filter(Boolean).join("\n\n")].forEach(c=>{const td=el("td",null,c);td.style.whiteSpace="pre-line";tr.appendChild(td)});tb.appendChild(tr)})}
 /* Katalogo siuntimas: kai svetainė bus perkelta į serverį, įrašykite čia jo adresą (pvz. "/api/catalog"). Serveris gauna POST JSON {type:"catalog",email,lang} ir išsiunčia katalogą. Kol adreso nėra, atidaromas laiškas mums. */
 const CATALOG_ENDPOINT="";
-$("catform").addEventListener("submit",async ev=>{ev.preventDefault();const S=s(),e=$("cat-em");if(!e.checkValidity()){e.reportValidity();return}
+$("catform")?.addEventListener("submit",async ev=>{ev.preventDefault();const S=s(),e=$("cat-em");if(!e.checkValidity()){e.reportValidity();return}
 if(CATALOG_ENDPOINT){const st=$("cat-st");try{const r=await fetch(CATALOG_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"catalog",email:e.value.trim(),lang:typeof lang==="string"?lang:"no"})});if(!r.ok)throw 0;st.textContent=S.cat_ok;e.value=""}catch(x){st.textContent=S.cat_err}return}
 location.href="mailto:"+MAILTO+"?subject="+encodeURIComponent(S.cat_subj)+"&body="+encodeURIComponent(S.cat_body+e.value.trim())});
 $("form").addEventListener("submit",async ev=>{ev.preventDefault();const S=s(),out=$("f-out");out.className="form__status";
