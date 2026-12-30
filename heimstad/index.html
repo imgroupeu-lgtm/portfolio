@@ -1020,6 +1020,29 @@ footer.closing .footer__legal{margin-top:12px!important;padding-top:8px!importan
 footer.closing .footer__row2{grid-column:1/-1!important}
 footer.closing .footer__row2 ul{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0;padding:0;list-style:none}
 @media(min-width:900px){footer.closing .closing__links>.grid>.footer__row2{flex:0 0 100%!important;width:100%!important}}
+
+@media(min-width:900px){
+footer.closing .closing__links>.grid{gap:16px 32px!important}
+footer.closing .footer__nav{flex:0 1 auto!important;display:grid!important;grid-template-columns:auto auto;gap:14px 40px;justify-content:start;align-items:start}
+footer.closing .footer__nav>.footer__col{display:block!important;margin:0!important}
+footer.closing .footer__nav>.footer__col ul{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+footer.closing .footer__nav>.footer__col:nth-child(2){border-left:1px solid rgba(255,255,255,.28);padding-left:40px!important}
+footer.closing .footer__nav>.footer__row2{grid-column:1/-1!important;border:0!important;padding-left:0!important}
+}
+
+@media(min-width:900px){
+footer.closing .footer__nav>.footer__col{grid-column:auto!important;grid-row:auto!important;width:auto!important;max-width:none!important}
+footer.closing .footer__nav>.footer__col.footer__row2{grid-column:1/-1!important}
+footer.closing .footer__nav>.footer__col:first-child{padding-left:0!important}
+}
+
+@media(min-width:900px){header.nav .nav__bar{justify-content:flex-start!important}header.nav .nav__links{margin-left:24px!important;margin-right:auto!important;flex:0 1 auto!important}header.nav .nav__item--page{margin-left:6px!important}header.nav .nav__actions{margin-left:auto}}
+@media(min-width:900px) and (max-width:1120px){header.nav .nav__logo svg{height:60px!important}}
+@media(min-width:1121px) and (max-width:1399px){header.nav .nav__logo svg{height:72px!important}}
+@media(min-width:1400px){header.nav .nav__logo svg{height:88px!important}}
+@media(min-width:900px){footer.closing .nav__logo svg{height:96px!important}}
+
+@media(min-width:900px){header.nav .nav__links{margin-left:0!important;gap:0!important}header.nav .nav__logo{margin-right:12px!important}header.nav .nav__item--page{margin-left:4px!important}}
 </style>
 </head>
 <body>
@@ -1051,7 +1074,6 @@ footer.closing .footer__row2 ul{display:flex;flex-wrap:wrap;align-items:center;g
     <div class="nav__actions">
       <button class="nav__link lang" type="button" id="lang" aria-label="Språk: lietuvių">LT</button>
       <button class="nav__link cartbtn" type="button" id="cart-open"><span data-t="cart_btn">Forespørsel</span> <span class="cnt" id="cart-cnt">0</span></button>
-      <a class="btn btn--primary" href="#kontakt" data-t="cta">Snakk om prosjektet</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Meny">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -1242,9 +1264,9 @@ Dine hender</h1>
           <p class="footer__lede" data-t="foot_l">Byggesett med steinull. Norge.</p>
           <p class="t-small footer__contact"><strong>Nordic Wool SIP AS</strong><br><a href="mailto:nordicwoolsip@pm.me">nordicwoolsip@pm.me</a><br><a href="tel:+4748428872">+47 484 28 872</a></p>
         </div>
-        <div class="span-3 start-7 footer__col"><h3 data-t="n_bygg">Hus og bygg</h3><ul><li><a href="#hus" data-t="n_hus">Bolig</a></li><li><a href="#bygg" data-t="n_mindre">Mindre bygg</a></li><li><a href="#teknikk" data-t="n_tek">Teknikk</a></li></ul></div>
+        <div class="footer__nav"><div class="span-3 start-7 footer__col"><h3 data-t="n_bygg">Hus og bygg</h3><ul><li><a href="#hus" data-t="n_hus">Bolig</a></li><li><a href="#bygg" data-t="n_mindre">Mindre bygg</a></li><li><a href="#teknikk" data-t="n_tek">Teknikk</a></li></ul></div>
         <div class="span-2 footer__col"><h3 data-t="ft_hjelp">Hjelp</h3><ul><li><a href="#kontakt" data-t="ft_kont">Kontakt</a></li><li><a href="#personvern" data-t="ft_pers">Personvern</a></li><li><a href="#vilkar" data-t="ft_vilk">Vilkår</a></li></ul></div>
-        <div class="span-12 footer__col footer__row2"><ul><li class="lt-only ft-page"><a href="kaip-statyti.html" data-t="ks_btn">Slik bygger du</a></li><li class="ft-shop"><a href="#prosjekt" data-t="n_mat">Nettbutikk</a></li><li class="lt-only ft-page"><a href="langai.html" data-t="lg_btn">Vinduer</a></li></ul></div>
+        <div class="span-12 footer__col footer__row2"><ul><li class="lt-only ft-page"><a href="kaip-statyti.html" data-t="ks_btn">Slik bygger du</a></li><li class="ft-shop"><a href="#prosjekt" data-t="n_mat">Nettbutikk</a></li><li class="lt-only ft-page"><a href="langai.html" data-t="lg_btn">Vinduer</a></li></ul></div></div>
       </div>
       </div>
       <div class="footer__legal">
@@ -1271,9 +1293,9 @@ Dine hender</h1>
           <p class="footer__lede" data-t="foot_l">Byggesett med steinull. Norge.</p>
           <p class="t-small footer__contact"><strong>Nordic Wool SIP AS</strong><br><a href="mailto:nordicwoolsip@pm.me">nordicwoolsip@pm.me</a><br><a href="tel:+4748428872">+47 484 28 872</a></p>
         </div>
-        <div class="span-3 start-7 footer__col"><h3 data-t="n_bygg">Hus og bygg</h3><ul><li><a href="#hus" data-t="n_hus">Bolig</a></li><li><a href="#bygg" data-t="n_mindre">Mindre bygg</a></li><li><a href="#teknikk" data-t="n_tek">Teknikk</a></li></ul></div>
+        <div class="footer__nav"><div class="span-3 start-7 footer__col"><h3 data-t="n_bygg">Hus og bygg</h3><ul><li><a href="#hus" data-t="n_hus">Bolig</a></li><li><a href="#bygg" data-t="n_mindre">Mindre bygg</a></li><li><a href="#teknikk" data-t="n_tek">Teknikk</a></li></ul></div>
         <div class="span-2 footer__col"><h3 data-t="ft_hjelp">Hjelp</h3><ul><li><a href="#kontakt" data-t="ft_kont">Kontakt</a></li><li><a href="#personvern" data-t="ft_pers">Personvern</a></li><li><a href="#vilkar" data-t="ft_vilk">Vilkår</a></li></ul></div>
-        <div class="span-12 footer__col footer__row2"><ul><li class="lt-only ft-page"><a href="kaip-statyti.html" data-t="ks_btn">Slik bygger du</a></li><li class="ft-shop"><a href="#prosjekt" data-t="n_mat">Nettbutikk</a></li><li class="lt-only ft-page"><a href="langai.html" data-t="lg_btn">Vinduer</a></li></ul></div>
+        <div class="span-12 footer__col footer__row2"><ul><li class="lt-only ft-page"><a href="kaip-statyti.html" data-t="ks_btn">Slik bygger du</a></li><li class="ft-shop"><a href="#prosjekt" data-t="n_mat">Nettbutikk</a></li><li class="lt-only ft-page"><a href="langai.html" data-t="lg_btn">Vinduer</a></li></ul></div></div>
       </div>
       </div>
       <div class="footer__legal">
@@ -1307,9 +1329,9 @@ Dine hender</h1>
           <p class="footer__lede" data-t="foot_l">Byggesett med steinull. Norge.</p>
           <p class="t-small footer__contact"><strong>Nordic Wool SIP AS</strong><br><a href="mailto:nordicwoolsip@pm.me">nordicwoolsip@pm.me</a><br><a href="tel:+4748428872">+47 484 28 872</a></p>
         </div>
-        <div class="span-3 start-7 footer__col"><h3 data-t="n_bygg">Hus og bygg</h3><ul><li><a href="#hus" data-t="n_hus">Bolig</a></li><li><a href="#bygg" data-t="n_mindre">Mindre bygg</a></li><li><a href="#teknikk" data-t="n_tek">Teknikk</a></li></ul></div>
+        <div class="footer__nav"><div class="span-3 start-7 footer__col"><h3 data-t="n_bygg">Hus og bygg</h3><ul><li><a href="#hus" data-t="n_hus">Bolig</a></li><li><a href="#bygg" data-t="n_mindre">Mindre bygg</a></li><li><a href="#teknikk" data-t="n_tek">Teknikk</a></li></ul></div>
         <div class="span-2 footer__col"><h3 data-t="ft_hjelp">Hjelp</h3><ul><li><a href="#kontakt" data-t="ft_kont">Kontakt</a></li><li><a href="#personvern" data-t="ft_pers">Personvern</a></li><li><a href="#vilkar" data-t="ft_vilk">Vilkår</a></li></ul></div>
-        <div class="span-12 footer__col footer__row2"><ul><li class="lt-only ft-page"><a href="kaip-statyti.html" data-t="ks_btn">Slik bygger du</a></li><li class="ft-shop"><a href="#prosjekt" data-t="n_mat">Nettbutikk</a></li><li class="lt-only ft-page"><a href="langai.html" data-t="lg_btn">Vinduer</a></li></ul></div>
+        <div class="span-12 footer__col footer__row2"><ul><li class="lt-only ft-page"><a href="kaip-statyti.html" data-t="ks_btn">Slik bygger du</a></li><li class="ft-shop"><a href="#prosjekt" data-t="n_mat">Nettbutikk</a></li><li class="lt-only ft-page"><a href="langai.html" data-t="lg_btn">Vinduer</a></li></ul></div></div>
       </div>
       </div>
       <div class="footer__legal">
@@ -1363,9 +1385,9 @@ Dine hender</h1>
           <p class="footer__lede" data-t="foot_l">Byggesett med steinull. Norge.</p>
           <p class="t-small footer__contact"><strong>Nordic Wool SIP AS</strong><br><a href="mailto:nordicwoolsip@pm.me">nordicwoolsip@pm.me</a><br><a href="tel:+4748428872">+47 484 28 872</a></p>
         </div>
-        <div class="span-3 start-7 footer__col"><h3 data-t="n_bygg">Hus og bygg</h3><ul><li><a href="#hus" data-t="n_hus">Bolig</a></li><li><a href="#bygg" data-t="n_mindre">Mindre bygg</a></li><li><a href="#teknikk" data-t="n_tek">Teknikk</a></li></ul></div>
+        <div class="footer__nav"><div class="span-3 start-7 footer__col"><h3 data-t="n_bygg">Hus og bygg</h3><ul><li><a href="#hus" data-t="n_hus">Bolig</a></li><li><a href="#bygg" data-t="n_mindre">Mindre bygg</a></li><li><a href="#teknikk" data-t="n_tek">Teknikk</a></li></ul></div>
         <div class="span-2 footer__col"><h3 data-t="ft_hjelp">Hjelp</h3><ul><li><a href="#kontakt" data-t="ft_kont">Kontakt</a></li><li><a href="#personvern" data-t="ft_pers">Personvern</a></li><li><a href="#vilkar" data-t="ft_vilk">Vilkår</a></li></ul></div>
-        <div class="span-12 footer__col footer__row2"><ul><li class="lt-only ft-page"><a href="kaip-statyti.html" data-t="ks_btn">Slik bygger du</a></li><li class="ft-shop"><a href="#prosjekt" data-t="n_mat">Nettbutikk</a></li><li class="lt-only ft-page"><a href="langai.html" data-t="lg_btn">Vinduer</a></li></ul></div>
+        <div class="span-12 footer__col footer__row2"><ul><li class="lt-only ft-page"><a href="kaip-statyti.html" data-t="ks_btn">Slik bygger du</a></li><li class="ft-shop"><a href="#prosjekt" data-t="n_mat">Nettbutikk</a></li><li class="lt-only ft-page"><a href="langai.html" data-t="lg_btn">Vinduer</a></li></ul></div></div>
       </div>
       </div>
       <div class="footer__legal">
