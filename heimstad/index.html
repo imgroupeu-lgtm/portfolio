@@ -1775,12 +1775,6 @@ function renderCatalog(){
     const ims0=(Array.isArray(i[6])?i[6]:(i[6]?[i[6]]:[])).filter(Boolean);const ims=ims0.some(u=>!/brezinys/.test(u))?ims0.filter(u=>!/brezinys/.test(u)):ims0;const im0=ims[0];const ph=el("div","face__img");if(im0){ims.forEach((u,k)=>{const im=el("img");im.src=cardImg(u);im.alt="";im.loading="lazy";if(/brezinys/.test(u))im.classList.add("dr");if(k===0)im.classList.add("on");ph.appendChild(im)});if(/brezinys/.test(im0))ph.classList.add("is-draw");if(ims.length>1){ph.classList.add("is-cyc");ph.dataset.ph=String(Math.floor(Math.random()*1500))}}else ph.appendChild(el("span",null,i[0]));
     li.append(ph,el("span","item__code",i[0]),el("b","face__n",i[3][lang].replace(/,?\s*\d+\s*[×x]\s*\d+(\s*[×x]\s*\d+)?\s*mm/g,"").replace(/\s+,/g,",").trim()));
     const st={f:0,c:0};
-    if(FINISH.includes(i[0])&&i[5]){const fx=el("div","face__fin");const ch=el("div","face__chips");const sw=el("div","face__sw");
-      const names=lang==="lt"?["Deginta","Dažyta"]:["Brent","Malt"];
-      const upd=()=>{[...ch.children].forEach((c,j)=>c.setAttribute("aria-pressed",String(j===(st.f>0?1:0))));sw.classList.toggle("off",st.f===0);[...sw.children].forEach((c,j)=>c.setAttribute("aria-pressed",String(st.f>0&&j===st.c)))};
-      names.forEach((n,j)=>{const c=el("button",null,n);c.type="button";c.addEventListener("click",e=>{e.stopPropagation();st.f=j;upd()});ch.appendChild(c)});
-      i[5].forEach((n,k)=>{if(k>=16)return;const b2=el("button");b2.type="button";b2.title=n;b2.setAttribute("aria-label",n);b2.style.backgroundImage="url(img/sugiwood/sw-"+String(k+1).padStart(2,"0")+".jpg)";b2.addEventListener("click",e=>{e.stopPropagation();st.f=1;st.c=k;upd()});sw.appendChild(b2)});
-      fx.append(ch,sw);fx.addEventListener("keydown",e=>e.stopPropagation());li.appendChild(fx);upd()}
     li.addEventListener("click",()=>openPdp(i,st));li.addEventListener("keydown",e=>{if(e.target!==li)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();openPdp(i,st)}});U.appendChild(li)});
   updBar();
 }
