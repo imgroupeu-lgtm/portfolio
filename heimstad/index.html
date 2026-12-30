@@ -900,7 +900,10 @@ main > section.ovl.open{padding-bottom:0!important}
 #fasadas .fasb__tabs .fasb__cats{list-style:none;margin:0 0 14px;padding:0}
 #fasadas .fasb__tabs .fasb__cats a{display:block;padding:10px 18px;border-left:3px solid transparent;font:500 15px/1.2 inherit;color:#1a1f1d;text-decoration:none;cursor:pointer}
 #fasadas .fasb__tabs .fasb__cats a:hover{background:#f3f2ee}
-@media(max-width:900px){#fasadas .fasb__tabs h3,#fasadas .fasb__tabs .fasb__cats{display:none}}
+.shopside h3,#fasadas .fasb__tabs h3{font-size:15px!important;font-weight:800!important;letter-spacing:.06em!important;color:#1a1f1d!important}
+#fasadas .fasb__tabs .fasb__parent{padding:10px 18px;border-left:3px solid #d9a441;background:#faf3e3;font:700 15px/1.2 inherit;color:#1a1f1d}
+#fasadas .fasb__tabs button{padding-left:34px!important}
+@media(max-width:900px){#fasadas .fasb__tabs .fasb__cats,#fasadas .fasb__tabs .fasb__cats li{display:contents!important}#fasadas .fasb__tabs .fasb__cats a{flex:0 0 auto;border:1px solid #dcd9d0;border-radius:999px;padding:9px 14px;white-space:nowrap}#fasadas .fasb__tabs h3,#fasadas .fasb__tabs .fasb__parent{display:none!important}#fasadas .fasb__tabs button{padding-left:14px!important}}
 </style>
 </head>
 <body>
@@ -1754,7 +1757,7 @@ function renderFas(){const B=$("fas-body");if(!B)return;const F=FASD[lang],G="im
   const fig=(src,cap)=>{const f=el("figure","fasb__f");const im=el("img");im.src=src.endsWith("-brezinys.png")?ylImg("img/sugiwood/"+src):G+src;im.alt=cap;im.loading="lazy";f.append(im,el("figcaption",null,cap));return f};
   const icl=(a,ic)=>{const g=el("ul","fasb__ic");a.forEach((t,k)=>{const li=el("li");const im=el("img");im.src="img/ylheim/ic/"+ic[k]+".svg";im.alt="";im.loading="lazy";li.appendChild(im);const tx=el("div");const sp=String(t).split(": ");if(sp.length>1){tx.appendChild(el("b",null,sp[0]));tx.appendChild(el("span",null,sp.slice(1).join(": ")))}else tx.appendChild(el("span",null,t));li.appendChild(tx);g.appendChild(li)});return g};
   const list=(a)=>{const u=el("ul","fasb__l");a.forEach(t=>u.appendChild(el("li",null,t)));return u};
-  const TL=[lang==="lt"?"Gamyba":"Produksjon",lang==="lt"?"Kur naudoti":"Bruksområder",F.tabs[1],F.tabs[2],F.tabs[3],lang==="lt"?"Montuojant svarbu":"Viktig ved montering",F.tabs[4],F.tabs[5],F.tabs[6],F.tabs[7]];const tabs=el("div","fasb__tabs");tabs.setAttribute("role","tablist");{tabs.appendChild(el("h3",null,s().side_h));const cu=el("ul","fasb__cats");[["",s().cat_all],...CATS.map(c=>[c[0],c[1][lang]])].forEach(([id,t])=>{const li=el("li"),bt=el("a",null,t);bt.href="#prosjekt";bt.addEventListener("click",()=>{cat=id;renderCatalog()});li.appendChild(bt);cu.appendChild(li)});tabs.appendChild(cu)}tabs.appendChild(el("h3",null,lang==="lt"?"Spalvos ir montavimas":s().fas_btn_s));const panels=[];
+  const TL=[lang==="lt"?"Gamyba":"Produksjon",lang==="lt"?"Kur naudoti":"Bruksområder",F.tabs[1],F.tabs[2],F.tabs[3],lang==="lt"?"Montuojant svarbu":"Viktig ved montering",F.tabs[4],F.tabs[5],F.tabs[6],F.tabs[7]];const tabs=el("div","fasb__tabs");tabs.setAttribute("role","tablist");{tabs.appendChild(el("h3",null,s().side_h));const cu=el("ul","fasb__cats");[["",s().cat_all],...CATS.map(c=>[c[0],c[1][lang]])].forEach(([id,t])=>{const li=el("li"),bt=el("a",null,t);bt.href="#prosjekt";bt.addEventListener("click",()=>{cat=id;renderCatalog()});li.appendChild(bt);cu.appendChild(li)});tabs.appendChild(cu)}tabs.appendChild(el("h3",null,s().side_h2));tabs.appendChild(el("div","fasb__parent",s().fas_btn_s));const panels=[];
   const panel=(h,p)=>{const x=el("section","fasb__s fasb__p");x.hidden=true;x.appendChild(el("h3",null,h));if(p)x.appendChild(el("p","muted",p));panels.push(x);return x};
   let x=panel(TL[0]);x.appendChild(el("h4",null,F.how));let g=el("div","fasb__g fasb__g--3");F.steps.forEach((t,k)=>{const f=fig(["k-deginimas.jpg","k-sveitimas.jpg","k-dazymas.jpg"][k],t[0]);f.appendChild(el("p",null,t[1]));g.appendChild(f)});x.appendChild(g);
   x=panel(TL[1]);g=el("div","fasb__g fasb__g--4");F.uses.forEach((t,k)=>g.appendChild(fig(["k-fasadai.jpg","k-pakalimai.jpg","k-terasos.jpg","k-tvoros.jpg"][k],t)));x.appendChild(g);
