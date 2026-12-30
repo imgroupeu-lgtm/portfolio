@@ -962,6 +962,7 @@ header.nav .nav__actions .btn{padding-inline:12px;font-size:14px}
 #moduler .mods .farmside{grid-column:2/-1;align-self:start;border-left:3px solid #d9a441;padding:4px 0 4px 24px}#moduler .mods .farmside h3{font-size:clamp(18px,1.8vw,22px);margin:0 0 12px}#moduler .mods .farmside p{margin:14px 0 0;font-size:16px;line-height:1.5;max-width:60ch}#moduler .mods .farmside ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px;line-height:1.45}@media(max-width:820px){#moduler .mods .farmside{grid-column:1/-1}}
 #moduler .mods .kit--row{grid-column:span 2}#moduler .mods .kit--row .kit__img{max-width:none;aspect-ratio:2.2/1}@media(max-width:820px){#moduler .mods .kit--row{grid-column:1/-1}}
 #moduler .mods .kit:not(.kit--row){display:flex;flex-direction:column}#moduler .mods .kit:not(.kit--row) p{flex:1 1 auto;margin-bottom:14px}#moduler .mods .kit:not(.kit--row) .btn{margin-top:auto}
+#moduler .mods .kit--row .btn{margin-top:14px;max-width:308px;width:100%}
 </style>
 </head>
 <body>
@@ -1886,7 +1887,7 @@ function render(){
     const rw=el("article","kit kit--row"),rf=el("div","kit__img draw"),n=3,mw=4.8,rt=lang==="lt"?["Keli moduliai viename pastate","Moduliai statomi vienas šalia kito, visų stogų nuolydis vienodas. Įėjimas lieka priekyje, todėl modulius galima jungti į ilgesnį pastatą."]:["Flere moduler i rekke","Modulene settes side om side, og alle tak har samme takfall. Inngangen ligger på forsiden, slik at modulene kan kobles sammen til ett lengre bygg."];
     const gb=[],cuts=[];for(let i=0;i<n;i++){gb.push({t:"open",x:0.8+i*mw,w:0.9,z:0,h:2.1},{t:"glass",x:2.2+i*mw,w:1.4,z:0.9,h:1});if(i)cuts.push(i*mw)}
     rf.innerHTML=ISO.building({label:rt[0],ar:2.2,W:n*mw,D:3.6,H:2.5,R:0.7,roof:"monoY",explode:false,gable:gb,cuts:cuts,side:[{t:"glass",y:1,w:1.4,z:0.9,h:1.1}]});
-    rw.append(rf,el("h3",null,rt[0]),el("p",null,rt[1]));M.appendChild(rw)};bizR();
+    const rb=el("button","btn btn--secondary btn--sm",s().mod_btn);rb.type="button";rb.addEventListener("click",()=>{addCart({kind:"req",code:s().mod_pre+rt[0],qty:1});const c=document.querySelector(".ovl.open .pv-close");if(c)c.click();goK()});rw.append(rf,el("h3",null,rt[0]),el("p",null,rt[1]),rb);M.appendChild(rw)};bizR();
   /* levels */
   const L=$("levels");L.innerHTML="";
   Dd.levels.forEach(v=>{const a=el("article","level span-4"+(v.main?" is-main":""));
