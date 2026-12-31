@@ -1097,8 +1097,9 @@ main>section#niva{border-top:1px solid rgba(42,36,28,.18);padding-top:clamp(44px
 #teknikk .det .iso .d-tag{fill:#24453d}#teknikk .det .iso .d-tagt{fill:#f1c660}#teknikk .det .iso .d-tagl{stroke:#24453d}#teknikk .det .iso .d-side-t{fill:#24453d}
 #teknikk .det .iso .d-tag{fill:#24453d}#teknikk .det .iso .d-tagt{fill:#e8e2bf}#teknikk .det .iso .d-tagl{stroke:#24453d}#teknikk .det .iso .d-side-t{fill:#24453d}
 #detaljer .det{grid-template-columns:1fr 1fr;gap:16px}
-#detaljer .det figure.draw{padding:12px}
-#detaljer .det figure.draw svg{max-height:none}
+#detaljer .det figure.draw{padding:10px}
+#detaljer .det figure.draw svg{max-height:300px}
+@media (max-width:1023px){#detaljer .det{grid-template-columns:1fr 1fr}#detaljer .det figure.draw svg{max-height:260px}}
 @media (max-width:600px){#detaljer .det{grid-template-columns:1fr}}
 #teknikk .pacc{margin-top:clamp(28px,3vw,44px)}
 
