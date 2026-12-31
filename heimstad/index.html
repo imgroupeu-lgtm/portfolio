@@ -2173,7 +2173,7 @@ document.addEventListener("click",function(e){var l=e.target.closest&&e.target.c
 })();</script>
 <script>(function(){
 var h=document.querySelector("main > .hero.hero--product");if(!h)return;
-var srcs=["img/hero-svart.webp","img/eks-lofoten.webp","img/hus-sort-balkong.webp"];
+var srcs=["img/hero-svart.webp","img/eks-lofoten.webp"];
 var box=document.createElement("div");box.className="hero-bg";box.setAttribute("aria-hidden","true");
 var els=srcs.map(function(u){var i=document.createElement("i");i.style.backgroundImage="url("+u+")";box.appendChild(i);return i});
 h.insertBefore(box,h.firstChild);els[0].classList.add("on");
