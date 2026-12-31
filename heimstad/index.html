@@ -376,7 +376,7 @@ header.nav, header.nav .nav__bar { background: #23302a; }
 .steps4 li{display:grid;align-content:start;gap:10px;counter-increment:st}
 .steps4__img{margin:0 0 6px;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-card,6px);background:var(--soft,#e8e2bf)}
 .steps4__img img{width:100%;height:100%;object-fit:cover;display:block}
-.steps4__img.draw svg{width:100%;height:100%;display:block}
+.steps4__img.draw{background:#e8e2bf}.steps4__img.draw svg{width:100%;height:100%;display:block}
 .steps4 h3{font-size:var(--t-h4,1.15rem);margin:0}
 .steps4 h3::before{content:"0" counter(st);display:block;font-family:var(--font-mono,monospace);font-size:12px;color:var(--muted);margin-bottom:4px}
 .steps4 p{margin:0;color:var(--muted);font-size:var(--t-small,15px)}
@@ -1244,7 +1244,6 @@ Dine hender</h1>
         <h2 id="niva-h"><span data-t="lv_h">Tre leveringsomfang.</span> <span class="muted" data-t="lv_hm">Jo mer du gjør selv, desto mindre betaler du håndverkere.</span></h2>
       </div>
       <div class="grid levels" id="levels"></div>
-      <p class="t-small muted levels__note"><span data-t="ex_h">Vanligvis ikke med i prisen</span>: <span id="excl"></span></p>
 
     </div>
   </section>
@@ -1253,10 +1252,10 @@ Dine hender</h1>
     <div class="wrap">
       <div class="section-head"><h2 id="slik-h" data-t="sl_h2">Fire steg fra trailer til tett bygg</h2></div>
       <ol class="steps4">
-        <li><figure class="steps4__img"><img src="img/fabrikk-ibjelker.webp" alt="I-bjelker stablet på fabrikken" data-ta="fab1_alt" width="1600" height="1200" loading="lazy"></figure><h3 data-t="st1h">Kuttet og fylt på fabrikk</h3><p data-t="st1">Veggelementer og bjelker kuttes etter tegningen, og steinull limes mellom platene og på bjelkene. Hvert element får et nummer.</p></li>
-        <li><figure class="steps4__img"><img src="img/levering-elementer.webp" alt="Elementer pakket på paller ved en trailer" data-ta="lev_alt" width="1600" height="1200" loading="lazy"></figure><h3 data-t="st2h">Levert på trailer</h3><p data-t="st2">Byggesettet kommer pakket i monteringsrekkefølge, med monteringsinstruksjon etter de nummererte elementene, tegning og skruer. Det må være kjørbar vei og plass til lossing.</p></li>
-        <li><figure class="steps4__img"><img src="img/montering-vegger.webp" alt="Tre arbeidere reiser en vegg av treelementer" data-ta="mon_alt" width="1600" height="1200" loading="lazy"></figure><h3 data-t="st3h">Reist av to personer</h3><p data-t="st3">Små bygg settes som regel opp med enkelt verktøy. Det holder med hammer, skrutrekker, spiker og treskruer.</p></li>
-        <li><figure class="steps4__img"><img src="img/tett-bygg.webp" alt="Tett bygg med vegger og takbjelker" data-ta="tett_alt" width="1600" height="1200" loading="lazy"></figure><h3 data-t="st4h">Veggene kles med utvendig kledning og taket monteres.</h3><p data-t="st4">Utvendig lekter og kledning, taktekking på toppen. Du velger hvor mye du gjør selv.</p></li>
+        <li><figure class="steps4__img draw" id="st4_1"></figure><h3 data-t="st1h">Kuttet og fylt på fabrikk</h3><p data-t="st1">Veggelementer og bjelker kuttes etter tegningen, og steinull limes mellom platene og på bjelkene. Hvert element får et nummer.</p></li>
+        <li><figure class="steps4__img draw" id="st4_2"></figure><h3 data-t="st2h">Levert på trailer</h3><p data-t="st2">Byggesettet kommer pakket i monteringsrekkefølge, med monteringsinstruksjon etter de nummererte elementene, tegning og skruer. Det må være kjørbar vei og plass til lossing.</p></li>
+        <li><figure class="steps4__img draw" id="st4_3"></figure><h3 data-t="st3h">Reist av to personer</h3><p data-t="st3">Små bygg settes som regel opp med enkelt verktøy. Det holder med hammer, skrutrekker, spiker og treskruer.</p></li>
+        <li><figure class="steps4__img draw" id="st4_4"></figure><h3 data-t="st4h">Veggene kles med utvendig kledning og taket monteres.</h3><p data-t="st4">Utvendig lekter og kledning, taktekking på toppen. Du velger hvor mye du gjør selv.</p></li>
       </ol>
     </div>
   </section>
@@ -1687,7 +1686,50 @@ function cornerFloor(label){const k=40,P=mk(k);let s="";const S=2.6,Hh=1.5,L=0.7
   s+=txt(P(S-TH/2,0.5,G+J+BH*0.5),90,-34,label[3]);
   return fixfs(wrap(P,s,all.concat(ext(k,270,270),[[S,S,-1.6]]),label[4],14),560)}
 
-return {building,scene,icon,layers,frame2,jointFloor,cornerBase,cornerFloor};
+
+function st4(n,label){const k=34,P=mk(k);let s="";
+  const g=(a,b,c,d)=>poly(P,[[a,b,0],[c,b,0],[c,d,0],[a,d,0]],"d-floor");
+  let pts3;
+  if(n===1){
+    s+=g(-1,-1,7.4,5);
+    s+=box(P,0.3,0.1,0,0.7,3.3,0.4,{top:"d-slab",x:"d-side",y:"d-deckf"})+box(P,4.5,0.1,0,4.9,3.3,0.4,{top:"d-slab",x:"d-side",y:"d-deckf"});
+    s+=box(P,0,0.3,0.4,5.2,2.9,0.76,{top:"d-wooltop",x:"d-side",y:"d-wall"});
+    for(let z=0;z<3;z++)s+=ibz(P,0,5.2,4.0,0.02+z*0.5,0.5);
+    pts3=[[-1,-1,0],[7.4,-1,0],[7.4,5,0],[-1,5,0],[0,0,1.8]];
+  }else if(n===2){
+    s+=g(-1.2,-1.2,10.6,3.8);
+    s+=box(P,0,0,0.6,7.2,2.2,0.85,{top:"d-slab",x:"d-side",y:"d-deckf"});
+    [[0.25,2.35,1.2],[2.55,4.65,1.6],[4.95,6.95,1.2]].forEach(a=>{s+=box(P,a[0],0.2,0.85,a[1],2.0,0.95,{top:"d-deck",x:"d-deckf",y:"d-deckf"})+box(P,a[0],0.2,0.95,a[1],2.0,0.95+a[2],{top:"d-wooltop",x:"d-side",y:"d-wall"});s+=line(P,[a[0],2.0,0.95+a[2]*0.5],[a[1],2.0,0.95+a[2]*0.5],"d-rope")});
+    s+=box(P,7.4,0,0.6,9.6,2.2,2.4,{top:"d-top",x:"d-side",y:"d-wall"});
+    s+=poly(P,[[9.6,0.25,1.5],[9.6,1.95,1.5],[9.6,1.95,2.2],[9.6,0.25,2.2]],"d-glass");
+    [[0.7,1.6],[2.3,3.2],[4.0,4.9],[8.0,8.9]].forEach(a=>{s+=box(P,a[0],2.2,0.05,a[1],2.38,0.75,{top:"d-tyre",x:"d-tyre",y:"d-tyre"})});
+    pts3=[[-1.2,-1.2,0],[10.6,-1.2,0],[10.6,3.8,0],[-1.2,3.8,0],[4,1,2.6]];
+  }else if(n===3){
+    const W=6,D=4.6,z0=0.3,z1=2.9,win=(a,w,zb,zt)=>({a,w,zb,zt});
+    s+=g(-1,-1,W+1,D+1);
+    s+=box(P,-0.2,-0.2,0,W+0.2,D+0.2,z0,{top:"d-slab",x:"d-side",y:"d-deckf"});
+    s+=run(P,"x",0,0,W,z0,z1,[win(1.2,1.2,z0+0.9,z0+2.0)],false);
+    s+=run(P,"y",0,TH,D,z0,z1,[win(1.8,1.2,z0+0.9,z0+2.0)],false);
+    s+=run(P,"y",W-TH,TH,D,z0,z1,[],true);
+    const L=1.5;
+    [[1.2,D-TH],[W-1.2,D-TH]].forEach(c=>s+=guide(P,[c[0],c[1],z0],[c[0],c[1],z0+L]));
+    s+=run(P,"x",D-TH,1.2,W-1.2,z0+L,z1+L,[],true);
+    s+=poly(P,[[W/2,D+0.3,z1+L+0.5],[W/2,D+0.3,z1+L+1.1],[W/2+0.5,D+0.3,z1+L+0.8]],"d-tag");
+    pts3=[[-1,-1,0],[W+1,-1,0],[W+1,D+1,0],[-1,D+1,0],[W/2,0,z1+L+1.2]];
+  }else{
+    const W=6,D=4.6,H=2.6,ov=0.3,zr=H+0.15,rr=1.5,win=(a,w,zb,zt)=>({a,w,zb,zt});
+    s+=g(-1,-1,W+1,D+1);
+    s+=run(P,"x",0,0,W,0,H,[win(1.2,1.2,0.9,2.0),win(3.6,1.2,0.9,2.0)],false);
+    s+=run(P,"y",0,TH,D,0,H,[win(1.8,1.2,0.9,2.0)],false);
+    s+=run(P,"y",W-TH,TH,D,0,H,[win(1.2,1.2,0.9,2.0),win(3.0,0.6,0,2.1)],true);
+    s+=run(P,"x",D-TH,0,W-TH,0,H,[win(1.2,1.2,0.9,2.0),win(3.6,1.2,0.9,2.0)],true);
+    s+=poly(P,[[W/2,-ov,zr+rr],[W/2,D+ov,zr+rr],[-ov,D+ov,zr],[-ov,-ov,zr]],"d-roofl");
+    s+=poly(P,[[W/2,-ov,zr+rr],[W/2,D+ov,zr+rr],[W+ov,D+ov,zr],[W+ov,-ov,zr]],"d-roof");
+    for(let y=-ov+EL;y<D+ov-0.01;y+=EL)s+=line(P,[W/2,y,zr+rr],[W+ov,y,zr],"d-rib");
+    pts3=[[-1,-1,0],[W+1,-1,0],[W+1,D+1,0],[-1,D+1,0],[W/2,0,zr+rr+0.3]];
+  }
+  return wrap(P,s,pts3,label||"",14,4/3)}
+return {building,scene,icon,layers,frame2,jointFloor,cornerBase,cornerFloor,st4};
 })();
 
 const KIT_DRAW={
@@ -2038,7 +2080,7 @@ function render(){
     a.appendChild(hd);a.appendChild(el("p","muted",v.who));
     const ul=el("ul","checks");v.inc.forEach(x=>ul.appendChild(el("li",null,x)));a.appendChild(ul);
     const ex=el("ul","minus");v.exc.forEach(x=>ex.appendChild(el("li",null,x)));a.appendChild(ex);L.appendChild(a)});
-  $("excl").textContent=Dd.excl.slice(0,6).join(", ").toLowerCase();
+  if($("excl"))$("excl").textContent=Dd.excl.slice(0,6).join(", ").toLowerCase();
   /* pros, layers */
   const P=$("pros");P.innerHTML="";Dd.pros.forEach((r,j)=>{const t=el("div","pitem");t.appendChild(el("strong",null,r[0]));t.appendChild(el("span",null,r[1]));P.appendChild(t)});
   ["hv_note2"].forEach((k,j)=>{const t=el("div","pitem");t.appendChild(el("strong",null,String(S[k]||"").replace(/^\*\s*/,"")));t.style.gridColumn="1 / -1";P.appendChild(t)});
@@ -2049,6 +2091,7 @@ function render(){
   /* docs, rules, faq */
   {const tb=$("docs");if(tb){tb.innerHTML="";const th=el("thead"),tr=el("tr");[Dd.docsHead[0],Dd.docsHead[1]].forEach(h=>tr.appendChild(el("th",null,h)));th.appendChild(tr);tb.appendChild(th);const bd=el("tbody");
     Dd.docs.forEach(r=>{const tr=el("tr");const a1=el("td");a1.appendChild(el("span",null,r[0]));if(r[2])a1.appendChild(el("small","muted",r[2]));const [k,t]=String(r[1]).split("|");const a2=el("td");a2.appendChild(el("span","chip chip--"+k,t));tr.append(a1,a2);bd.appendChild(tr)});tb.appendChild(bd)}}
+  [1,2,3,4].forEach(n=>{const f=$("st4_"+n);if(f)f.innerHTML=ISO.st4(n,lang==="lt"?["Elementų gamyba gamykloje","Pristatymas vilkiku","Sienų montavimas","Sandarus pastatas"][n-1]:["Produksjon på fabrikk","Levering på trailer","Montering av vegger","Tett bygg"][n-1])});
   $("det0").innerHTML=ISO.frame2(lang==="lt"?["Antras aukštas","Perdanga","Sienos elementai","Dviejų aukštų pastatas: sienos, perdanga ir stogas iš elementų","Stogo elementai"]:["Andre etasje","Etasjeskille","Veggelementer","Toetasjes hus: vegger, etasjeskille og tak av elementer","Takelementer"]);
   $("det1").innerHTML=ISO.jointFloor(lang==="lt"?["Apatinis sienos elementas","Perdangos elementas","Dvitėjės sijos","Viršutinis sienos elementas","Sienos ir perdangos jungtis"]:["Nedre veggelement","Etasjeskille-element","I-bjelker","Øvre veggelement","Skjøt mellom vegg og etasjeskille"]);
   $("det3").innerHTML=ISO.cornerFloor(lang==="lt"?["Kampo elementas","Grindų elementas","Juostinis pamatas arba poliai","Dvitėjės sijos","Juostinis pamatas ar poliai: grindys iš elementų"]:["Hjørneelement","Gulvelement","Grunnmur eller pæler","I-bjelker","Grunnmur eller pæler: gulv av elementer"]);
